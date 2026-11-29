@@ -4,6 +4,7 @@
  */
 
 import { initAtmosphere, setAtmosphereChapter } from './visual-modes.js?v=27';
+import { initMotionEnhancements } from './motion-enhancements.js?v=1';
 
 let setExpenseFanFocus = null;
 let activateConnectLnxStep = null;
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEmailCopy();
   initImageFallbacks();
   initLightbox();
+  initMotionEnhancements();
 });
 
 initPageTransitions();
