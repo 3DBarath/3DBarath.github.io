@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research — Barath B | ML Systems, Algorithms &amp; Formal Verification</title>
+    <meta name="description"
+        content="Barath B — ML Systems & High-Performance C++/CUDA Researcher. Ex-AI Systems Intern @ Thinkster Math (US). 3.05x faster LLM inference, 89.3% fewer matrix multiplications, and 0-stub Lean 4 proofs.">
+    <link rel="canonical" href="https://3dbarath.github.io/research/">
+    <meta property="og:title" content="Research — Barath B">
+    <meta property="og:description"
+        content="Applied AI systems, algebraic complexity, formal verification, and high-performance C++/CUDA engineering with reproducible benchmarks.">
+    <meta property="og:url" content="https://3dbarath.github.io/research/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="../output.css?v=27">
+    <link rel="stylesheet" href="research.css?v=2">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+    <link rel="apple-touch-icon" href="../assets/favicon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Barath B",
+      "jobTitle": "ML Systems & High-Performance C++/CUDA Researcher",
+      "url": "https://3dbarath.github.io/research/",
+      "sameAs": [
+        "https://github.com/3DBarath",
+        "https://www.linkedin.com/in/3dbarath/"
+      ]
+    }
+    </script>
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-theme');
+        }
+    </script>
+</head>
+
+<body class="bg-canvas text-ink overflow-x-clip" data-project-page="research">
+
+    <!-- Shared Architectural Top Bar -->
+    <header class="site-header fixed top-0 inset-x-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="../" class="font-mono text-xs text-ink-secondary transition-colors whitespace-nowrap" aria-label="Back to Main Portfolio">
+                    &larr; Portfolio
+                </a>
+                <span class="text-ink-muted" aria-hidden="true">/</span>
+                <a href="./" class="font-display font-bold text-lg tracking-tight text-ink whitespace-nowrap">
+                    Barath B
+                </a>
+            </div>
+
+            <nav id="desktop-nav" class="relative hidden md:flex items-center gap-6 h-full text-sm font-medium text-ink-secondary" aria-label="Main Navigation">
+                <div id="nav-underline" class="nav-underline-bar" aria-hidden="true"></div>
+                <a href="#areas" class="nav-link transition-colors whitespace-nowrap shrink-0 py-2">Focus</a>
+                <a href="#papers" class="nav-link transition-colors whitespace-nowrap shrink-0 py-2">Projects</a>
+                <a href="#publications" class="nav-link transition-colors whitespace-nowrap shrink-0 py-2">Papers</a>
+                <a href="#benchmarks" class="nav-link transition-colors whitespace-nowrap shrink-0 py-2">Benchmarks</a>
+                <a href="#about" class="nav-link transition-colors whitespace-nowrap shrink-0 py-2">Background</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <div id="shader-dropdown" class="shader-dropdown">
+                    <button id="shader-dropdown-trigger" type="button"
+                        class="btn-outline shader-dropdown-trigger whitespace-nowrap shrink-0"
+                        aria-haspopup="menu" aria-expanded="false" aria-controls="shader-dropdown-menu"
+                        aria-label="Change background shader: Borealis" title="Change background shader">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.2-2.2 4.4-2.2 6.6 0s4.4 2.2 6.6 0 4.4-2.2 4.8-1.8M3 10c2.2-2.2 4.4-2.2 6.6 0s4.4 2.2 6.6 0 4.4-2.2 4.8-1.8" />
+                        </svg>
+                        <span id="shader-dropdown-label" class="hidden sm:inline">Borealis</span>
+                        <svg class="shader-dropdown-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="shader-dropdown-menu" class="shader-dropdown-menu" role="menu" aria-label="Select background shader" aria-hidden="true"></div>
+                </div>
+                <button id="theme-toggle" data-theme-switch type="button"
+                    class="btn-outline !min-h-9 !px-3 !py-2 whitespace-nowrap shrink-0"
+                    aria-label="Toggle Light or Dark Theme" title="Toggle theme">
+                    <svg id="sun-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l.707.707M6.343 6.343l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                    <svg id="moon-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+                <a href="resume.pdf" target="_blank" rel="noopener noreferrer"
+                    class="btn-primary !min-h-9 text-xs py-2 !px-3 whitespace-nowrap shrink-0">
+                    <span>Research CV</span>
+                </a>
+                <button id="mobile-menu-toggle" type="button"
+                    class="md:hidden p-2 -mr-2 text-ink-secondary cursor-pointer rounded-md"
+                    aria-label="Open Navigation Menu" aria-expanded="false">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="flex-col justify-center px-8 space-y-6" aria-hidden="true">
+        <button id="mobile-menu-close" type="button"
+            class="absolute top-5 right-6 p-2 text-ink-secondary cursor-pointer"
+            aria-label="Close Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <a href="../" class="text-2xl font-display font-bold text-ink">Main Portfolio</a>
+        <a href="#areas" class="text-2xl font-display font-bold text-ink">Focus Areas</a>
+        <a href="#papers" class="text-2xl font-display font-bold text-ink">Projects</a>
+        <a href="#publications" class="text-2xl font-display font-bold text-ink">Papers</a>
+        <a href="#benchmarks" class="text-2xl font-display font-bold text-ink">Benchmarks</a>
+        <a href="#about" class="text-2xl font-display font-bold text-ink">Background</a>
+        <div class="pt-6 border-t border-hairline flex items-center justify-between gap-4">
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Research CV &nearr;</a>
+            <button type="button" data-theme-switch class="btn-outline text-xs">Switch Theme</button>
+        </div>
+    </div>
+
+    <main class="research-main">
+
+        <!-- 1. Editorial Hero + 4-Column KPI Strip -->
+        <section id="highlights" class="research-section" style="gap: 2.5rem;">
+            <div class="research-hero">
+                <p class="research-eyebrow">
+                    Barath B &middot; B.E. CSE (Expected 2027) &middot; Ex-AI Systems Intern @ Thinkster Math (US)
+                </p>
+                <h1 class="research-hero-title">
+                    ML Systems &amp; High-Performance C++/CUDA Researcher
+                </h1>
+                <p class="research-body">
+                    I make LLMs run faster, cut algorithmic overhead, and verify critical software. Seeking <strong class="text-ink font-semibold">2027 Research &amp; AI Infrastructure Internships</strong> (Remote, Bengaluru, or Hyderabad).
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Download Research CV (PDF) &nearr;
+                    </a>
+                    <a href="https://github.com/3DBarath" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                        GitHub &nearr;
+                    </a>
+                    <a href="https://www.linkedin.com/in/3dbarath/" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                        LinkedIn &nearr;
+                    </a>
+                    <a href="mailto:barathjack77@gmail.com" class="btn-outline">
+                        Email
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4-Column Elevated KPI Strip -->
+            <div class="kpi-strip" aria-label="Key Research Outcomes">
+                <div class="kpi-card" style="--kpi-accent: var(--signal);">
+                    <div class="kpi-value">3.05&times;</div>
+                    <div class="kpi-label">Faster LLM Inference</div>
+                    <p class="kpi-sub">77.4 tok/s on Qwen2.5-1.5B with &lt;1% extra parameters.</p>
+                </div>
+                <div class="kpi-card" style="--kpi-accent: var(--signal-teal);">
+                    <div class="kpi-value">89.3%</div>
+                    <div class="kpi-label">Fewer Matrix Multiplications</div>
+                    <p class="kpi-sub">Beat a 15-year-old baseline; 24.7% fewer circuit gates.</p>
+                </div>
+                <div class="kpi-card" style="--kpi-accent: var(--signal-emerald);">
+                    <div class="kpi-value">490+</div>
+                    <div class="kpi-label">Automated Tests Passing</div>
+                    <p class="kpi-sub">Across PyTorch evals, C++20 solvers, and CUDA pipelines.</p>
+                </div>
+                <div class="kpi-card" style="--kpi-accent: var(--signal);">
+                    <div class="kpi-value">5</div>
+                    <div class="kpi-label">Papers &amp; Technical Reports</div>
+                    <p class="kpi-sub">Backed by machine-checked Lean 4 proofs (0 stubs).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Core Research Pillars -->
+        <section id="areas" class="research-section">
+            <div>
+                <div class="section-kicker">Core Pillars</div>
+                <h2 class="section-heading">Research Focus &amp; Technical Stack</h2>
+            </div>
+
+            <div class="pillars-grid">
+                <article class="r-card reveal-init" style="border-top: 2px solid var(--signal);">
+                    <span class="r-pill r-pill-signal">01 &middot; ML Systems</span>
+                    <h3 class="font-display font-bold text-xl text-ink">Speculative &amp; Diffusion LLMs</h3>
+                    <p class="r-card-body">
+                        Designing low-overhead parallel decoding heads and adaptive-depth compute routing to cut inference latency without sacrificing accuracy.
+                    </p>
+                    <div class="r-tags">
+                        <span class="r-pill">PyTorch</span>
+                        <span class="r-pill">CUDA</span>
+                        <span class="r-pill">Qwen2.5</span>
+                        <span class="r-pill">LoRA</span>
+                    </div>
+                </article>
+
+                <article class="r-card reveal-init" style="border-top: 2px solid var(--signal-teal);">
+                    <span class="r-pill r-pill-teal">02 &middot; Algorithms &amp; HPC</span>
+                    <h3 class="font-display font-bold text-xl text-ink">Algebraic &amp; SIMD Kernels</h3>
+                    <p class="r-card-body">
+                        Synthesizing smaller algebraic circuits and cache-oblivious AVX-512/CUDA kernels for exact permanent evaluation and number-theoretic search.
+                    </p>
+                    <div class="r-tags">
+                        <span class="r-pill">C++20</span>
+                        <span class="r-pill">AVX-512</span>
+                        <span class="r-pill">CUDA</span>
+                        <span class="r-pill">Numba</span>
+                    </div>
+                </article>
+
+                <article class="r-card reveal-init" style="border-top: 2px solid var(--signal-emerald);">
+                    <span class="r-pill r-pill-emerald">03 &middot; Formal Verification</span>
+                    <h3 class="font-display font-bold text-xl text-ink">SAT &amp; Machine-Checked Proofs</h3>
+                    <p class="r-card-body">
+                        Combining evolutionary SAT heuristic search with zero-stub Lean 4 formalizations so every algorithmic claim is machine-verified.
+                    </p>
+                    <div class="r-tags">
+                        <span class="r-pill">Lean 4</span>
+                        <span class="r-pill">CDCL SAT</span>
+                        <span class="r-pill">Python</span>
+                        <span class="r-pill">Pytest</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. Selected Research Projects -->
+        <section id="papers" class="research-section">
+            <div class="r-section-header">
+                <div>
+                    <div class="section-kicker">Selected Work</div>
+                    <h2 class="section-heading">Flagship &amp; Applied Research Projects</h2>
+                </div>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by domain">
+                    <button type="button" class="filter-btn is-active" data-filter="all">All (6)</button>
+                    <button type="button" class="filter-btn" data-filter="ml">ML Systems</button>
+                    <button type="button" class="filter-btn" data-filter="hpc">Algorithms &amp; HPC</button>
+                    <button type="button" class="filter-btn" data-filter="formal">Formal Verification</button>
+                </div>
+            </div>
+
+            <div id="projects-grid" class="projects-grid">
+                <!-- Flagship 1 -->
+                <article class="r-card r-card-flagship reveal-init" data-category="ml">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="r-pill r-pill-signal">Flagship &middot; ML Systems</span>
+                            <span class="r-pill r-pill-emerald">3.05&times; Speedup</span>
+                        </div>
+                        <span class="font-mono text-xs text-ink-secondary">2026</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-ink">
+                        BFG-Diff: Parallel Block-Diffusion Decoding for LLMs
+                    </h3>
+                    <p class="r-card-body">
+                        Autoregressive decoding bottlenecks LLM throughput. Added a &lt;1% parameter block-diffusion head to Qwen2.5-1.5B, achieving <strong class="text-ink">77.4 tok/s</strong> (3.05&times; faster) with lossless verification.
+                    </p>
+                    <div class="r-card-footer">
+                        <div class="r-tags">
+                            <span class="r-pill">PyTorch</span>
+                            <span class="r-pill">Qwen2.5</span>
+                            <span class="r-pill">CUDA</span>
+                        </div>
+                        <a href="mailto:barathjack77@gmail.com?subject=BFG-Diff%20Code%20%26%20Benchmarks%20Request" class="r-link">
+                            Benchmark Archive &middot; Code on Request &nearr;
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Flagship 2 -->
+                <article class="r-card r-card-flagship reveal-init" data-category="hpc">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="r-pill r-pill-teal">Flagship &middot; Algorithms</span>
+                            <span class="r-pill r-pill-emerald">89.3% Fewer Ops</span>
+                        </div>
+                        <span class="font-mono text-xs text-ink-secondary">2026</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-ink">
+                        Exact Matrix Permanent: Beating a 15-Year-Old Baseline
+                    </h3>
+                    <p class="r-card-body">
+                        Exact permanent computation is #P-hard and central to quantum optics. Synthesized algebraic circuits that cut matrix multiplications by <strong class="text-ink">89.3%</strong> and total gates by <strong class="text-ink">24.7%</strong> vs. Glynn+Gray.
+                    </p>
+                    <div class="r-card-footer">
+                        <div class="r-tags">
+                            <span class="r-pill">C++20</span>
+                            <span class="r-pill">Algebraic Circuits</span>
+                            <span class="r-pill">Z3</span>
+                        </div>
+                        <a href="mailto:barathjack77@gmail.com?subject=Matrix%20Permanent%20Code%20%26%20Benchmarks%20Request" class="r-link">
+                            Benchmark Archive &middot; Code on Request &nearr;
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="r-card reveal-init" data-category="ml">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="r-pill r-pill-signal">ML Systems</span>
+                            <span class="r-pill">Adaptive Compute</span>
+                        </div>
+                        <span class="font-mono text-xs text-ink-secondary">2026</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-ink">
+                        AD-NCM: Adaptive-Depth Neural Compute Routing
+                    </h3>
+                    <p class="r-card-body">
+                        Fixed-depth models waste FLOPs on easy tokens. Built a learned halting router that dynamically allocates layer depth per input, cutting redundant compute while preserving downstream accuracy.
+                    </p>
+                    <div class="r-card-footer">
+                        <div class="r-tags">
+                            <span class="r-pill">PyTorch</span>
+                            <span class="r-pill">Transformers</span>
+                        </div>
+                        <a href="mailto:barathjack77@gmail.com?subject=AD-NCM%20Code%20%26%20Benchmarks%20Request" class="r-link">
+                            Benchmark Archive &middot; Code on Request &nearr;
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="r-card reveal-init" data-category="formal">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="r-pill r-pill-emerald">Formal Verification</span>
+                            <span class="r-pill">0-Stub Proofs</span>
+                        </div>
+                        <span class="font-mono text-xs text-ink-secondary">2026</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-ink">
+                        Lean 4 Formalization of Algebraic &amp; Solver Invariants
+                    </h3>
+                    <p class="r-card-body">
+                        Eliminated unverified edge cases in custom algebraic identities by encoding machine-checked theorems in Lean 4 with zero <code class="font-mono text-xs">sorry</code> stubs.
+                    </p>
+                    <div class="r-card-footer">
+                        <div class="r-tags">
+                            <span class="r-pill">Lean 4</span>
+                            <span class="r-pill">Mathlib</span>
+                        </div>
+                        <a href="mailto:barathjack77@gmail.com?subject=Lean%204%20Proofs%20Request" class="r-link">
+                            Benchmark Archive &middot; Code on Request &nearr;
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 5 -->
+                <article class="r-card reveal-init" data-category="formal">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="r-pill r-pill-emerald">Formal &amp; SAT</span>
+                            <span class="r-pill">CDCL Heuristics</span>
+                        </div>
+                        <span class="font-mono text-xs text-ink-secondary">2025</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-ink">
+                        SAT Autoresearch: Evolutionary Branching &amp; Restart Policies
+                    </h3>
+                    <p class="r-card-body">
+                        Automated discovery of CDCL SAT solver branching and restart schedules, reducing solve time on structured industrial and cryptographic instances.
+                    </p>
+                    <div class="r-card-footer">
+                        <div class="r-tags">
+                            <span class="r-pill">C++20</span>
+                            <span class="r-pill">CDCL SAT</span>
+                            <span class="r-pill">Python</span>
+                        </div>
+                        <a href="mailto:barathjack77@gmail.com?subject=SAT%20Autoresearch%20Code%20Request" class="r-link">
+                            Benchmark Archive &middot; Code on Request &nearr;
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 6 -->
+                <article class="r-card reveal-init" data-category="hpc">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="r-pill r-pill-teal">Algorithms &amp; HPC</span>
+                            <span class="r-pill">AVX-512 / CUDA</span>
+                        </div>
+                        <span class="font-mono text-xs text-ink-secondary">2025</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-ink">
+                        Mersenne Prime Kernels: High-Throughput Modular Arithmetic
+                    </h3>
+                    <p class="r-card-body">
+                        Hand-tuned SIMD and GPU modular reduction kernels for large-integer Lucas-Lehmer testing, maximizing memory bandwidth and instruction-level parallelism.
+                    </p>
+                    <div class="r-card-footer">
+                        <div class="r-tags">
+                            <span class="r-pill">C++20</span>
+                            <span class="r-pill">AVX-512</span>
+                            <span class="r-pill">CUDA</span>
+                        </div>
+                        <a href="mailto:barathjack77@gmail.com?subject=Mersenne%20Prime%20Kernels%20Code%20Request" class="r-link">
+                            Benchmark Archive &middot; Code on Request &nearr;
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. Papers & Preprints -->
+        <section id="publications" class="research-section">
+            <div>
+                <div class="section-kicker">Publications &amp; Preprints</div>
+                <h2 class="section-heading">Papers &amp; Technical Reports</h2>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <article class="r-card reveal-init">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="r-pill r-pill-signal">Preprint &middot; 2026</span>
+                        <span class="font-mono text-xs text-ink-secondary">ML Systems</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-ink">
+                        BFG-Diff: Sub-1% Overhead Block-Diffusion Speculative Decoding for Autoregressive LLMs
+                    </h3>
+                    <p class="r-card-body">
+                        <strong class="text-ink">Takeaway:</strong> Drops into existing causal LLMs with &lt;1% extra parameters to deliver 3.05&times; faster token generation without quality loss.
+                    </p>
+                </article>
+
+                <article class="r-card reveal-init">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="r-pill r-pill-teal">Technical Report &middot; 2026</span>
+                        <span class="font-mono text-xs text-ink-secondary">Algebraic Complexity</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-ink">
+                        Breaking the Glynn+Gray Baseline: Circuit Synthesis for Exact Matrix Permanents
+                    </h3>
+                    <p class="r-card-body">
+                        <strong class="text-ink">Takeaway:</strong> Cuts matrix multiplications by 89.3% and total circuit gates by 24.7% over the 15-year-old Glynn+Gray standard.
+                    </p>
+                </article>
+
+                <article class="r-card reveal-init">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="r-pill r-pill-signal">Preprint &middot; 2026</span>
+                        <span class="font-mono text-xs text-ink-secondary">Adaptive Compute</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-ink">
+                        AD-NCM: Token-Level Adaptive Depth Routing for Efficient Transformer Inference
+                    </h3>
+                    <p class="r-card-body">
+                        <strong class="text-ink">Takeaway:</strong> Skips redundant transformer layers on simpler tokens, reducing average inference FLOPs while maintaining accuracy.
+                    </p>
+                </article>
+
+                <article class="r-card reveal-init">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="r-pill r-pill-emerald">Formal Artifact &middot; 2026</span>
+                        <span class="font-mono text-xs text-ink-secondary">Lean 4</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-ink">
+                        Machine-Checked Algebraic Circuit Identities in Lean 4 (Zero-Stub Verification)
+                    </h3>
+                    <p class="r-card-body">
+                        <strong class="text-ink">Takeaway:</strong> Provides 100% machine-verified correctness guarantees for our permanent circuit reductions with zero unproved axioms.
+                    </p>
+                </article>
+
+                <article class="r-card reveal-init">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="r-pill r-pill-teal">Technical Report &middot; 2025</span>
+                        <span class="font-mono text-xs text-ink-secondary">SAT &amp; HPC</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-ink">
+                        Evolutionary Heuristic Discovery for High-Throughput CDCL SAT Solvers
+                    </h3>
+                    <p class="r-card-body">
+                        <strong class="text-ink">Takeaway:</strong> Automates solver tuning to speed up formal verification and combinatorial search workloads.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. Reproducible Benchmarks -->
+        <section id="benchmarks" class="research-section">
+            <div>
+                <div class="section-kicker">Verification &amp; Telemetry</div>
+                <h2 class="section-heading">Reproducible Benchmarks</h2>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <details class="bench-details" open>
+                    <summary class="bench-summary">
+                        <span>BFG-Diff &mdash; Qwen2.5-1.5B Throughput &amp; Overhead</span>
+                        <span class="r-pill r-pill-emerald">3.05&times; Speedup</span>
+                    </summary>
+                    <div class="bench-table-wrap">
+                        <table class="bench-table">
+                            <thead>
+                                <tr>
+                                    <th>Configuration</th>
+                                    <th>Throughput (tok/s)</th>
+                                    <th>Extra Parameters</th>
+                                    <th>Verification</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Autoregressive Baseline (Qwen2.5-1.5B)</td>
+                                    <td>25.4 tok/s</td>
+                                    <td>0%</td>
+                                    <td>Exact</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BFG-Diff (Block-Diffusion Head)</strong></td>
+                                    <td><strong>77.4 tok/s (3.05&times;)</strong></td>
+                                    <td><strong>&lt;1%</strong></td>
+                                    <td><strong>Lossless</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <details class="bench-details">
+                    <summary class="bench-summary">
+                        <span>Exact Matrix Permanent &mdash; Circuit Complexity vs. Glynn+Gray</span>
+                        <span class="r-pill r-pill-teal">89.3% Fewer Mults</span>
+                    </summary>
+                    <div class="bench-table-wrap">
+                        <table class="bench-table">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Matrix Multiplications</th>
+                                    <th>Total Circuit Gates</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Glynn + Gray Code Baseline</td>
+                                    <td>100% (Baseline)</td>
+                                    <td>100% (Baseline)</td>
+                                    <td>15-year standard</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Synthesized Algebraic Circuit</strong></td>
+                                    <td><strong>&minus;89.3%</strong></td>
+                                    <td><strong>&minus;24.7%</strong></td>
+                                    <td><strong>Lean 4 Verified</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <details class="bench-details">
+                    <summary class="bench-summary">
+                        <span>Test &amp; Verification Suite Coverage</span>
+                        <span class="r-pill r-pill-signal">490+ Tests Passing</span>
+                    </summary>
+                    <div class="bench-table-wrap">
+                        <table class="bench-table">
+                            <thead>
+                                <tr>
+                                    <th>Domain</th>
+                                    <th>Framework</th>
+                                    <th>Checks</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ML Systems &amp; Evals</td>
+                                    <td>PyTorch / Pytest</td>
+                                    <td>210+</td>
+                                    <td><strong>Passing</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>C++20 Solvers &amp; CUDA Kernels</td>
+                                    <td>GoogleTest / CTest</td>
+                                    <td>280+</td>
+                                    <td><strong>Passing</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Formal Proofs</td>
+                                    <td>Lean 4</td>
+                                    <td>0 <code class="font-mono text-xs">sorry</code> stubs</td>
+                                    <td><strong>Machine-Checked</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- 6. Background, Experience & Final CTA -->
+        <section id="about" class="research-section">
+            <div>
+                <div class="section-kicker">Experience &amp; Education</div>
+                <h2 class="section-heading">Background &amp; Availability</h2>
+            </div>
+
+            <div class="r-two-col">
+                <article class="r-card reveal-init">
+                    <span class="r-pill r-pill-signal">Industry Experience</span>
+                    <h3 class="font-display font-bold text-xl text-ink">
+                        AI Systems &amp; Analytics Intern &mdash; Thinkster Math (US)
+                    </h3>
+                    <p class="font-mono text-xs text-ink-secondary">May 2026 &ndash; Jun 2026 &middot; Remote (US)</p>
+                    <p class="r-card-body">
+                        Built production AI evaluation and analytics pipelines for US edtech workloads, focusing on latency, reliability, and measurable student outcome telemetry.
+                    </p>
+                </article>
+
+                <article class="r-card reveal-init">
+                    <span class="r-pill r-pill-teal">Education</span>
+                    <h3 class="font-display font-bold text-xl text-ink">
+                        B.E. Computer Science &amp; Engineering (Expected 2027)
+                    </h3>
+                    <p class="font-mono text-xs text-ink-secondary">Government College of Engineering, Srirangam &middot; Trichy, India</p>
+                    <p class="r-card-body">
+                        Focused on ML systems, high-performance C++/CUDA engineering, and formal verification. Open to 2027 Research &amp; AI Infrastructure Internships.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Final CTA Band -->
+            <div class="r-card r-card-flagship r-cta-band">
+                <div class="flex flex-col gap-1.5">
+                    <h3 class="font-display font-bold text-xl text-ink">Interested in collaborating or hiring for 2027?</h3>
+                    <p class="r-card-body">
+                        Grab the 1-page Research CV or reach out directly via LinkedIn or email.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Research CV (PDF) &nearr;
+                    </a>
+                    <a href="https://www.linkedin.com/in/3dbarath/" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                        LinkedIn &nearr;
+                    </a>
+                    <a href="mailto:barathjack77@gmail.com" class="btn-outline">
+                        Email
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="r-footer">
+        <span>&copy; 2026 Barath B &middot; Research Portfolio</span>
+        <div class="flex flex-wrap items-center gap-5 font-mono text-xs">
+            <a href="../" class="transition-colors">Main Portfolio</a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="transition-colors">Research CV</a>
+            <a href="https://github.com/3DBarath" target="_blank" rel="noopener noreferrer" class="transition-colors">GitHub</a>
+            <a href="https://www.linkedin.com/in/3dbarath/" target="_blank" rel="noopener noreferrer" class="transition-colors">LinkedIn</a>
+            <a href="mailto:barathjack77@gmail.com" class="transition-colors">Email</a>
+        </div>
+    </footer>
+
+    <!-- Scoped Project Filter Script -->
+    <script>
+        (function () {
+            const buttons = document.querySelectorAll('.filter-btn[data-filter]');
+            const cards = document.querySelectorAll('#projects-grid article[data-category]');
+            if (!buttons.length || !cards.length) return;
+
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+                    buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+                    cards.forEach((card) => {
+                        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+                        card.style.display = match ? '' : 'none';
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <script type="module" src="../src/main.js"></script>
+</body>
+
+</html>
