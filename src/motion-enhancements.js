@@ -113,21 +113,18 @@ function initSpringInteractions({ animate, inView }) {
     );
   }
 
-  // Staggered spring reveal for Stack & Education columns
+  // Staggered spring reveal for Stack & Education columns (always visible by default)
   const stackCols = document.querySelectorAll('#stack .grid > div');
   if (stackCols.length && typeof inView === 'function') {
-    stackCols.forEach((col) => {
-      col.style.opacity = '0';
-    });
     inView('#stack', () => {
       stackCols.forEach((col, i) => {
         animate(
           col,
-          { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0px)'] },
-          { duration: 0.45, delay: i * 0.07, easing: easeSettle }
+          { transform: ['translateY(10px)', 'translateY(0px)'] },
+          { duration: 0.45, delay: i * 0.06, easing: easeSettle }
         );
       });
-    }, { amount: 0.15 });
+    }, { amount: 0.1 });
   }
 }
 
