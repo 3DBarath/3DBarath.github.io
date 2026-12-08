@@ -45,8 +45,7 @@ function initSpringInteractions({ animate, inView, spring }) {
     );
   }
 
-  // Tactile spring feedback on buttons and segmented tabs
-  document.querySelectorAll('.btn-primary, .btn-outline, .segmented-tab').forEach((el) => {
+  document.querySelectorAll('.btn-primary, .btn-outline, .segmented-tab, .m3-pill-btn').forEach((el) => {
     el.addEventListener('pointerdown', () => {
       animate(el, { scale: 0.96 }, { duration: 0.12 });
     });
@@ -56,6 +55,60 @@ function initSpringInteractions({ animate, inView, spring }) {
     el.addEventListener('pointerup', release);
     el.addEventListener('pointerleave', release);
   });
+
+  document.querySelectorAll('.m3-pill-btn').forEach((btn) => {
+    const arrow = btn.querySelector('.m3-pill-arrow');
+    if (!arrow) return;
+    btn.addEventListener('pointerenter', () => {
+      animate(
+        arrow,
+        { transform: 'translateX(3px) scale(1.08)' },
+        { easing: spring({ stiffness: 380, damping: 18 }) }
+      );
+    });
+    btn.addEventListener('pointerleave', () => {
+      animate(
+        arrow,
+        { transform: 'translateX(0px) scale(1)' },
+        { easing: spring({ stiffness: 340, damping: 22 }) }
+      );
+    });
+  });
+
+  document.querySelectorAll('.m3-blob').forEach((blob, idx) => {
+    const offset = idx % 2 === 0 ? 1 : -1;
+    animate(
+      blob,
+      {
+        transform: [
+          'translate3d(0px, 0px, 0px) scale(1)',
+          `translate3d(${offset * 8}px, -10px, 0px) scale(1.03)`,
+          'translate3d(0px, 0px, 0px) scale(1)',
+        ],
+      },
+      {
+        duration: 7 + idx * 1.4,
+        repeat: Infinity,
+        easing: 'ease-in-out',
+      }
+    );
+  });
+
+  const m3Cards = document.querySelectorAll('.m3-card');
+  if (m3Cards.length && typeof inView === 'function') {
+    inView(
+      '.m3-card',
+      (info) => {
+        const target = info.target || info;
+        animate(
+          target,
+          { opacity: [0.4, 1], transform: ['translateY(14px) scale(0.985)', 'translateY(0px) scale(1)'] },
+          { easing: spring({ stiffness: 240, damping: 22 }) }
+        );
+      },
+      { amount: 0.12 }
+    );
+  }
 
   // Staggered spring reveal for Stack & Education columns
   const stackCols = document.querySelectorAll('#stack .grid > div');
