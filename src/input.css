@@ -59,6 +59,7 @@
 
 .dark,
 .dark-theme {
+  color-scheme: dark;
   --canvas: #141715;
   --surface: #1C201D;
   --surface-subtle: #242926;
@@ -140,6 +141,7 @@
     scroll-padding-top: 5.5rem;
     background-color: var(--canvas);
     color: var(--ink);
+    color-scheme: light;
   }
 
   body {
@@ -267,10 +269,6 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   );
 }
 
-#hero {
-  background-color: var(--canvas);
-}
-
 .atmosphere-grid-field {
   position: fixed;
   inset: 0;
@@ -339,7 +337,7 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   .site-header,
   .nav-blur,
   .glass-panel {
-    background-color: color-mix(in srgb, var(--canvas) 74%, transparent);
+    background-color: color-mix(in srgb, var(--canvas) 96%, transparent);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--hairline);
@@ -394,7 +392,7 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
     left: 0;
     width: 100%;
     height: 1.5px;
-    background: linear-gradient(90deg, var(--signal), var(--signal-teal) 48%, transparent 100%);
+    background: linear-gradient(90deg, var(--m3-sage), var(--m3-sky) 48%, transparent 100%);
     transform-origin: left center;
     transform: scaleX(0);
     opacity: 0;
@@ -478,23 +476,23 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
     z-index: 0;
     opacity: 0.9;
     transition: background 600ms var(--ease-settle);
-    background: radial-gradient(ellipse 62% 58% at 52% 48%, rgba(34, 193, 214, 0.14) 0%, rgba(96, 150, 255, 0.04) 48%, transparent 74%);
+    background: radial-gradient(ellipse 62% 58% at 52% 48%, rgba(130, 183, 75, 0.14) 0%, rgba(244, 196, 68, 0.05) 48%, transparent 74%);
   }
 
   .cinema-stage[data-chapter="02"] .cinema-spotlight {
-    background: radial-gradient(ellipse 66% 58% at 50% 48%, rgba(96, 150, 255, 0.16) 0%, rgba(96, 150, 255, 0.04) 50%, transparent 76%);
+    background: radial-gradient(ellipse 66% 58% at 50% 48%, rgba(79, 168, 224, 0.16) 0%, rgba(130, 183, 75, 0.05) 50%, transparent 76%);
   }
 
   .cinema-stage[data-chapter="03"] .cinema-spotlight {
-    background: radial-gradient(ellipse 64% 56% at 58% 42%, rgba(52, 211, 153, 0.12) 0%, rgba(96, 150, 255, 0.04) 48%, transparent 74%);
+    background: radial-gradient(ellipse 64% 56% at 58% 42%, rgba(244, 196, 68, 0.15) 0%, rgba(130, 183, 75, 0.05) 48%, transparent 74%);
   }
 
   .cinema-stage[data-chapter="04"] .cinema-spotlight {
-    background: radial-gradient(ellipse 66% 58% at 50% 48%, rgba(186, 198, 228, 0.14) 0%, rgba(96, 150, 255, 0.04) 52%, transparent 76%);
+    background: radial-gradient(ellipse 66% 58% at 50% 48%, rgba(255, 90, 67, 0.12) 0%, rgba(244, 196, 68, 0.05) 52%, transparent 76%);
   }
 
   .cinema-stage[data-chapter="05"] .cinema-spotlight {
-    background: radial-gradient(ellipse 62% 56% at 50% 48%, rgba(130, 150, 240, 0.14) 0%, transparent 72%);
+    background: radial-gradient(ellipse 62% 56% at 50% 48%, rgba(130, 183, 75, 0.14) 0%, rgba(79, 168, 224, 0.06) 48%, transparent 72%);
   }
 
   .light-theme .cinema-spotlight {
@@ -503,25 +501,32 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 
   /* Smooth Hardware-Accelerated Exhibition Panel Transitions */
   .cinema-panel {
-    position: absolute;
-    inset: 0;
+    display: none;
+    position: relative;
     z-index: 1;
-    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     opacity: 0;
     pointer-events: none;
-    transform: translate3d(0, 18px, 0) scale(0.975);
-    transition: opacity 420ms var(--ease-settle), transform 520ms var(--ease-settle);
-    will-change: opacity, transform;
   }
 
   .cinema-panel.is-active {
-    position: relative;
+    display: flex;
     opacity: 1;
     pointer-events: auto;
-    transform: translate3d(0, 0, 0) scale(1);
+    animation: m3PanelEnter 360ms var(--ease-settle) both;
+  }
+
+  @keyframes m3PanelEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
   }
 
   /* Subtle focus highlight inside GCES Hostel dual stage when scrolling 01a -> 01b */
@@ -792,44 +797,28 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   .segmented-tab {
     position: relative;
     min-height: 2rem;
-    padding: 0.35rem 0.72rem;
-    border-radius: 0.375rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
     font-size: 0.75rem;
     line-height: 1.2;
     font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
     color: var(--ink-secondary);
+    background-color: transparent;
     cursor: pointer;
-    overflow: hidden;
-    isolation: isolate;
-    transition: color 180ms var(--ease-settle), transform 180ms var(--ease-settle);
-  }
-
-  .segmented-tab::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background-color: var(--milk);
-    transform-origin: center bottom;
-    transform: scale(0);
-    transition: transform 240ms var(--ease-jelly);
-    z-index: -1;
+    transition: color 180ms var(--ease-settle), background-color 200ms var(--ease-settle), transform 180ms var(--ease-jelly);
   }
 
   .segmented-tab:hover {
     color: var(--ink);
+    background-color: var(--surface-subtle);
   }
 
   .segmented-tab[aria-selected="true"],
   .segmented-tab.is-active {
-    color: var(--milk-ink);
-  }
-
-  .segmented-tab[aria-selected="true"]::before,
-  .segmented-tab.is-active::before {
-    transform: scale(1);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-ink);
   }
 
   /* Subpage Compatibility Glass Surface with Specular Border */
@@ -1078,14 +1067,14 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
     padding: 1.05rem 1.15rem;
     margin-right: 0;
     margin-top: 1.5rem;
-    border-radius: 1.15rem;
-    background: linear-gradient(155deg, rgba(14, 18, 28, 0.72) 0%, rgba(8, 11, 18, 0.62) 100%);
-    backdrop-filter: blur(26px) saturate(135%);
-    -webkit-backdrop-filter: blur(26px) saturate(135%);
-    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--hairline-strong);
     box-shadow:
-      0 32px 68px -20px rgba(0, 0, 0, 0.78),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      0 24px 52px -18px rgba(31, 36, 33, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
     transition: transform 420ms var(--ease-settle), border-color 300ms var(--ease-settle);
   }
 
@@ -1098,15 +1087,16 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 
   .hero-specimen-stage:hover .hero-glass-plate {
     transform: translateY(-3px);
-    border-color: rgba(145, 185, 255, 0.26);
+    border-color: color-mix(in srgb, var(--m3-sage) 55%, var(--hairline-strong));
   }
 
-  .light-theme .hero-glass-plate {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(244, 246, 252, 0.66) 100%);
-    border-color: rgba(10, 12, 18, 0.12);
+  .dark .hero-glass-plate,
+  .dark-theme .hero-glass-plate {
+    background: linear-gradient(155deg, rgba(28, 32, 29, 0.88) 0%, rgba(20, 23, 21, 0.82) 100%);
+    border-color: rgba(245, 243, 236, 0.14);
     box-shadow:
-      0 24px 52px -18px rgba(10, 12, 18, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      0 32px 68px -20px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   /* Authentic CachyOS Terminal Display & Multi-View Exhibition (aztrox-release) */
@@ -1375,23 +1365,22 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
     pointer-events: none;
     z-index: 0;
     background:
-      radial-gradient(ellipse 56% 80% at 82% 40%, rgba(96, 150, 255, 0.14) 0%, transparent 68%),
-      radial-gradient(circle 320px at 16% 80%, rgba(34, 193, 214, 0.08) 0%, transparent 72%);
+      radial-gradient(ellipse 56% 80% at 82% 40%, rgba(130, 183, 75, 0.14) 0%, transparent 68%),
+      radial-gradient(circle 320px at 16% 80%, rgba(244, 196, 68, 0.10) 0%, transparent 72%);
   }
 
-  .light-theme .contact-aura {
+  .dark .contact-aura,
+  .dark-theme .contact-aura {
     background:
-      radial-gradient(ellipse 56% 80% at 82% 40%, rgba(37, 99, 235, 0.08) 0%, transparent 68%),
-      radial-gradient(circle 320px at 16% 80%, rgba(14, 139, 160, 0.05) 0%, transparent 72%);
+      radial-gradient(ellipse 56% 80% at 82% 40%, rgba(140, 196, 82, 0.12) 0%, transparent 68%),
+      radial-gradient(circle 320px at 16% 80%, rgba(94, 180, 232, 0.08) 0%, transparent 72%);
   }
 
   #mobile-menu {
     position: fixed;
     inset: 0;
-    z-index: 50;
-    background-color: color-mix(in srgb, var(--canvas) 90%, transparent);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    z-index: 60;
+    background-color: var(--canvas);
     overflow-y: auto;
     justify-content: flex-start;
     padding-top: 4.75rem;
@@ -1735,8 +1724,8 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 }
 
 .reveal-init {
-  opacity: 0;
-  transform: translateY(12px);
+  opacity: 1;
+  transform: none;
   transition: opacity 380ms var(--ease-settle), transform 380ms var(--ease-settle);
 }
 
