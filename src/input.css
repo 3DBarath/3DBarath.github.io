@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *, :not(.light-theme) *));
+@custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
 @source "../index.html";
 @source "../**/*.html";
 @source "../src/**/*.js";
@@ -9,90 +9,96 @@
    ========================================================================== */
 
 :root {
-  --canvas: #06070b;
-  --surface: #0d1017;
-  --surface-subtle: #141925;
-  --surface-hover: #1b2232;
-  --ink: #f5f6f8;
-  --ink-secondary: #b6bfce;
-  --ink-muted: #8490a6;
-  --hairline: rgba(245, 246, 248, 0.095);
-  --hairline-strong: rgba(245, 246, 248, 0.22);
+  --canvas: #FAF8F2;
+  --surface: #FFFFFF;
+  --surface-subtle: #F2EFE6;
+  --surface-hover: #EAE5D9;
+  --ink: #1F2421;
+  --ink-secondary: #434A46;
+  --ink-muted: #525955;
+  --hairline: rgba(31, 36, 33, 0.12);
+  --hairline-strong: rgba(31, 36, 33, 0.24);
 
-  --m3-sage: #34d399;
-  --m3-amber: #d4d4d8;
-  --m3-coral: #ffffff;
-  --m3-sky: #6096ff;
+  /* Expressive Color Fields */
+  --m3-sage: #82B74B;
+  --m3-amber: #F4C444;
+  --m3-coral: #FF5A43;
+  --m3-sky: #4FA8E0;
 
-  --milk: #ffffff;
-  --milk-ink: #06070b;
-  --signal: #6096ff;
-  --signal-teal: #22c1d6;
-  --signal-emerald: #34d399;
-  --btn-bg: rgba(255, 255, 255, 0.035);
-  --btn-primary-bg: #ffffff;
-  --btn-primary-ink: #06070b;
-  --btn-primary-border: #ffffff;
+  /* High-Contrast Primary & Signal Accents */
+  --milk: #1F2421;
+  --milk-ink: #FAF8F2;
+  --signal: #82B74B;
+  --signal-teal: #4FA8E0;
+  --signal-emerald: #82B74B;
+  --btn-bg: rgba(255, 255, 255, 0.85);
+  --btn-primary-bg: #1F2421;
+  --btn-primary-ink: #FAF8F2;
+  --btn-primary-border: #1F2421;
 
-  --brand-dark: #06070b;
-  --brand-accent: #f5f6f8;
-  --brand-muted: #b6bfce;
-  --brand-surface: #0d1017;
-  --brand-surface-hover: #1b2232;
-  --brand-border: rgba(245, 246, 248, 0.095);
-  --brand-border-hover: rgba(245, 246, 248, 0.22);
-  --brand-code-bg: #141925;
-  --accent-emerald: #ffffff;
-  --accent-emerald-subtle: rgba(255, 255, 255, 0.08);
-  --accent-indigo: #d4d4d8;
+  /* Subpage compatibility tokens */
+  --brand-dark: #FAF8F2;
+  --brand-accent: #1F2421;
+  --brand-muted: #4A524D;
+  --brand-surface: #FFFFFF;
+  --brand-surface-hover: #F2EFE6;
+  --brand-border: rgba(31, 36, 33, 0.12);
+  --brand-border-hover: rgba(31, 36, 33, 0.24);
+  --brand-code-bg: #F2EFE6;
+  --accent-emerald: #82B74B;
+  --accent-emerald-subtle: rgba(130, 183, 75, 0.14);
+  --accent-indigo: #4FA8E0;
 
-  --ease-jelly: cubic-bezier(0.34, 1.35, 0.64, 1);
+  /* Motion Curves */
+  --ease-jelly: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --card-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.78);
-  --bezel-edge: rgba(255, 255, 255, 0.22);
+  --card-shadow: 0 20px 44px -16px rgba(31, 36, 33, 0.10);
+  --bezel-edge: rgba(31, 36, 33, 0.14);
 }
 
-.light-theme {
-  --canvas: #f7f8fb;
-  --surface: #ffffff;
-  --surface-subtle: #eef0f6;
-  --surface-hover: #e5e8f0;
-  --ink: #0a0c12;
-  --ink-secondary: #3a4354;
-  --ink-muted: #525d70;
-  --hairline: rgba(10, 12, 18, 0.105);
-  --hairline-strong: rgba(10, 12, 18, 0.24);
+.dark,
+.dark-theme {
+  color-scheme: dark;
+  --canvas: #161B18;
+  --surface: #202723;
+  --surface-subtle: #28312C;
+  --surface-hover: #313C36;
+  --ink: #F7F4EB;
+  --ink-secondary: #CBD2CC;
+  --ink-muted: #98A39B;
+  --hairline: rgba(247, 244, 235, 0.13);
+  --hairline-strong: rgba(247, 244, 235, 0.26);
 
-  --m3-sage: #059669;
-  --m3-amber: #3f3f46;
-  --m3-coral: #2563eb;
-  --m3-sky: #0e8ba0;
+  --m3-sage: #7CB342;
+  --m3-amber: #F0BE3D;
+  --m3-coral: #F25C46;
+  --m3-sky: #4CA3D9;
 
-  --milk: #0a0c12;
-  --milk-ink: #ffffff;
-  --signal: #2563eb;
-  --signal-teal: #0e8ba0;
-  --signal-emerald: #059669;
-  --btn-bg: rgba(255, 255, 255, 0.72);
-  --btn-primary-bg: #0a0c12;
-  --btn-primary-ink: #ffffff;
-  --btn-primary-border: #0a0c12;
+  --milk: #FAF8F2;
+  --milk-ink: #1F2421;
+  --signal: #8CC452;
+  --signal-teal: #5EB4E8;
+  --signal-emerald: #8CC452;
+  --btn-bg: rgba(255, 255, 255, 0.06);
+  --btn-primary-bg: #FAF8F2;
+  --btn-primary-ink: #1F2421;
+  --btn-primary-border: #FAF8F2;
 
-  --brand-dark: #f7f8fb;
-  --brand-accent: #0a0c12;
-  --brand-muted: #3a4354;
-  --brand-surface: #ffffff;
-  --brand-surface-hover: #eef0f6;
-  --brand-border: rgba(10, 12, 18, 0.105);
-  --brand-border-hover: rgba(10, 12, 18, 0.24);
-  --brand-code-bg: #eef0f6;
-  --accent-emerald: #0a0c12;
-  --accent-emerald-subtle: rgba(10, 12, 18, 0.06);
-  --accent-indigo: #3f3f46;
+  --brand-dark: #141715;
+  --brand-accent: #F5F3EC;
+  --brand-muted: #C4C9C5;
+  --brand-surface: #1C201D;
+  --brand-surface-hover: #242926;
+  --brand-border: rgba(245, 243, 236, 0.12);
+  --brand-border-hover: rgba(245, 243, 236, 0.24);
+  --brand-code-bg: #242926;
+  --accent-emerald: #8CC452;
+  --accent-emerald-subtle: rgba(140, 196, 82, 0.14);
+  --accent-indigo: #5EB4E8;
 
-  --card-shadow: 0 24px 52px -18px rgba(10, 12, 18, 0.13);
-  --bezel-edge: rgba(255, 255, 255, 0.26);
+  --card-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.65);
+  --bezel-edge: rgba(255, 255, 255, 0.16);
 }
 
 @theme {
