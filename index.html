@@ -136,22 +136,22 @@
         <!-- ================================================================
              BAND 1 · WILDROOT M3 EXPRESSIVE HERO
              ================================================================ -->
-        <section id="hero" class="relative flex flex-col justify-between pb-2 mb-2 overflow-visible">
-            <!-- Sweeping Organic Sage-Green SVG Wave -->
-            <div class="pointer-events-none hidden md:block fixed top-0 right-0 -z-0" style="width: min(44vw, 640px); height: 580px;" aria-hidden="true">
+        <section id="hero" class="relative flex flex-col justify-between pb-2 mb-4 overflow-visible">
+            <!-- Sweeping Organic Sage-Green SVG Wave (hero-scoped, full-bleed right) -->
+            <div class="pointer-events-none hidden md:block absolute -top-20 z-0" style="right: calc(50% - 50vw); width: min(44vw, 640px); height: 590px;" aria-hidden="true">
                 <svg viewBox="0 0 640 580" fill="none" preserveAspectRatio="none" class="w-full h-full">
-                    <path d="M240 0H640V460C560 520 440 560 320 530C200 500 130 410 150 300C170 190 250 140 240 0Z" fill="#82B74B" fill-opacity="0.9"/>
+                    <path d="M240 0H640V460C560 520 440 560 320 530C200 500 130 410 150 300C170 190 250 140 240 0Z" fill="#82B74B" fill-opacity="0.92"/>
                 </svg>
             </div>
             <div class="m3-blob m3-blob-sky hidden md:block" aria-hidden="true"></div>
             <div class="m3-blob m3-blob-coral hidden md:block" aria-hidden="true"></div>
 
             <!-- Bold Display Headline + Android Showcase -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-2 lg:py-4">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-2 lg:py-4">
                 <div class="lg:col-span-7 space-y-5">
-                    <h1 class="hero-display !text-[clamp(2.5rem,4.5vw,3.9rem)] !leading-[1.03]">
+                    <h1 class="hero-display !text-[clamp(2.6rem,4.6vw,4.1rem)] !leading-[1.02]">
                         Android apps &amp;<br>
-                        <span class="hero-display-muted">the systems</span> that ship them.
+                        the systems that ship them.
                     </h1>
 
                     <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
@@ -223,85 +223,69 @@
             </div>
         </section>
 
-        <div class="m3-wave-divider" aria-hidden="true">
-            <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="w-full h-8">
-                <path d="M0,20 Q60,0 120,20 T240,20 T360,20 T480,20 T600,20 T720,20 T840,20 T960,20 T1080,20 T1200,20" fill="none" stroke="currentColor" stroke-width="2.5"/>
-            </svg>
-        </div>
-
-        <!-- Centered Prompt + 4 Pastel-Tinted M3 Tonal Cards -->
-        <section class="mb-24 pt-2" aria-label="Production highlights">
-            <div class="text-center max-w-2xl mx-auto mb-8">
-                <h2 class="text-2xl sm:text-3xl font-display font-bold tracking-tight text-ink">Built for daily production load</h2>
+        <!-- Wildroot-style Wavy Flanking Prompt + 4 Tonal Cards -->
+        <section class="relative z-10 mb-24 pt-4" aria-label="Production highlights">
+            <div class="flex items-center justify-center gap-5 max-w-4xl mx-auto mb-7">
+                <svg class="hidden sm:block flex-1 h-3 text-[var(--m3-sage)]" viewBox="0 0 280 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 6 Q 17.5 1 35 6 T 70 6 T 105 6 T 140 6 T 175 6 T 210 6 T 245 6 T 280 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>
+                <h2 class="text-xl sm:text-2xl font-display font-bold tracking-tight text-ink whitespace-nowrap">Built for daily production load</h2>
+                <svg class="hidden sm:block flex-1 h-3 text-[var(--m3-sage)]" viewBox="0 0 280 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 6 Q 17.5 1 35 6 T 70 6 T 105 6 T 140 6 T 175 6 T 210 6 T 245 6 T 280 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <a href="#work" class="m3-card m3-card--sage m3-tonal-sage p-6 flex flex-col justify-between gap-6 group">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="m3-icon-badge m3-badge-sage shrink-0" aria-hidden="true">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="#work" class="m3-card m3-card--sage m3-tonal-sage p-5 flex items-center gap-4 group">
+                    <span class="m3-icon-badge m3-badge-sage shrink-0" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">1,200+ DAU</div>
+                        <div class="text-xs text-ink-secondary mt-1 leading-snug">Live Google Play hostel app</div>
                     </div>
-                    <div>
-                        <div class="text-3xl font-display font-bold tabular-nums text-ink">1,200+</div>
-                        <div class="text-xs font-mono text-ink-secondary mt-1">Daily active users &middot; GCES Hostel</div>
-                    </div>
-                    <div class="flex justify-end">
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                        </span>
-                    </div>
+                    <span class="m3-pill-arrow !w-7 !h-7 self-end shrink-0" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                    </span>
                 </a>
 
-                <a href="#work" class="m3-card m3-card--sky m3-tonal-sky p-6 flex flex-col justify-between gap-6 group">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="m3-icon-badge m3-badge-sky shrink-0" aria-hidden="true">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-                        </span>
+                <a href="#work-connectlnx" class="m3-card m3-card--sky m3-tonal-sky p-5 flex items-center gap-4 group">
+                    <span class="m3-icon-badge m3-badge-sky shrink-0" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">5&times; TCP NIO</div>
+                        <div class="text-xs text-ink-secondary mt-1 leading-snug">Parallel LAN transfer engine</div>
                     </div>
-                    <div>
-                        <div class="text-3xl font-display font-bold tabular-nums text-ink">5&times; TCP</div>
-                        <div class="text-xs font-mono text-ink-secondary mt-1">Parallel NIO sockets &middot; ConnectLnx</div>
-                    </div>
-                    <div class="flex justify-end">
-                        <span class="m3-pill-arrow m3-pill-arrow--sky" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                        </span>
-                    </div>
+                    <span class="m3-pill-arrow m3-pill-arrow--sky !w-7 !h-7 self-end shrink-0" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                    </span>
                 </a>
 
-                <a href="#research" class="m3-card m3-card--amber m3-tonal-amber p-6 flex flex-col justify-between gap-6 group">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="m3-icon-badge m3-badge-amber shrink-0" aria-hidden="true">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                        </span>
+                <a href="#research" class="m3-card m3-card--amber m3-tonal-amber p-5 flex items-center gap-4 group">
+                    <span class="m3-icon-badge m3-badge-amber shrink-0" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">37.7% Depth</div>
+                        <div class="text-xs text-ink-secondary mt-1 leading-snug">Oracle routing ceiling on XSum</div>
                     </div>
-                    <div>
-                        <div class="text-3xl font-display font-bold tabular-nums text-ink">37.7%</div>
-                        <div class="text-xs font-mono text-ink-secondary mt-1">Oracle depth ceiling &middot; XSum</div>
-                    </div>
-                    <div class="flex justify-end">
-                        <span class="m3-pill-arrow m3-pill-arrow--amber" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                        </span>
-                    </div>
+                    <span class="m3-pill-arrow m3-pill-arrow--amber !w-7 !h-7 self-end shrink-0" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                    </span>
                 </a>
 
-                <a href="#work" class="m3-card m3-card--coral m3-tonal-coral p-6 flex flex-col justify-between gap-6 group">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="m3-icon-badge m3-badge-coral shrink-0" aria-hidden="true">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </span>
+                <a href="#work-aztrox" class="m3-card m3-card--coral m3-tonal-coral p-5 flex items-center gap-4 group">
+                    <span class="m3-icon-badge m3-badge-coral shrink-0" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">9 Products</div>
+                        <div class="text-xs text-ink-secondary mt-1 leading-snug">Shipped via aztrox-release CLI</div>
                     </div>
-                    <div>
-                        <div class="text-3xl font-display font-bold tabular-nums text-ink">9 Products</div>
-                        <div class="text-xs font-mono text-ink-secondary mt-1">4 surfaces &middot; aztrox-release</div>
-                    </div>
-                    <div class="flex justify-end">
-                        <span class="m3-pill-arrow m3-pill-arrow--coral" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                        </span>
-                    </div>
+                    <span class="m3-pill-arrow m3-pill-arrow--coral !w-7 !h-7 self-end shrink-0" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                    </span>
                 </a>
             </div>
         </section>
@@ -1148,12 +1132,12 @@
                                             <div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75 flex items-center justify-center text-ink">&#9812;</div><div class="bg-surface-subtle/65"></div>
                                         </div>
                                     </div>
-                                    <div class="col-span-6 space-y-3 font-mono text-xs tabular-nums">
-                                        <div class="text-ink font-semibold text-sm pb-2 border-b border-hairline">Stockfish C++ Runtime</div>
-                                        <div class="flex justify-between py-2 border-b border-hairline"><span class="text-ink-muted">Binding</span><span class="text-ink font-semibold">C++ GDExtension</span></div>
-                                        <div class="flex justify-between py-2 border-b border-hairline"><span class="text-ink-muted">Search Eval</span><span class="text-ink font-semibold">Re8# &middot; Depth 22</span></div>
-                                        <div class="flex justify-between py-2 border-b border-hairline"><span class="text-ink-muted">Engine Loop</span><span class="text-ink font-semibold">60fps Non-Blocking</span></div>
-                                        <div class="flex justify-between py-2"><span class="text-ink-muted">Arcade Mode</span><span class="text-ink font-semibold">Zero-Latency Local</span></div>
+                                    <div class="col-span-6 space-y-1 font-mono text-xs tabular-nums">
+                                        <div class="text-ink font-semibold text-sm px-1 pb-2.5 border-b border-hairline">Stockfish C++ Runtime</div>
+                                        <div class="flex justify-between px-1 py-2.5 border-b border-hairline"><span class="text-ink-muted">Binding</span><span class="text-ink font-semibold">C++ GDExtension</span></div>
+                                        <div class="flex justify-between px-1 py-2.5 border-b border-hairline"><span class="text-ink-muted">Search Eval</span><span class="text-ink font-semibold">Re8# &middot; Depth 22</span></div>
+                                        <div class="flex justify-between px-1 py-2.5 border-b border-hairline"><span class="text-ink-muted">Engine Loop</span><span class="text-ink font-semibold">60fps Non-Blocking</span></div>
+                                        <div class="flex justify-between px-1 py-2.5"><span class="text-ink-muted">Arcade Mode</span><span class="text-ink font-semibold">Zero-Latency Local</span></div>
                                     </div>
                                 </div>
                             </div>
