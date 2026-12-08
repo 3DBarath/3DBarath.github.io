@@ -23,6 +23,7 @@ export async function initMotionEnhancements() {
 
   if (motionLib?.animate) {
     initSpringInteractions(motionLib);
+    initScrollChoreography(motionLib);
   }
 
   if (typeof animeLib === 'function') {
@@ -35,43 +36,114 @@ export async function initMotionEnhancements() {
   }
 }
 
-function initSpringInteractions({ animate, inView, spring }) {
-  const heroStage = document.querySelector('.hero-specimen-stage');
-  if (heroStage) {
+function initSpringInteractions({ animate, inView }) {
+  const easeJelly = [0.34, 1.35, 0.64, 1];
+  const easeSettle = [0.16, 1, 0.3, 1];
+
+  const heroWave = document.querySelector('#hero .m3-hero-wave');
+  if (heroWave) {
     animate(
-      heroStage,
-      { opacity: [0, 1], transform: ['translateY(18px) scale(0.985)', 'translateY(0px) scale(1)'] },
-      { duration: 0.75, easing: spring({ stiffness: 220, damping: 24, mass: 0.9 }) }
+      heroWave,
+      { transform: ['translateX(24px) scale(0.97)', 'translateX(0px) scale(1)'] },
+      { duration: 0.75, easing: easeSettle }
     );
   }
 
-  // Tactile spring feedback on buttons and segmented tabs
-  document.querySelectorAll('.btn-primary, .btn-outline, .segmented-tab').forEach((el) => {
+  const heroPhone = document.querySelector('#hero .hardware-phone');
+  if (heroPhone) {
+    animate(
+      heroPhone,
+      { transform: ['translateY(14px) scale(0.975)', 'translateY(0px) scale(1)'] },
+      { duration: 0.65, easing: easeSettle }
+    );
+  }
+
+  const heroBadge = document.querySelector('#hero .m3-hero-live-badge');
+  if (heroBadge) {
+    animate(
+      heroBadge,
+      { transform: ['rotate(-9deg) scale(0.9)', 'rotate(-4deg) scale(1)'] },
+      { duration: 0.55, delay: 0.14, easing: easeJelly }
+    );
+  }
+
+  document.querySelectorAll('.btn-primary, .btn-outline, .segmented-tab, .m3-pill-btn').forEach((el) => {
     el.addEventListener('pointerdown', () => {
       animate(el, { scale: 0.96 }, { duration: 0.12 });
     });
     const release = () => {
-      animate(el, { scale: 1 }, { easing: spring({ stiffness: 420, damping: 22 }) });
+      animate(el, { scale: 1 }, { duration: 0.32, easing: easeJelly });
     };
     el.addEventListener('pointerup', release);
     el.addEventListener('pointerleave', release);
   });
 
-  // Staggered spring reveal for Stack & Education columns
+  document.querySelectorAll('.m3-pill-btn').forEach((btn) => {
+    const arrow = btn.querySelector('.m3-pill-arrow');
+    if (!arrow) return;
+    btn.addEventListener('pointerenter', () => {
+      animate(
+        arrow,
+        { transform: 'translateX(3px) scale(1.08)' },
+        { duration: 0.28, easing: easeJelly }
+      );
+    });
+    btn.addEventListener('pointerleave', () => {
+      animate(
+        arrow,
+        { transform: 'translateX(0px) scale(1)' },
+        { duration: 0.24, easing: easeSettle }
+      );
+    });
+  });
+
+  document.querySelectorAll('.m3-blob').forEach((blob, idx) => {
+    const offset = idx % 2 === 0 ? 1 : -1;
+    animate(
+      blob,
+      {
+        transform: [
+          'translate3d(0px, 0px, 0px) scale(1)',
+          `translate3d(${offset * 8}px, -10px, 0px) scale(1.03)`,
+          'translate3d(0px, 0px, 0px) scale(1)',
+        ],
+      },
+      {
+        duration: 7 + idx * 1.4,
+        repeat: Infinity,
+        easing: 'ease-in-out',
+      }
+    );
+  });
+
+  const m3Cards = document.querySelectorAll('.m3-card');
+  if (m3Cards.length && typeof inView === 'function') {
+    inView(
+      '.m3-card',
+      (info) => {
+        const target = info.target || info;
+        animate(
+          target,
+          { opacity: [0.4, 1], transform: ['translateY(14px) scale(0.985)', 'translateY(0px) scale(1)'] },
+          { duration: 0.45, easing: easeJelly }
+        );
+      },
+      { amount: 0.12 }
+    );
+  }
+
+  // Staggered spring reveal for Stack & Education columns (always visible by default)
   const stackCols = document.querySelectorAll('#stack .grid > div');
   if (stackCols.length && typeof inView === 'function') {
-    stackCols.forEach((col) => {
-      col.style.opacity = '0';
-    });
     inView('#stack', () => {
       stackCols.forEach((col, i) => {
         animate(
           col,
-          { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0px)'] },
-          { delay: i * 0.07, easing: spring({ stiffness: 260, damping: 24 }) }
+          { transform: ['translateY(10px)', 'translateY(0px)'] },
+          { duration: 0.45, delay: i * 0.06, easing: easeSettle }
         );
       });
-    }, { amount: 0.15 });
+    }, { amount: 0.1 });
   }
 }
 
@@ -176,9 +248,9 @@ function initResearchChartAnimation(anime) {
 }
 
 function initHeroSpecimenTilt(Ola) {
-  const stage = document.querySelector('.hero-specimen-stage');
-  const device = document.querySelector('.hero-device-wrap');
-  const plate = document.querySelector('.hero-glass-plate');
+  const stage = document.querySelector('#hero .lg\\:col-span-5');
+  const device = document.querySelector('#hero .hardware-phone');
+  const plate = document.querySelector('#hero .m3-hero-live-badge');
   if (!stage || !device) return;
 
   // Skip on touch-primary devices
@@ -196,7 +268,7 @@ function initHeroSpecimenTilt(Ola) {
 
     device.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
     if (plate) {
-      plate.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
+      plate.style.transform = `rotate(-4deg) translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
     }
 
     const settled =
@@ -243,4 +315,82 @@ function initHeroSpecimenTilt(Ola) {
     pos.py = 0;
     ensureLoop();
   });
+}
+
+function initScrollChoreography({ animate, inView, scroll }) {
+  const easeJelly = [0.34, 1.35, 0.64, 1];
+  const easeSettle = [0.16, 1, 0.3, 1];
+
+  const heroCopy = document.querySelectorAll('#hero .lg\\:col-span-7 > *');
+  if (heroCopy.length) {
+    heroCopy.forEach((el, idx) => {
+      animate(
+        el,
+        { opacity: [0.2, 1], transform: ['translateY(12px)', 'translateY(0px)'] },
+        { duration: 0.48, delay: idx * 0.06, easing: easeSettle }
+      );
+    });
+  }
+
+  const heroSection = document.querySelector('#hero');
+  const heroWave = document.querySelector('#hero .m3-hero-wave');
+  if (heroSection && heroWave && typeof scroll === 'function') {
+    scroll(
+      animate(heroWave, { transform: ['translateY(0px)', 'translateY(42px)'] }, { easing: 'linear' }),
+      { target: heroSection, offset: ['start start', 'end start'] }
+    );
+  }
+
+  if (typeof inView === 'function') {
+    const expItems = document.querySelectorAll('#experience .space-y-8 > div, #experience article');
+    if (expItems.length) {
+      inView(
+        '#experience',
+        () => {
+          expItems.forEach((item, idx) => {
+            animate(
+              item,
+              { opacity: [0.35, 1], transform: ['translateX(-12px)', 'translateX(0px)'] },
+              { duration: 0.46, delay: idx * 0.07, easing: easeSettle }
+            );
+          });
+        },
+        { amount: 0.12 }
+      );
+    }
+
+    const stackPills = document.querySelectorAll('#stack .flex-wrap > span');
+    if (stackPills.length) {
+      inView(
+        '#stack',
+        () => {
+          stackPills.forEach((pill, idx) => {
+            animate(
+              pill,
+              { opacity: [0.25, 1], transform: ['scale(0.9)', 'scale(1)'] },
+              { duration: 0.36, delay: Math.min(idx * 0.02, 0.4), easing: easeJelly }
+            );
+          });
+        },
+        { amount: 0.12 }
+      );
+    }
+
+    const contactEls = document.querySelectorAll('#contact h2, #contact p, #contact .m3-pill-btn');
+    if (contactEls.length) {
+      inView(
+        '#contact',
+        () => {
+          contactEls.forEach((el, idx) => {
+            animate(
+              el,
+              { opacity: [0.25, 1], transform: ['translateY(14px)', 'translateY(0px)'] },
+              { duration: 0.48, delay: idx * 0.07, easing: easeJelly }
+            );
+          });
+        },
+        { amount: 0.18 }
+      );
+    }
+  }
 }
