@@ -362,9 +362,9 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   /* Open Borderless Sticky Exhibition Space (Right Column on Desktop) */
   .cinema-stage {
     position: sticky;
-    top: 5rem;
-    height: calc(100vh - 9.5rem);
-    min-height: 520px;
+    top: 4.5rem;
+    height: calc(100vh - 5.25rem);
+    min-height: 460px;
     max-height: 700px;
     display: flex;
     flex-direction: column;
@@ -376,11 +376,12 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   .cinema-viewport {
     position: relative;
     flex: 1;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: visible;
-    padding: 1.5rem 0;
+    padding: 0.75rem 0;
   }
 
   /* Shifting Studio Spotlight Behind Floating Artifacts (Zero boxed border!) */
