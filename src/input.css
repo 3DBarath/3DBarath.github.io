@@ -735,8 +735,9 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 
   .segmented-tab[aria-selected="true"],
   .segmented-tab.is-active {
-    background-color: var(--btn-primary-bg);
-    color: var(--btn-primary-ink);
+    background-color: color-mix(in srgb, var(--m3-amber) 90%, var(--surface));
+    color: #1F2421;
+    border: 1px solid rgba(31, 36, 33, 0.14);
   }
 
   /* Subpage Compatibility Glass Surface with Specular Border */
