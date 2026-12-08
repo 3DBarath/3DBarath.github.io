@@ -3,6 +3,7 @@
  * Scroll-Driven Exhibition Choreography + Interactive Engineering Artifacts
  */
 
+import { initAtmosphere, setAtmosphereChapter } from './visual-modes.js?v=27';
 import { initMotionEnhancements } from './motion-enhancements.js?v=1';
 
 let setExpenseFanFocus = null;
@@ -10,6 +11,7 @@ let activateConnectLnxStep = null;
 let activateAztroxView = null;
 
 document.addEventListener('DOMContentLoaded', () => {
+  initAtmosphere();
   initThemeToggle();
   initNavUnderline();
   initScrollProgressAndSpy();
@@ -34,19 +36,17 @@ function initThemeToggle() {
   if (!buttons.length) return;
 
   function syncThemeUI() {
-    const isDark =
-      document.documentElement.classList.contains('dark-theme') ||
-      document.documentElement.classList.contains('dark');
+    const isLight = document.documentElement.classList.contains('light-theme');
     const sunIcon = document.getElementById('sun-icon');
     const moonIcon = document.getElementById('moon-icon');
     const label = document.getElementById('theme-label');
 
     if (sunIcon && moonIcon) {
-      sunIcon.classList.toggle('hidden', !isDark);
-      moonIcon.classList.toggle('hidden', isDark);
+      sunIcon.classList.toggle('hidden', isLight);
+      moonIcon.classList.toggle('hidden', !isLight);
     }
     if (label) {
-      label.textContent = isDark ? 'Light mode' : 'Dark mode';
+      label.textContent = isLight ? 'Dark mode' : 'Light mode';
     }
   }
 
@@ -58,14 +58,9 @@ function initThemeToggle() {
       const canTransition = Boolean(document.startViewTransition) && !reducedMotion;
 
       const performToggle = () => {
-        const isDark =
-          document.documentElement.classList.contains('dark-theme') ||
-          document.documentElement.classList.contains('dark');
-        const nextDark = !isDark;
-        document.documentElement.classList.toggle('dark-theme', nextDark);
-        document.documentElement.classList.toggle('dark', nextDark);
-        document.documentElement.classList.toggle('light-theme', !nextDark);
-        localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+        document.documentElement.classList.toggle('light-theme');
+        const isLight = document.documentElement.classList.contains('light-theme');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
         syncThemeUI();
       };
 
@@ -484,7 +479,7 @@ function initScrollCinema() {
   const BEAT_CONFIG = {
     '01a': {
       chapter: '01',
-      label: 'GCES Hostel · Home Dashboard',
+      label: '01 / 05 · GCES Hostel · Home Dashboard',
       caption: 'Kotlin Multi-Module · Jetpack Compose · 1,200 DAU',
       href: 'gceshostel/',
       cta: 'Open Case Study →',
@@ -492,7 +487,7 @@ function initScrollCinema() {
     },
     '01b': {
       chapter: '01',
-      label: 'GCES Hostel · Meal Planner & Rollover',
+      label: '01 / 05 · GCES Hostel · Meal Planner & Rollover',
       caption: 'Spring Boot 3.5 · ShedLock JDBC · Bucket4j <100ms P95',
       href: 'gceshostel/',
       cta: 'Open Case Study →',
@@ -500,7 +495,7 @@ function initScrollCinema() {
     },
     '01c': {
       chapter: '01',
-      label: 'GCES Hostel · Live Mess Menu',
+      label: '01 / 05 · GCES Hostel · Live Mess Menu',
       caption: 'Offline Room Cache · Zero-Update Weekly Schedule Sync',
       href: 'gceshostel/',
       cta: 'Open Case Study →',
@@ -508,7 +503,7 @@ function initScrollCinema() {
     },
     '01d': {
       chapter: '01',
-      label: 'GCES Hostel · Food & Demand Stats',
+      label: '01 / 05 · GCES Hostel · Food & Demand Stats',
       caption: 'PostgreSQL Forecast Views · Real-Time Kitchen Headcounts',
       href: 'gceshostel/',
       cta: 'Open Case Study →',
@@ -516,7 +511,7 @@ function initScrollCinema() {
     },
     '02a': {
       chapter: '02',
-      label: 'ConnectLnx · 01. mDNS & QR Discovery',
+      label: '02 / 05 · ConnectLnx · 01. mDNS & QR Discovery',
       caption: 'Kotlin Multiplatform · Play Store, Arch AUR & Windows',
       href: 'connectlnx/',
       cta: 'Technical Breakdown →',
@@ -524,7 +519,7 @@ function initScrollCinema() {
     },
     '02b': {
       chapter: '02',
-      label: 'ConnectLnx · 02. Binary Header Handshake',
+      label: '02 / 05 · ConnectLnx · 02. Binary Header Handshake',
       caption: 'Compact Binary Framing · Chunk Map & SHA-256 Digests',
       href: 'connectlnx/',
       cta: 'Technical Breakdown →',
@@ -532,7 +527,7 @@ function initScrollCinema() {
     },
     '02c': {
       chapter: '02',
-      label: 'ConnectLnx · 03. 5× Java NIO Stream',
+      label: '02 / 05 · ConnectLnx · 03. 5× Java NIO Stream',
       caption: 'Parallel Striping Across 5 Non-Blocking TCP Channels',
       href: 'connectlnx/',
       cta: 'Technical Breakdown →',
@@ -540,7 +535,7 @@ function initScrollCinema() {
     },
     '03a': {
       chapter: '03',
-      label: 'aztrox-release · Live TUI Dashboard',
+      label: '03 / 05 · aztrox-release · Live TUI Dashboard',
       caption: 'Bash 5.3 · 9 Products · 136 Runs in SQLite history.db',
       href: '#work-aztrox-pipeline',
       cta: 'Inspect Pipeline ↓',
@@ -548,7 +543,7 @@ function initScrollCinema() {
     },
     '03b': {
       chapter: '03',
-      label: 'aztrox-release · 4-Surface Pipeline',
+      label: '03 / 05 · aztrox-release · 4-Surface Pipeline',
       caption: 'Play Store · GitHub + Arch AUR · Firebase · Render & HF',
       href: '#work-aztrox-safety',
       cta: 'Safety & Remote QA ↓',
@@ -556,7 +551,7 @@ function initScrollCinema() {
     },
     '03c': {
       chapter: '03',
-      label: 'aztrox-release · Rollbacks & Remote QA',
+      label: '03 / 05 · aztrox-release · Rollbacks & Remote QA',
       caption: 'LIFO EXIT Trap · SQLite Resume · Telegram Bot API',
       href: '#work-expense',
       cta: 'Next: Expense Tracker ↓',
@@ -564,7 +559,7 @@ function initScrollCinema() {
     },
     '04a': {
       chapter: '04',
-      label: 'Smart Expense · Room Flow Ledger',
+      label: '04 / 05 · Smart Expense · Room Flow Ledger',
       caption: '100% On-Device SQLite · Biometric Lock · Zero Cloud',
       href: 'smart-expense-tracker/',
       cta: '11-Screen Walkthrough →',
@@ -572,7 +567,7 @@ function initScrollCinema() {
     },
     '04b': {
       chapter: '04',
-      label: 'Smart Expense · Compose Canvas Charts',
+      label: '04 / 05 · Smart Expense · Compose Canvas Charts',
       caption: '60fps Custom Native Drawing · Tactile Scrub Analytics',
       href: 'smart-expense-tracker/',
       cta: '11-Screen Walkthrough →',
@@ -580,7 +575,7 @@ function initScrollCinema() {
     },
     '04c': {
       chapter: '04',
-      label: 'Smart Expense · Category Guardrails',
+      label: '04 / 05 · Smart Expense · Category Guardrails',
       caption: 'On-Device Category Breakdown · WorkManager Budget Alerts',
       href: 'smart-expense-tracker/',
       cta: '11-Screen Walkthrough →',
@@ -588,7 +583,7 @@ function initScrollCinema() {
     },
     '05': {
       chapter: '05',
-      label: 'Stockfish Interop & Arcade Suite',
+      label: '05 / 05 · Stockfish Interop & Arcade Suite',
       caption: 'C++ GDExtension · Godot Engine · Depth 22 at 60fps',
       href: 'chessgame/',
       cta: 'Chess Engine Case Study →',
@@ -637,6 +632,12 @@ function initScrollCinema() {
     }
 
     cfg.onEnter?.();
+
+    // Update ambient WebGL contour hue if user is inside work section
+    const cinemaRect = cinemaRoot.getBoundingClientRect();
+    if (cinemaRect.top < window.innerHeight * 0.65 && cinemaRect.bottom > window.innerHeight * 0.25) {
+      setAtmosphereChapter(cfg.chapter);
+    }
   }
 
   // Click chapter tabs in sticky stage header to jump smoothly + activate immediately
@@ -658,6 +659,13 @@ function initScrollCinema() {
     rafPending = false;
     const cinemaRect = cinemaRoot.getBoundingClientRect();
     const vh = window.innerHeight;
+
+    // Reset shader tint back to Hero sapphire when scrolled to top
+    if (window.scrollY < vh * 0.45) {
+      setAtmosphereChapter('hero');
+    } else if (cinemaRect.bottom < vh * 0.25) {
+      setAtmosphereChapter('02');
+    }
 
     const focusY = vh * 0.44;
     let closestBeat = beats[0];
