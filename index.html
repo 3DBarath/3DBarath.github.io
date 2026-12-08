@@ -62,8 +62,12 @@
     <!-- Strict 3-Zone Architectural Top Bar -->
     <header class="site-header fixed top-0 inset-x-0 z-40">
         <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 md:gap-8">
-            <a href="./" class="font-display font-bold text-lg tracking-tight text-ink whitespace-nowrap shrink-0">
-                Barath B
+            <a href="./" class="inline-flex items-center gap-2.5 font-display font-bold text-lg tracking-tight text-ink whitespace-nowrap shrink-0">
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16.8 3.2C22.9 3.2 28.4 7.7 28.8 14.1C29.2 20.6 24.4 27.6 17.6 28.6C10.9 29.6 4.1 24.8 3.3 18.1C2.5 11.4 8.7 3.2 16.8 3.2Z" fill="#82B74B"/>
+                    <circle cx="19.5" cy="12.5" r="2.2" fill="#FAF8F2"/>
+                </svg>
+                <span>Barath B</span>
             </a>
 
             <nav id="desktop-nav" class="relative hidden md:flex items-center gap-8 h-full text-sm font-medium text-ink-secondary" aria-label="Main Navigation">
@@ -76,23 +80,15 @@
             </nav>
 
             <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                <div id="shader-dropdown" class="shader-dropdown">
-                    <button id="shader-dropdown-trigger" type="button"
-                        class="btn-outline shader-dropdown-trigger whitespace-nowrap shrink-0"
-                        aria-haspopup="menu" aria-expanded="false" aria-controls="shader-dropdown-menu"
-                        aria-label="Change background shader: Borealis" title="Change background shader">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.2-2.2 4.4-2.2 6.6 0s4.4 2.2 6.6 0 4.4-2.2 4.8-1.8M3 10c2.2-2.2 4.4-2.2 6.6 0s4.4 2.2 6.6 0 4.4-2.2 4.8-1.8" />
-                        </svg>
-                        <span id="shader-dropdown-label" class="hidden sm:inline">Borealis</span>
-                        <svg class="shader-dropdown-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div id="shader-dropdown-menu" class="shader-dropdown-menu" role="menu" aria-label="Select background shader" aria-hidden="true"></div>
-                </div>
+                <a href="resume.pdf" target="_blank" rel="noopener noreferrer"
+                    class="m3-pill-btn btn-outline !min-h-9 text-xs py-1.5 !px-4 !rounded-full whitespace-nowrap shrink-0">
+                    <span>Resume</span>
+                    <span class="m3-pill-arrow" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                    </span>
+                </a>
                 <button id="theme-toggle" data-theme-switch type="button"
-                    class="btn-outline !min-h-9 !px-2.5 !py-2 whitespace-nowrap shrink-0"
+                    class="btn-outline !w-9 !h-9 !min-h-9 !p-0 !rounded-full inline-flex items-center justify-center whitespace-nowrap shrink-0"
                     aria-label="Toggle Light or Dark Theme" title="Toggle theme">
                     <svg id="sun-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l.707.707M6.343 6.343l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
@@ -101,19 +97,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
                 </button>
-                <a href="resume.pdf" target="_blank" rel="noopener noreferrer"
-                    class="m3-pill-btn btn-primary !min-h-9 text-xs py-1.5 !px-3.5 whitespace-nowrap shrink-0">
-                    <span>Resume</span>
-                    <span class="m3-pill-arrow" aria-hidden="true">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                    </span>
-                </a>
-                <a href="#contact"
-                    class="m3-pill-btn btn-outline hidden md:inline-flex !min-h-9 text-xs py-1.5 !px-3.5 whitespace-nowrap shrink-0">
-                    <span>Contact</span>
-                </a>
                 <button id="mobile-menu-toggle"
-                    class="md:hidden p-2.5 -mr-2 text-ink-secondary hover:text-ink cursor-pointer rounded-md"
+                    class="md:hidden w-9 h-9 inline-flex items-center justify-center text-ink-secondary hover:text-ink cursor-pointer rounded-full border border-hairline"
                     aria-label="Open Navigation Menu" aria-expanded="false">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
@@ -149,16 +134,23 @@
     <main class="max-w-[1320px] mx-auto px-6 sm:px-8 pt-20">
 
         <!-- ================================================================
-             BAND 1 · MONUMENTAL FULL-VIEWPORT EDITORIAL HERO
+             BAND 1 · WILDROOT M3 EXPRESSIVE HERO
              ================================================================ -->
-        <section id="hero" class="relative min-h-[calc(100vh-5rem)] flex flex-col justify-between pb-16 mb-8 overflow-visible">
-            <div class="m3-blob m3-blob-sage" aria-hidden="true"></div>
-            <div class="m3-blob m3-blob-amber" aria-hidden="true"></div>
+        <section id="hero" class="relative min-h-[calc(100vh-5rem)] flex flex-col justify-between pb-12 mb-8 overflow-visible">
+            <!-- Sweeping Organic Sage-Green SVG Wave + Edge Blobs -->
+            <div class="pointer-events-none absolute -top-12 -right-6 sm:-right-12 w-[95%] sm:w-[58%] h-[540px] sm:h-[640px] -z-10" aria-hidden="true">
+                <svg viewBox="0 0 640 620" fill="none" class="w-full h-full">
+                    <path d="M168 48C262 -12 435 4 532 82C629 160 645 318 592 432C539 546 392 618 258 598C124 578 32 478 14 352C-4 226 74 108 168 48Z" fill="#82B74B" fill-opacity="0.22"/>
+                    <path d="M214 96C296 38 452 52 536 124C620 196 616 342 562 438C508 534 374 582 258 556C142 530 68 426 62 312C56 198 132 154 214 96Z" fill="#82B74B" fill-opacity="0.88"/>
+                </svg>
+            </div>
+            <div class="m3-blob m3-blob-sky" aria-hidden="true"></div>
+            <div class="m3-blob m3-blob-coral" aria-hidden="true"></div>
 
             <!-- Architectural Coordinate Strip -->
             <div class="flex flex-wrap items-center justify-between gap-4 py-3 border-b border-hairline text-xs font-mono text-ink-muted">
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="text-ink">Android &amp; Systems Engineer</span>
+                    <span class="text-ink font-medium">Android &amp; Systems Engineer</span>
                     <span aria-hidden="true">&middot;</span>
                     <span>GCE Srirangam &rsquo;27</span>
                     <span aria-hidden="true">&middot;</span>
@@ -172,9 +164,9 @@
                 </div>
             </div>
 
-            <!-- Monumental Typography + Borderless Floating Hardware Duo -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center py-5 my-auto">
-                <div class="lg:col-span-7 space-y-7">
+            <!-- Bold Display Headline + Organic Blob-Framed Android Showcase -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center py-8 my-auto">
+                <div class="lg:col-span-7 space-y-6">
                     <h1 class="hero-display">
                         Android apps,<br>
                         multi-socket tools,<br>
@@ -185,88 +177,33 @@
                         Starting from a 1,200-student hostel that ran on paper ledgers, I write software designed to hold up under daily load &mdash; across <strong class="text-ink font-semibold">GCES Hostel</strong>, <strong class="text-ink font-semibold">ConnectLnx</strong>, and <strong class="text-ink font-semibold">aztrox-release</strong>.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-                        <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-surface-subtle border border-hairline text-ink">
-                            <span class="w-2 h-2 rounded-full bg-[var(--m3-sage)]" aria-hidden="true"></span>
-                            1,200+ DAU
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-surface-subtle border border-hairline text-ink">
-                            <span class="w-2 h-2 rounded-full bg-[var(--m3-sky)]" aria-hidden="true"></span>
-                            KMP Multi-Socket
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-surface-subtle border border-hairline text-ink">
-                            <span class="w-2 h-2 rounded-full bg-[var(--m3-coral)]" aria-hidden="true"></span>
-                            Systems &amp; Release
-                        </span>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                        <a href="#work" class="m3-pill-btn btn-primary !px-5 !min-h-11">
-                            <span>Explore Work</span>
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#work" class="m3-pill-btn m3-pill-btn--primary !px-6 !min-h-12 uppercase tracking-wide text-xs font-bold">
+                            <span>EXPLORE WORK</span>
                             <span class="m3-pill-arrow" aria-hidden="true">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></svg>
                             </span>
                         </a>
-                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="m3-pill-btn btn-outline !px-5 !min-h-11">
-                            <span>Resume (PDF)</span>
+                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="m3-pill-btn btn-outline !px-6 !min-h-12 uppercase tracking-wide text-xs font-bold">
+                            <span>RESUME (PDF)</span>
                             <span class="m3-pill-arrow" aria-hidden="true">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
                             </span>
                         </a>
-                        <a href="#contact" class="m3-pill-btn btn-outline !px-5 !min-h-11">
-                            <span>Contact</span>
-                        </a>
-                        <a href="https://github.com/3DBarath" target="_blank" rel="noopener noreferrer" class="m3-pill-btn btn-outline !px-5 !min-h-11">
-                            <span>GitHub</span>
-                        </a>
                     </div>
                 </div>
 
-                <!-- Right: Cohesive Darkroom Flagship OLED + Refractive Glass Architecture Plate -->
+                <!-- Right: Organic Blob-Framed Android Showcase over Sage Field -->
                 <div class="lg:col-span-5 flex flex-col items-center lg:items-end">
-                    <div class="hero-specimen-stage">
-                        <!-- Floating Refractive Smoked-Glass Systems Plate (Aurora refracts through!) -->
-                        <div class="hero-glass-plate specular-surface hidden sm:flex lg:hidden xl:flex flex-col justify-between" aria-label="Core production systems summary">
-                            <div class="flex items-center justify-between gap-2 pb-3 border-b border-hairline">
-                                <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-ink-muted whitespace-nowrap">Systems Profile</span>
-                                <span class="text-[10px] font-mono text-signal-teal whitespace-nowrap">LIVE &middot; PROD</span>
-                            </div>
-
-                            <div class="space-y-2.5 py-3 text-[11px] font-mono">
-                                <div class="flex items-baseline justify-between gap-2.5">
-                                    <span class="text-ink-muted whitespace-nowrap">Transport</span>
-                                    <span class="text-ink font-medium tabular-nums whitespace-nowrap text-right">5&times; Java NIO</span>
-                                </div>
-                                <div class="flex items-baseline justify-between gap-2.5">
-                                    <span class="text-ink-muted whitespace-nowrap">Concurrency</span>
-                                    <span class="text-ink font-medium tabular-nums whitespace-nowrap text-right">ShedLock &lt;100ms</span>
-                                </div>
-                                <div class="flex items-baseline justify-between gap-2.5">
-                                    <span class="text-ink-muted whitespace-nowrap">Research</span>
-                                    <span class="text-ink font-medium tabular-nums whitespace-nowrap text-right">37.7% XSum</span>
-                                </div>
-                                <div class="flex items-baseline justify-between gap-2.5">
-                                    <span class="text-ink-muted whitespace-nowrap">Delivery</span>
-                                    <span class="text-ink font-medium tabular-nums whitespace-nowrap text-right">Bash 5.3 &middot; 4 Env</span>
-                                </div>
-                            </div>
-
-                            <div class="pt-3 border-t border-hairline space-y-2">
-                                <div class="w-full space-y-1.5" aria-hidden="true">
-                                    <div class="tcp-lane"><div class="tcp-packet"></div></div>
-                                    <div class="tcp-lane"><div class="tcp-packet"></div></div>
-                                    <div class="tcp-lane"><div class="tcp-packet"></div></div>
-                                </div>
-                                <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-ink-muted">
-                                    <span class="whitespace-nowrap">KMP &middot; Compose &middot; Spring</span>
-                                    <span class="text-ink whitespace-nowrap tabular-nums">1,200 DAU</span>
-                                </div>
-                            </div>
+                    <div class="relative flex flex-col items-center">
+                        <!-- Floating Amber Pill Badge -->
+                        <div class="z-20 -mb-3 self-start sm:-ml-6 px-4 py-1.5 rounded-full bg-[var(--m3-amber)] text-[#1F2421] text-[11px] font-mono font-bold tracking-wider uppercase shadow-sm border border-[#1F2421]/10">
+                            LIVE &middot; 1,200 DAU
                         </div>
 
-                        <!-- Sculpted Flagship Titanium OLED Device -->
-                        <div class="hero-device-wrap">
-                            <div class="hardware-phone w-[190px] sm:w-[206px] cursor-zoom-in" data-img-container>
+                        <!-- Organic Blob-Framed Device -->
+                        <div class="relative p-4 sm:p-5 rounded-[42%_58%_54%_46%/46%_44%_56%_54%] bg-[#FAF8F2]/90 dark:bg-[#1E221F]/90 border border-hairline shadow-lg">
+                            <div class="hardware-phone w-[195px] sm:w-[214px] cursor-zoom-in" data-img-container>
                                 <div class="hardware-screen" data-frame-group="hero-device">
                                     <span class="hardware-camera" aria-hidden="true"></span>
                                     <span class="hardware-glare" aria-hidden="true"></span>
@@ -297,52 +234,12 @@
                         </div>
                     </div>
 
-                    <div class="mt-4 flex items-center gap-3">
+                    <div class="mt-5 flex items-center gap-3">
                         <div class="segmented-track !rounded-full !p-1" role="tablist" aria-label="Preview shipped Android apps">
                             <button type="button" role="tab" data-sync-group="hero-device" data-frame-index="0" aria-selected="true" class="segmented-tab is-active !px-3 !min-h-7 !text-[11px] font-mono whitespace-nowrap">Hostel</button>
                             <button type="button" role="tab" data-sync-group="hero-device" data-frame-index="1" aria-selected="false" class="segmented-tab !px-3 !min-h-7 !text-[11px] font-mono whitespace-nowrap">ConnectLnx</button>
                             <button type="button" role="tab" data-sync-group="hero-device" data-frame-index="2" aria-selected="false" class="segmented-tab !px-3 !min-h-7 !text-[11px] font-mono whitespace-nowrap">Expense Tracker</button>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Expressive Proof Strip -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-                <div class="m3-card p-5 flex items-center gap-4">
-                    <span class="m3-icon-badge m3-badge-sage shrink-0" aria-hidden="true">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    </span>
-                    <div>
-                        <div class="text-2xl font-display font-bold tabular-nums text-ink">1,200+</div>
-                        <div class="text-xs font-mono text-ink-muted">Daily active users &middot; GCES Hostel</div>
-                    </div>
-                </div>
-                <div class="m3-card p-5 flex items-center gap-4">
-                    <span class="m3-icon-badge m3-badge-sky shrink-0" aria-hidden="true">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-                    </span>
-                    <div>
-                        <div class="text-2xl font-display font-bold tabular-nums text-ink">5&times; TCP</div>
-                        <div class="text-xs font-mono text-ink-muted">Parallel NIO sockets &middot; ConnectLnx</div>
-                    </div>
-                </div>
-                <div class="m3-card p-5 flex items-center gap-4">
-                    <span class="m3-icon-badge m3-badge-amber shrink-0" aria-hidden="true">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                    </span>
-                    <div>
-                        <div class="text-2xl font-display font-bold tabular-nums text-ink">37.7%</div>
-                        <div class="text-xs font-mono text-ink-muted">Oracle depth ceiling &middot; XSum</div>
-                    </div>
-                </div>
-                <div class="m3-card p-5 flex items-center gap-4">
-                    <span class="m3-icon-badge m3-badge-coral shrink-0" aria-hidden="true">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </span>
-                    <div>
-                        <div class="text-2xl font-display font-bold tabular-nums text-ink">9 Products</div>
-                        <div class="text-xs font-mono text-ink-muted">4 surfaces &middot; aztrox-release</div>
                     </div>
                 </div>
             </div>
@@ -353,6 +250,84 @@
                 <path d="M0,20 Q60,0 120,20 T240,20 T360,20 T480,20 T600,20 T720,20 T840,20 T960,20 T1080,20 T1200,20" fill="none" stroke="currentColor" stroke-width="2.5"/>
             </svg>
         </div>
+
+        <!-- Centered Prompt + 4 Pastel-Tinted M3 Tonal Cards -->
+        <section class="mb-24 pt-2" aria-label="Production highlights">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <p class="m3-label text-ink-muted mb-2">Production Proof</p>
+                <h2 class="text-2xl sm:text-3xl font-display font-bold tracking-tight text-ink">Built for daily production load</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <a href="#work" class="m3-card m3-card--sage m3-tonal-sage p-6 flex flex-col justify-between gap-6 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="m3-icon-badge m3-badge-sage shrink-0" aria-hidden="true">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </span>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-display font-bold tabular-nums text-ink">1,200+</div>
+                        <div class="text-xs font-mono text-ink-secondary mt-1">Daily active users &middot; GCES Hostel</div>
+                    </div>
+                    <div class="flex justify-end">
+                        <span class="m3-pill-arrow" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="#work" class="m3-card m3-card--sky m3-tonal-sky p-6 flex flex-col justify-between gap-6 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="m3-icon-badge m3-badge-sky shrink-0" aria-hidden="true">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                        </span>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-display font-bold tabular-nums text-ink">5&times; TCP</div>
+                        <div class="text-xs font-mono text-ink-secondary mt-1">Parallel NIO sockets &middot; ConnectLnx</div>
+                    </div>
+                    <div class="flex justify-end">
+                        <span class="m3-pill-arrow m3-pill-arrow--sky" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="#research" class="m3-card m3-card--amber m3-tonal-amber p-6 flex flex-col justify-between gap-6 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="m3-icon-badge m3-badge-amber shrink-0" aria-hidden="true">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </span>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-display font-bold tabular-nums text-ink">37.7%</div>
+                        <div class="text-xs font-mono text-ink-secondary mt-1">Oracle depth ceiling &middot; XSum</div>
+                    </div>
+                    <div class="flex justify-end">
+                        <span class="m3-pill-arrow m3-pill-arrow--amber" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="#work" class="m3-card m3-card--coral m3-tonal-coral p-6 flex flex-col justify-between gap-6 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="m3-icon-badge m3-badge-coral shrink-0" aria-hidden="true">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-display font-bold tabular-nums text-ink">9 Products</div>
+                        <div class="text-xs font-mono text-ink-secondary mt-1">4 surfaces &middot; aztrox-release</div>
+                    </div>
+                    <div class="flex justify-end">
+                        <span class="m3-pill-arrow m3-pill-arrow--coral" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </section>
 
         <!-- ================================================================
              BAND 2 · SCROLL-DRIVEN EXHIBITION CINEMA (AUTO-MORPHS ON SCROLL)
