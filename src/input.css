@@ -355,7 +355,7 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
     padding-top: 2.5rem;
     padding-bottom: 2.75rem;
     border-top: 1px solid var(--hairline);
-    transition: opacity 380ms var(--ease-settle), transform 380ms var(--ease-settle);
+    transition: opacity 380ms var(--ease-settle), filter 380ms var(--ease-settle), transform 380ms var(--ease-settle);
   }
 
   .cinema-beat::before {
@@ -386,6 +386,7 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
       flex-direction: column;
       justify-content: center;
       opacity: 0.36;
+      filter: blur(2px);
     }
 
     .cinema-beat:hover {
@@ -394,6 +395,7 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 
     .cinema-beat.is-active {
       opacity: 1;
+      filter: blur(0);
     }
 
     .cinema-beat:last-child {
@@ -1744,6 +1746,10 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   .reveal-init {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+  .cinema-beat {
+    filter: none !important;
     transition: none !important;
   }
   * {
