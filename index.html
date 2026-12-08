@@ -548,7 +548,7 @@
                                   One Bash 5.3 engine shipping 9 products across 4 surfaces
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Shipping 9 apps across 6+ private repos with ad-hoc Gradle and fastlane commands caused silent Play <code class="font-mono text-xs text-ink">versionCode</code> clashes. <strong class="text-ink font-semibold">aztrox-release</strong> collapses every pipeline into one local CLI with thin per-product drivers over shared <code class="font-mono text-xs text-ink">lib/</code> libraries.
+                                  Ad-hoc Gradle and fastlane scripts across 9 apps caused silent Play <code class="font-mono text-xs text-ink">versionCode</code> clashes. <strong class="text-ink font-semibold">aztrox-release</strong> puts every pipeline behind one local CLI and shared <code class="font-mono text-xs text-ink">lib/</code> helpers.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
@@ -594,7 +594,7 @@
                                   Parallel builds, Play guards &amp; 4-surface fan-out
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Before mutating a single file, preflight gates validate keystores, git state, and live Play Store <code class="font-mono text-xs text-ink">versionCode</code> ceilings via Ruby&rsquo;s Android Publisher API &mdash; then build <code class="font-mono text-xs text-ink">.deb</code> + <code class="font-mono text-xs text-ink">.aab</code> in parallel, sign with JDK 17 <code class="font-mono text-xs text-ink">jarsigner</code>, and fan out to all 4 targets.
+                                  Preflight checks verify keystores, git state, and live Play Store <code class="font-mono text-xs text-ink">versionCode</code> limits before touching a file &mdash; then build, sign, and ship to all four targets in parallel.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
@@ -620,7 +620,7 @@
                                   Atomic LIFO exit rollbacks &amp; one-command Telegram QA
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Every destructive mutation registers a compensating command via <code class="font-mono text-xs text-ink">register_rollback</code>; on any non-zero exit, <code class="font-mono text-xs text-ink">trap run_rollbacks EXIT</code> unwinds version files, commits, tags, and branches in reverse order while SQLite <code class="font-mono text-xs text-ink">release_steps</code> lets retries resume mid-pipeline.
+                                  Every step registers an undo hook. If anything fails, an exit trap rolls back version bumps, commits, and tags in reverse while SQLite checkpoints let retries resume.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
@@ -1246,7 +1246,7 @@
                         How Deep Does a Next-Concept Model Need to Run?
                     </h3>
                     <p class="text-[15px] text-ink-secondary leading-relaxed">
-                        Questioned why fixed-pass language models run every transformer block on low-entropy tokens. Measured a <strong class="text-ink font-semibold">37.7%</strong> oracle depth redundancy on XSum (39.3% &amp; 37.6% across splits), then built an unsupervised entity-saturation exit saving <strong class="text-ink font-semibold">1 in 8 passes</strong> at 0.20 ROUGE-L delta.
+                        Why run every transformer layer on easy tokens? I measured <strong class="text-ink font-semibold">37.7%</strong> wasted depth on XSum, then built an early-exit rule that skips <strong class="text-ink font-semibold">1 in 8 passes</strong> at just 0.20 ROUGE-L drop.
                     </p>
 
                     <div class="story-beats text-sm text-ink-secondary tabular-nums">
