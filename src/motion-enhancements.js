@@ -23,6 +23,7 @@ export async function initMotionEnhancements() {
 
   if (motionLib?.animate) {
     initSpringInteractions(motionLib);
+    initScrollChoreography(motionLib);
   }
 
   if (typeof animeLib === 'function') {
@@ -314,4 +315,82 @@ function initHeroSpecimenTilt(Ola) {
     pos.py = 0;
     ensureLoop();
   });
+}
+
+function initScrollChoreography({ animate, inView, scroll }) {
+  const easeJelly = [0.34, 1.35, 0.64, 1];
+  const easeSettle = [0.16, 1, 0.3, 1];
+
+  const heroCopy = document.querySelectorAll('#hero .lg\\:col-span-7 > *');
+  if (heroCopy.length) {
+    heroCopy.forEach((el, idx) => {
+      animate(
+        el,
+        { opacity: [0.2, 1], transform: ['translateY(12px)', 'translateY(0px)'] },
+        { duration: 0.48, delay: idx * 0.06, easing: easeSettle }
+      );
+    });
+  }
+
+  const heroSection = document.querySelector('#hero');
+  const heroWave = document.querySelector('#hero .m3-hero-wave');
+  if (heroSection && heroWave && typeof scroll === 'function') {
+    scroll(
+      animate(heroWave, { transform: ['translateY(0px)', 'translateY(42px)'] }, { easing: 'linear' }),
+      { target: heroSection, offset: ['start start', 'end start'] }
+    );
+  }
+
+  if (typeof inView === 'function') {
+    const expItems = document.querySelectorAll('#experience .space-y-8 > div, #experience article');
+    if (expItems.length) {
+      inView(
+        '#experience',
+        () => {
+          expItems.forEach((item, idx) => {
+            animate(
+              item,
+              { opacity: [0.35, 1], transform: ['translateX(-12px)', 'translateX(0px)'] },
+              { duration: 0.46, delay: idx * 0.07, easing: easeSettle }
+            );
+          });
+        },
+        { amount: 0.12 }
+      );
+    }
+
+    const stackPills = document.querySelectorAll('#stack .flex-wrap > span');
+    if (stackPills.length) {
+      inView(
+        '#stack',
+        () => {
+          stackPills.forEach((pill, idx) => {
+            animate(
+              pill,
+              { opacity: [0.25, 1], transform: ['scale(0.9)', 'scale(1)'] },
+              { duration: 0.36, delay: Math.min(idx * 0.02, 0.4), easing: easeJelly }
+            );
+          });
+        },
+        { amount: 0.12 }
+      );
+    }
+
+    const contactEls = document.querySelectorAll('#contact h2, #contact p, #contact .m3-pill-btn');
+    if (contactEls.length) {
+      inView(
+        '#contact',
+        () => {
+          contactEls.forEach((el, idx) => {
+            animate(
+              el,
+              { opacity: [0.25, 1], transform: ['translateY(14px)', 'translateY(0px)'] },
+              { duration: 0.48, delay: idx * 0.07, easing: easeJelly }
+            );
+          });
+        },
+        { amount: 0.18 }
+      );
+    }
+  }
 }
