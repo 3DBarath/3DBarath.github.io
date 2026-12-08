@@ -484,7 +484,7 @@ function initScrollCinema() {
   const BEAT_CONFIG = {
     '01a': {
       chapter: '01',
-      label: '01 / 05 · GCES Hostel · Home Dashboard',
+      label: 'GCES Hostel · Home Dashboard',
       caption: 'Kotlin Multi-Module · Jetpack Compose · 1,200 DAU',
       href: 'gceshostel/',
       cta: 'Open Case Study →',
@@ -492,7 +492,7 @@ function initScrollCinema() {
     },
     '01b': {
       chapter: '01',
-      label: '01 / 05 · GCES Hostel · Meal Planner & Rollover',
+      label: 'GCES Hostel · Meal Planner & Rollover',
       caption: 'Spring Boot 3.5 · ShedLock JDBC · Bucket4j <100ms P95',
       href: 'gceshostel/',
       cta: 'Open Case Study →',
@@ -500,7 +500,7 @@ function initScrollCinema() {
     },
     '01c': {
       chapter: '01',
-      label: '01 / 05 · GCES Hostel · Live Mess Menu',
+      label: 'GCES Hostel · Live Mess Menu',
       caption: 'Offline Room Cache · Zero-Update Weekly Schedule Sync',
       href: 'gceshostel/',
       cta: 'Open Case Study →',
@@ -508,7 +508,7 @@ function initScrollCinema() {
     },
     '01d': {
       chapter: '01',
-      label: '01 / 05 · GCES Hostel · Food & Demand Stats',
+      label: 'GCES Hostel · Food & Demand Stats',
       caption: 'PostgreSQL Forecast Views · Real-Time Kitchen Headcounts',
       href: 'gceshostel/',
       cta: 'Open Case Study →',
@@ -516,7 +516,7 @@ function initScrollCinema() {
     },
     '02a': {
       chapter: '02',
-      label: '02 / 05 · ConnectLnx · 01. mDNS & QR Discovery',
+      label: 'ConnectLnx · 01. mDNS & QR Discovery',
       caption: 'Kotlin Multiplatform · Play Store, Arch AUR & Windows',
       href: 'connectlnx/',
       cta: 'Technical Breakdown →',
@@ -524,7 +524,7 @@ function initScrollCinema() {
     },
     '02b': {
       chapter: '02',
-      label: '02 / 05 · ConnectLnx · 02. Binary Header Handshake',
+      label: 'ConnectLnx · 02. Binary Header Handshake',
       caption: 'Compact Binary Framing · Chunk Map & SHA-256 Digests',
       href: 'connectlnx/',
       cta: 'Technical Breakdown →',
@@ -532,7 +532,7 @@ function initScrollCinema() {
     },
     '02c': {
       chapter: '02',
-      label: '02 / 05 · ConnectLnx · 03. 5× Java NIO Stream',
+      label: 'ConnectLnx · 03. 5× Java NIO Stream',
       caption: 'Parallel Striping Across 5 Non-Blocking TCP Channels',
       href: 'connectlnx/',
       cta: 'Technical Breakdown →',
@@ -540,7 +540,7 @@ function initScrollCinema() {
     },
     '03a': {
       chapter: '03',
-      label: '03 / 05 · aztrox-release · Live TUI Dashboard',
+      label: 'aztrox-release · Live TUI Dashboard',
       caption: 'Bash 5.3 · 9 Products · 136 Runs in SQLite history.db',
       href: '#work-aztrox-pipeline',
       cta: 'Inspect Pipeline ↓',
@@ -548,7 +548,7 @@ function initScrollCinema() {
     },
     '03b': {
       chapter: '03',
-      label: '03 / 05 · aztrox-release · 4-Surface Pipeline',
+      label: 'aztrox-release · 4-Surface Pipeline',
       caption: 'Play Store · GitHub + Arch AUR · Firebase · Render & HF',
       href: '#work-aztrox-safety',
       cta: 'Safety & Remote QA ↓',
@@ -556,7 +556,7 @@ function initScrollCinema() {
     },
     '03c': {
       chapter: '03',
-      label: '03 / 05 · aztrox-release · Rollbacks & Remote QA',
+      label: 'aztrox-release · Rollbacks & Remote QA',
       caption: 'LIFO EXIT Trap · SQLite Resume · Telegram Bot API',
       href: '#work-expense',
       cta: 'Next: Expense Tracker ↓',
@@ -564,7 +564,7 @@ function initScrollCinema() {
     },
     '04a': {
       chapter: '04',
-      label: '04 / 05 · Smart Expense · Room Flow Ledger',
+      label: 'Smart Expense · Room Flow Ledger',
       caption: '100% On-Device SQLite · Biometric Lock · Zero Cloud',
       href: 'smart-expense-tracker/',
       cta: '11-Screen Walkthrough →',
@@ -572,7 +572,7 @@ function initScrollCinema() {
     },
     '04b': {
       chapter: '04',
-      label: '04 / 05 · Smart Expense · Compose Canvas Charts',
+      label: 'Smart Expense · Compose Canvas Charts',
       caption: '60fps Custom Native Drawing · Tactile Scrub Analytics',
       href: 'smart-expense-tracker/',
       cta: '11-Screen Walkthrough →',
@@ -580,7 +580,7 @@ function initScrollCinema() {
     },
     '04c': {
       chapter: '04',
-      label: '04 / 05 · Smart Expense · Category Guardrails',
+      label: 'Smart Expense · Category Guardrails',
       caption: 'On-Device Category Breakdown · WorkManager Budget Alerts',
       href: 'smart-expense-tracker/',
       cta: '11-Screen Walkthrough →',
@@ -588,7 +588,7 @@ function initScrollCinema() {
     },
     '05': {
       chapter: '05',
-      label: '05 / 05 · Stockfish Interop & Arcade Suite',
+      label: 'Stockfish Interop & Arcade Suite',
       caption: 'C++ GDExtension · Godot Engine · Depth 22 at 60fps',
       href: 'chessgame/',
       cta: 'Chess Engine Case Study →',
