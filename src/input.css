@@ -15,7 +15,7 @@
   --surface-hover: #EAE5D9;
   --ink: #1F2421;
   --ink-secondary: #4A524D;
-  --ink-muted: #6E7671;
+  --ink-muted: #555C58;
   --hairline: rgba(31, 36, 33, 0.12);
   --hairline-strong: rgba(31, 36, 33, 0.24);
 
@@ -316,7 +316,7 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
       display: flex;
       flex-direction: column;
       justify-content: center;
-      opacity: 0.36;
+      opacity: 0.82;
     }
 
     .cinema-beat:hover {
@@ -1816,7 +1816,7 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 }
 
 .m3-pill-arrow--amber { background-color: var(--m3-amber); }
-.m3-pill-arrow--coral { background-color: var(--m3-coral); color: #FAF8F2; }
+.m3-pill-arrow--coral { background-color: var(--m3-coral); color: #1F2421; }
 .m3-pill-arrow--sky { background-color: var(--m3-sky); color: #1F2421; }
 
 .m3-icon-badge {
@@ -1832,7 +1832,7 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 }
 
 .m3-icon-badge--amber, .m3-badge-amber { background-color: var(--m3-amber); }
-.m3-icon-badge--coral, .m3-badge-coral { background-color: var(--m3-coral); color: #FAF8F2; }
+.m3-icon-badge--coral, .m3-badge-coral { background-color: var(--m3-coral); color: #1F2421; }
 .m3-icon-badge--sky, .m3-badge-sky { background-color: var(--m3-sky); }
 .m3-icon-badge--sage, .m3-badge-sage { background-color: var(--m3-sage); }
 
@@ -1841,6 +1841,28 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   border-radius: 44% 56% 62% 38% / 46% 38% 62% 54%;
   filter: blur(0px);
   animation: m3BlobMorph 14s ease-in-out infinite alternate;
+}
+
+.m3-blob-sky {
+  position: absolute;
+  left: -4rem;
+  bottom: -4rem;
+  width: clamp(9rem, 16vw, 15rem);
+  height: clamp(9rem, 16vw, 15rem);
+  background-color: var(--m3-sky);
+  opacity: 0.22;
+  z-index: 0;
+}
+
+.m3-blob-coral {
+  position: absolute;
+  right: -4rem;
+  bottom: -4rem;
+  width: clamp(9rem, 16vw, 15rem);
+  height: clamp(9rem, 16vw, 15rem);
+  background-color: var(--m3-coral);
+  opacity: 0.18;
+  z-index: 0;
 }
 
 @keyframes m3BlobMorph {
