@@ -3,7 +3,6 @@
  * Scroll-Driven Exhibition Choreography + Interactive Engineering Artifacts
  */
 
-import { initAtmosphere, setAtmosphereChapter } from './visual-modes.js?v=27';
 import { initMotionEnhancements } from './motion-enhancements.js?v=1';
 
 let setExpenseFanFocus = null;
@@ -11,7 +10,6 @@ let activateConnectLnxStep = null;
 let activateAztroxView = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  initAtmosphere();
   initThemeToggle();
   initNavUnderline();
   initScrollProgressAndSpy();
@@ -36,17 +34,19 @@ function initThemeToggle() {
   if (!buttons.length) return;
 
   function syncThemeUI() {
-    const isLight = document.documentElement.classList.contains('light-theme');
+    const isDark =
+      document.documentElement.classList.contains('dark-theme') ||
+      document.documentElement.classList.contains('dark');
     const sunIcon = document.getElementById('sun-icon');
     const moonIcon = document.getElementById('moon-icon');
     const label = document.getElementById('theme-label');
 
     if (sunIcon && moonIcon) {
-      sunIcon.classList.toggle('hidden', isLight);
-      moonIcon.classList.toggle('hidden', !isLight);
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
     }
     if (label) {
-      label.textContent = isLight ? 'Dark mode' : 'Light mode';
+      label.textContent = isDark ? 'Light mode' : 'Dark mode';
     }
   }
 
@@ -58,9 +58,14 @@ function initThemeToggle() {
       const canTransition = Boolean(document.startViewTransition) && !reducedMotion;
 
       const performToggle = () => {
-        document.documentElement.classList.toggle('light-theme');
-        const isLight = document.documentElement.classList.contains('light-theme');
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        const isDark =
+          document.documentElement.classList.contains('dark-theme') ||
+          document.documentElement.classList.contains('dark');
+        const nextDark = !isDark;
+        document.documentElement.classList.toggle('dark-theme', nextDark);
+        document.documentElement.classList.toggle('dark', nextDark);
+        document.documentElement.classList.toggle('light-theme', !nextDark);
+        localStorage.setItem('theme', nextDark ? 'dark' : 'light');
         syncThemeUI();
       };
 
@@ -632,12 +637,6 @@ function initScrollCinema() {
     }
 
     cfg.onEnter?.();
-
-    // Update ambient WebGL contour hue if user is inside work section
-    const cinemaRect = cinemaRoot.getBoundingClientRect();
-    if (cinemaRect.top < window.innerHeight * 0.65 && cinemaRect.bottom > window.innerHeight * 0.25) {
-      setAtmosphereChapter(cfg.chapter);
-    }
   }
 
   // Click chapter tabs in sticky stage header to jump smoothly + activate immediately
@@ -659,13 +658,6 @@ function initScrollCinema() {
     rafPending = false;
     const cinemaRect = cinemaRoot.getBoundingClientRect();
     const vh = window.innerHeight;
-
-    // Reset shader tint back to Hero sapphire when scrolled to top
-    if (window.scrollY < vh * 0.45) {
-      setAtmosphereChapter('hero');
-    } else if (cinemaRect.bottom < vh * 0.25) {
-      setAtmosphereChapter('02');
-    }
 
     const focusY = vh * 0.44;
     let closestBeat = beats[0];
