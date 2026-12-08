@@ -36,17 +36,19 @@ function initThemeToggle() {
   if (!buttons.length) return;
 
   function syncThemeUI() {
-    const isLight = document.documentElement.classList.contains('light-theme');
+    const isDark =
+      document.documentElement.classList.contains('dark-theme') ||
+      document.documentElement.classList.contains('dark');
     const sunIcon = document.getElementById('sun-icon');
     const moonIcon = document.getElementById('moon-icon');
     const label = document.getElementById('theme-label');
 
     if (sunIcon && moonIcon) {
-      sunIcon.classList.toggle('hidden', isLight);
-      moonIcon.classList.toggle('hidden', !isLight);
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
     }
     if (label) {
-      label.textContent = isLight ? 'Dark mode' : 'Light mode';
+      label.textContent = isDark ? 'Light mode' : 'Dark mode';
     }
   }
 
@@ -58,9 +60,14 @@ function initThemeToggle() {
       const canTransition = Boolean(document.startViewTransition) && !reducedMotion;
 
       const performToggle = () => {
-        document.documentElement.classList.toggle('light-theme');
-        const isLight = document.documentElement.classList.contains('light-theme');
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        const isDark =
+          document.documentElement.classList.contains('dark-theme') ||
+          document.documentElement.classList.contains('dark');
+        const nextDark = !isDark;
+        document.documentElement.classList.toggle('dark-theme', nextDark);
+        document.documentElement.classList.toggle('dark', nextDark);
+        document.documentElement.classList.toggle('light-theme', !nextDark);
+        localStorage.setItem('theme', nextDark ? 'dark' : 'light');
         syncThemeUI();
       };
 

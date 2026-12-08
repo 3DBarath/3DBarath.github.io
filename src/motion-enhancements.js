@@ -35,13 +35,16 @@ export async function initMotionEnhancements() {
   }
 }
 
-function initSpringInteractions({ animate, inView, spring }) {
+function initSpringInteractions({ animate, inView }) {
+  const easeJelly = [0.34, 1.35, 0.64, 1];
+  const easeSettle = [0.16, 1, 0.3, 1];
+
   const heroStage = document.querySelector('.hero-specimen-stage');
   if (heroStage) {
     animate(
       heroStage,
       { opacity: [0, 1], transform: ['translateY(18px) scale(0.985)', 'translateY(0px) scale(1)'] },
-      { duration: 0.75, easing: spring({ stiffness: 220, damping: 24, mass: 0.9 }) }
+      { duration: 0.75, easing: easeSettle }
     );
   }
 
@@ -50,7 +53,7 @@ function initSpringInteractions({ animate, inView, spring }) {
       animate(el, { scale: 0.96 }, { duration: 0.12 });
     });
     const release = () => {
-      animate(el, { scale: 1 }, { easing: spring({ stiffness: 420, damping: 22 }) });
+      animate(el, { scale: 1 }, { duration: 0.32, easing: easeJelly });
     };
     el.addEventListener('pointerup', release);
     el.addEventListener('pointerleave', release);
@@ -63,14 +66,14 @@ function initSpringInteractions({ animate, inView, spring }) {
       animate(
         arrow,
         { transform: 'translateX(3px) scale(1.08)' },
-        { easing: spring({ stiffness: 380, damping: 18 }) }
+        { duration: 0.28, easing: easeJelly }
       );
     });
     btn.addEventListener('pointerleave', () => {
       animate(
         arrow,
         { transform: 'translateX(0px) scale(1)' },
-        { easing: spring({ stiffness: 340, damping: 22 }) }
+        { duration: 0.24, easing: easeSettle }
       );
     });
   });
@@ -103,7 +106,7 @@ function initSpringInteractions({ animate, inView, spring }) {
         animate(
           target,
           { opacity: [0.4, 1], transform: ['translateY(14px) scale(0.985)', 'translateY(0px) scale(1)'] },
-          { easing: spring({ stiffness: 240, damping: 22 }) }
+          { duration: 0.45, easing: easeJelly }
         );
       },
       { amount: 0.12 }
@@ -121,7 +124,7 @@ function initSpringInteractions({ animate, inView, spring }) {
         animate(
           col,
           { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0px)'] },
-          { delay: i * 0.07, easing: spring({ stiffness: 260, damping: 24 }) }
+          { duration: 0.45, delay: i * 0.07, easing: easeSettle }
         );
       });
     }, { amount: 0.15 });
