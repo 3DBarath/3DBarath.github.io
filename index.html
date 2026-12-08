@@ -297,869 +297,870 @@
              BAND 2 · SCROLL-DRIVEN EXHIBITION CINEMA (AUTO-MORPHS ON SCROLL)
              ================================================================ -->
         <section id="work" class="mb-32 scroll-mt-24">
-            <div class="pb-5 mb-4 border-b border-hairline flex flex-wrap items-baseline justify-between gap-4">
-                <div class="flex items-baseline gap-4">
-                    <h2 class="text-3xl sm:text-4xl font-display font-bold tracking-tight">Selected Work</h2>
-                </div>
-                <span class="text-xs font-mono text-ink-muted">2024 &ndash; 2026 &middot; 05 Production Chapters</span>
-            </div>
-
-            <div id="work-cinema" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-stretch">
-
-                <!-- LEFT COLUMN: Synchronized Editorial Scroll Beats -->
-                <div class="lg:col-span-5 lg:pr-12">
-
-                    <!-- BEAT 01A: GCES Hostel Origin -->
-                    <article id="work-hostel" data-cinema-beat="01a" data-cinema-chapter="01" class="cinema-beat is-active">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="cinema-chapter-num">01</span>
-                                <span class="text-xs font-mono text-ink-muted">GCES Hostel &middot; Google Play</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
-                                <a href="gceshostel/" class="project-heading-link hover:opacity-85">
-                                    <span>Paper mess registers to 1,200 daily users</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
-                                </a>
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Replaced manual campus logbooks with a multi-module Kotlin Android app and Spring Boot backend tracking daily attendance, digital menus, and kitchen forecasts.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Modules</span>
-                                    <span>Clean separation across <code class="font-mono text-xs text-ink">:app</code>, <code class="font-mono text-xs text-ink">:common</code>, and <code class="font-mono text-xs text-ink">:server</code>.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Adoption</span>
-                                    <span>1,200 daily active hostel residents live on Google Play.</span>
-                                </div>
-                            </div>
-
-                            <!-- Mobile Inline Preview -->
-                            <div class="lg:hidden py-6 flex flex-col items-center gap-3">
-                                <div class="hardware-phone w-44 cursor-zoom-in" data-img-container>
-                                    <div class="hardware-screen">
-                                        <span class="hardware-camera" aria-hidden="true"></span>
-                                        <span class="hardware-glare" aria-hidden="true"></span>
-                                        <img src="assets/hostelapp/hostel_1.jpg" alt="GCES Hostel Dashboard screen" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                        <div class="img-fallback-box aspect-[9/19] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">GCES Hostel</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-3 pt-1">
-                                <a href="gceshostel/" class="btn-primary text-xs">Open Case Study &rarr;</a>
-                                <a href="https://play.google.com/store/apps/details?id=com.barath.gceshostel" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs">Google Play &nearr;</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 01B: GCES Hostel Atomic Midnight Rollover (Morphs Hostel screen to Meal & illuminates Concurrency SVG!) -->
-                    <article id="work-hostel-scale" data-cinema-beat="01b" data-cinema-chapter="01" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="font-mono text-xs font-semibold text-ink">01.2 &middot; CONCURRENCY</span>
-                                <span class="text-xs font-mono text-ink-muted">Spring Boot 3.5 &middot; PostgreSQL</span>
-                            </div>
-                            <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                Atomic midnight rollovers under meal rush
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Meal windows spike traffic simultaneously, and scheduled 00:00 resets acquire a ShedLock JDBC mutex so duplicate cron executions never corrupt next-day kitchen meal counts.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Cron Lock</span>
-                                    <span>ShedLock JDBC enforces single-node ownership on 00:00 resets.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Throughput</span>
-                                    <span>Bucket4j token buckets hold PostgreSQL P95 latency under 100ms.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 01C: GCES Hostel Weekly Mess Menu (Morphs Hostel screen to Menu) -->
-                    <article id="work-hostel-menu" data-cinema-beat="01c" data-cinema-chapter="01" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="font-mono text-xs font-semibold text-ink">01.3 &middot; LIVE MENU SYNC</span>
-                                <span class="text-xs font-mono text-ink-muted">Room Cache &middot; Zero-Update</span>
-                            </div>
-                            <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                Dynamic weekly menus with offline resilience
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Mess schedule changes publish straight from the warden console to 1,200 devices without Play Store updates, backed by a local Room cache for dead-zone hostel blocks.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Sync</span>
-                                    <span>Diff-based Compose state updates reflect menu edits in seconds.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Offline</span>
-                                    <span>Local Room cache preserves today&rsquo;s timetable when campus Wi-Fi drops.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 01D: GCES Hostel Analytics & Demand Forecasting (Morphs Hostel screen to Stats) -->
-                    <article id="work-hostel-stats" data-cinema-beat="01d" data-cinema-chapter="01" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="font-mono text-xs font-semibold text-ink">01.4 &middot; KITCHEN ANALYTICS</span>
-                                <span class="text-xs font-mono text-ink-muted">PostgreSQL Views &middot; Demand</span>
-                            </div>
-                            <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                Live meal ratings &amp; kitchen demand forecasting
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Resident meal feedback and daily opt-in counts aggregate into SQL forecast views, letting kitchen staff cook to actual headcount and cut recurring food waste.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Forecast</span>
-                                    <span>Pre-meal opt-in totals replace guesswork with exact batch counts.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Feedback</span>
-                                    <span>Weekly dish ratings surface quality dips across breakfast, lunch, and dinner.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 02A: ConnectLnx Discovery -->
-                    <article id="work-connectlnx" data-cinema-beat="02a" data-cinema-chapter="02" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="cinema-chapter-num">02</span>
-                                <span class="text-xs font-mono text-ink-muted">Play Store &middot; Arch AUR &middot; Windows</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
-                                <a href="connectlnx/" class="project-heading-link hover:opacity-85">
-                                    <span>Zero-cloud LAN transfer over 5 NIO sockets</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
-                                </a>
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Built to move builds and multi-gigabyte files between Arch Linux, Windows, and Android at full local Wi-Fi speed without USB cables or remote cloud relays.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Pairing</span>
-                                    <span>Zero-config mDNS peer broadcast with ML Kit QR fallback when Wi-Fi blocks multicast.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Packaging</span>
-                                    <span>Shared Kotlin Multiplatform core shipping across Android, Arch AUR, and Windows.</span>
-                                </div>
-                            </div>
-
-                            <!-- Mobile Inline Preview -->
-                            <div class="lg:hidden py-6 flex items-center justify-center gap-4">
-                                <div class="hardware-phone w-32 cursor-zoom-in" data-img-container>
-                                    <div class="hardware-screen">
-                                        <span class="hardware-camera" aria-hidden="true"></span>
-                                        <span class="hardware-glare" aria-hidden="true"></span>
-                                        <img src="assets/connectlnx/connectlnx_send.jpg" alt="ConnectLnx Send screen" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                        <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Send</div>
-                                    </div>
-                                </div>
-                                <div class="hardware-phone w-32 cursor-zoom-in" data-img-container>
-                                    <div class="hardware-screen">
-                                        <span class="hardware-camera" aria-hidden="true"></span>
-                                        <span class="hardware-glare" aria-hidden="true"></span>
-                                        <img src="assets/connectlnx/connectlnx_receive.jpg" alt="ConnectLnx Receive QR screen" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                        <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Receive</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-3 pt-1">
-                                <a href="connectlnx/" class="btn-primary text-xs">Technical Breakdown &rarr;</a>
-                                <a href="https://github.com/3dbarath/ConnectLnx" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs">GitHub &nearr;</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 02B: ConnectLnx Binary Frame Handshake (Advances protocol tab to 02. Binary Header) -->
-                    <article id="work-connectlnx-header" data-cinema-beat="02b" data-cinema-chapter="02" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="font-mono text-xs font-semibold text-ink">02.2 &middot; BINARY HANDSHAKE</span>
-                                <span class="text-xs font-mono text-ink-muted">SHA-256 &middot; Frame Metadata</span>
-                            </div>
-                            <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                Deterministic binary framing &amp; integrity headers
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Before any payload byte moves, peers negotiate a compact binary control frame encoding filenames, byte offsets, chunk tables, and SHA-256 checksums for verified resumption.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Wire Format</span>
-                                    <span>Fixed-overhead binary header avoids JSON parsing stalls on multi-file batches.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Integrity</span>
-                                    <span>Per-chunk SHA-256 digests guarantee bit-identical delivery across OS boundaries.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 02C: ConnectLnx 5x NIO Striping (Advances protocol tab to 03. 5x NIO Stream & accelerates lanes) -->
-                    <article id="work-connectlnx-nio" data-cinema-beat="02c" data-cinema-chapter="02" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="font-mono text-xs font-semibold text-ink">02.3 &middot; PARALLEL TRANSPORT</span>
-                                <span class="text-xs font-mono text-ink-muted">5&times; Java NIO Channels</span>
-                            </div>
-                            <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                Parallel striping across 5 concurrent TCP channels
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                A single TCP stream stalls under Wi-Fi jitter. ConnectLnx stripes file chunks simultaneously across 5 non-blocking Java NIO SocketChannels to saturate full local router bandwidth.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Channels</span>
-                                    <span>5 concurrent non-blocking NIO sockets eliminate single-stream congestion.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Zero Relay</span>
-                                    <span>Direct peer-to-peer LAN transfer with zero cloud bandwidth caps.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 03A: aztrox-release CLI Overview -->
-                    <article id="work-aztrox" data-cinema-beat="03a" data-cinema-chapter="03" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="cinema-chapter-num">03</span>
-                                <span class="text-xs font-mono text-ink-muted">aztrox-release &middot; Bash 5.3</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
-                                One Bash 5.3 engine shipping 9 products across 4 surfaces
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Shipping 9 apps across 6+ private repos with ad-hoc Gradle and fastlane commands caused silent Play <code class="font-mono text-xs text-ink">versionCode</code> clashes. <strong class="text-ink font-semibold">aztrox-release</strong> collapses every pipeline into one local CLI with thin per-product drivers over shared <code class="font-mono text-xs text-ink">lib/</code> libraries.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Architecture</span>
-                                    <span>Shared <code class="font-mono text-xs text-ink">lib/</code> (<code class="font-mono text-xs text-ink">android.sh</code>, <code class="font-mono text-xs text-ink">playstore.sh</code>, <code class="font-mono text-xs text-ink">logger.sh</code>) behind thin <code class="font-mono text-xs text-ink">projects/*/release.sh</code> drivers.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">State &amp; TUI</span>
-                                    <span>SQLite <code class="font-mono text-xs text-ink">history.db</code> (136+ runs), HTML logs with Chart.js analytics, and <code class="font-mono text-xs text-ink">dashboard --watch</code> via <code class="font-mono text-xs text-ink">fzf</code> / <code class="font-mono text-xs text-ink">gum</code> / <code class="font-mono text-xs text-ink">glow</code>.</span>
-                                </div>
-                            </div>
-
-                            <!-- Mobile Inline Preview (Real Terminal Screenshot) -->
-                            <div class="lg:hidden py-5">
-                                <div class="aztrox-tui-frame cursor-zoom-in" data-img-container>
-                                    <div class="aztrox-tui-chrome">
-                                        <span class="text-[#e4e8f0] font-medium">aztrox-release &middot; v3.0</span>
-                                        <span>Bash 5.3 &middot; CachyOS</span>
-                                    </div>
-                                    <div class="aztrox-tui-shot-wrap">
-                                        <img src="assets/aztrox/aztrox_tui.png"
-                                            alt="aztrox-release v3.0 live terminal dashboard showing 6 tracked projects, 136 SQLite releases, and recent ConnectLnx pipeline runs"
-                                            class="aztrox-tui-shot"
-                                            decoding="async"
-                                            data-lightbox
-                                            data-caption="aztrox-release v3.0 — Live terminal dashboard backed by SQLite history.db (136 releases, 4s watch refresh)"
-                                            referrerpolicy="no-referrer">
-                                        <div class="img-fallback-box aspect-[16/10] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">aztrox-release TUI</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 03B: aztrox-release Parallel Builds & 4-Surface Fan-Out -->
-                    <article id="work-aztrox-pipeline" data-cinema-beat="03b" data-cinema-chapter="03" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="font-mono text-xs font-semibold text-ink">03.2 &middot; MULTI-SURFACE PIPELINE</span>
-                                <span class="text-xs font-mono text-ink-muted">Fastlane &middot; AUR &middot; Firebase &middot; Render</span>
-                            </div>
-                            <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                Parallel builds, Play guards &amp; 4-surface fan-out
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Before mutating a single file, preflight gates validate keystores, git state, and live Play Store <code class="font-mono text-xs text-ink">versionCode</code> ceilings via Ruby&rsquo;s Android Publisher API &mdash; then build <code class="font-mono text-xs text-ink">.deb</code> + <code class="font-mono text-xs text-ink">.aab</code> in parallel, sign with JDK 17 <code class="font-mono text-xs text-ink">jarsigner</code>, and fan out to all 4 targets.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Play &amp; AUR</span>
-                                    <span><code class="font-mono text-xs text-ink">fastlane supply</code> auto-promotes tracks while <code class="font-mono text-xs text-ink">gh release</code> + <code class="font-mono text-xs text-ink">makepkg --printsrcinfo</code> publish Arch AUR.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Web &amp; Cloud</span>
-                                    <span>Triggers Firebase Hosting (<code class="font-mono text-xs text-ink">website/release.sh</code>) and Fat JAR deploys across Render &amp; HF Spaces.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 03C: aztrox-release Atomic LIFO Rollbacks & Remote QA -->
-                    <article id="work-aztrox-safety" data-cinema-beat="03c" data-cinema-chapter="03" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="font-mono text-xs font-semibold text-ink">03.3 &middot; SAFETY &amp; REMOTE QA</span>
-                                <span class="text-xs font-mono text-ink-muted">LIFO Exit Trap &middot; Telegram Bot API</span>
-                            </div>
-                            <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                Atomic LIFO exit rollbacks &amp; one-command Telegram QA
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Every destructive mutation registers a compensating command via <code class="font-mono text-xs text-ink">register_rollback</code>; on any non-zero exit, <code class="font-mono text-xs text-ink">trap run_rollbacks EXIT</code> unwinds version files, commits, tags, and branches in reverse order while SQLite <code class="font-mono text-xs text-ink">release_steps</code> lets retries resume mid-pipeline.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Remote APK</span>
-                                    <span><code class="font-mono text-xs text-ink">remote run &lt;app&gt; --release</code> builds R8-shrunk APKs and dispatches them straight to Telegram with commit metadata.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Live Ops</span>
-                                    <span><code class="font-mono text-xs text-ink">run</code> (ABI-matched ADB), <code class="font-mono text-xs text-ink">health</code> (keystore expiry), and <code class="font-mono text-xs text-ink">server-status</code> (3-node probes).</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 04A: Smart Expense Tracker Ledger -->
-                    <article id="work-expense" data-cinema-beat="04a" data-cinema-chapter="04" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="cinema-chapter-num">04</span>
-                                <span class="text-xs font-mono text-ink-muted">Smart Expense Tracker &middot; Room</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
-                                <a href="smart-expense-tracker/" class="project-heading-link hover:opacity-85">
-                                    <span>Local-first finance with zero remote servers</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
-                                </a>
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Private personal finance built directly on SQLite and Room Flow: instant reactive ledger updates, biometric app lock, and deterministic WorkManager alerts.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Storage</span>
-                                    <span>Offline Room Flow ledger keeping financial history strictly on-device.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Alerts</span>
-                                    <span>WorkManager threshold checks without background cloud telemetry.</span>
-                                </div>
-                            </div>
-
-                            <!-- Mobile Inline Preview -->
-                            <div class="lg:hidden py-6 flex justify-center">
-                                <div class="hardware-phone w-44 cursor-zoom-in" data-img-container>
-                                    <div class="hardware-screen">
-                                        <span class="hardware-camera" aria-hidden="true"></span>
-                                        <span class="hardware-glare" aria-hidden="true"></span>
-                                        <img src="assets/smartexpense/expense_1.jpg" alt="Smart Expense Tracker Balance Ledger" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                        <div class="img-fallback-box aspect-[9/19] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">Balance Ledger</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="pt-1">
-                                <a href="smart-expense-tracker/" class="btn-primary text-xs">11-Screen Walkthrough &rarr;</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 04B: Smart Expense Tracker Compose Canvas (Auto-rotates 3D Fanned Phones to Charts!) -->
-                    <article id="work-expense-canvas" data-cinema-beat="04b" data-cinema-chapter="04" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="font-mono text-xs font-semibold text-ink">04.2 &middot; CUSTOM RENDERING</span>
-                                <span class="text-xs font-mono text-ink-muted">Jetpack Compose Canvas</span>
-                            </div>
-                            <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                Custom 60fps Jetpack Compose Canvas analytics
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                Instead of heavy third-party charting libraries, every bar graph, net-worth curve, and category ring is drawn natively on Jetpack Compose Canvas with tactile scrub interactions.
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 04C: Smart Expense Tracker Categories (Auto-rotates 3D Fanned Phones to Categories!) -->
-                    <article id="work-expense-categories" data-cinema-beat="04c" data-cinema-chapter="04" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="font-mono text-xs font-semibold text-ink">04.3 &middot; SPENDING GUARDRAILS</span>
-                                <span class="text-xs font-mono text-ink-muted">WorkManager &middot; Categories</span>
-                            </div>
-                            <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                Category caps &amp; deterministic local budget alerts
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                On-device SQL queries slice expenses across custom categories and trigger deterministic WorkManager budget warnings without syncing a single byte to external servers.
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- BEAT 05: Stockfish Interop & Arcade Suite -->
-                    <article id="work-chess" data-cinema-beat="05" data-cinema-chapter="05" class="cinema-beat">
-                        <div class="space-y-4">
-                            <div class="flex items-baseline justify-between gap-4">
-                                <span class="cinema-chapter-num">05</span>
-                                <span class="text-xs font-mono text-ink-muted">C++ GDExtension &middot; Godot Engine</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
-                                <a href="chessgame/" class="project-heading-link hover:opacity-85">
-                                    <span>Stockfish Interop &amp; Arcade Suite</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
-                                </a>
-                            </h3>
-                            <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                C++ GDExtension bindings embedding the Stockfish chess engine natively inside Godot at 60fps, alongside local multiplayer titles engineered for zero network latency.
-                            </p>
-                            <div class="story-beats text-sm text-ink-secondary">
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Binding</span>
-                                    <span>Native C++ GDExtension bridging Godot scenes directly to Stockfish.</span>
-                                </div>
-                                <div class="story-beat">
-                                    <span class="story-beat-label">Runtime</span>
-                                    <span>Depth 22 local evaluation without blocking the 60fps render loop.</span>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-3 pt-1">
-                                <a href="chessgame/" class="btn-primary text-xs">Chess Engine &rarr;</a>
-                                <a href="two-player-games/" class="btn-outline text-xs">Arcade Suite &rarr;</a>
-                            </div>
-                        </div>
-                    </article>
-
-                </div>
-
-                <!-- RIGHT COLUMN: Open Borderless Sticky Exhibition Stage (ZERO Nested Card Cage!) -->
-                <div class="hidden lg:block lg:col-span-7">
-                    <div id="cinema-stage" class="cinema-stage" data-chapter="01" data-beat="01a">
-
-                        <!-- Minimal Top Architectural Coordinate Bar -->
-                        <div class="flex items-center justify-between gap-4 pb-4 border-b border-hairline">
-                            <span id="cinema-stage-label" class="text-xs font-mono text-ink-secondary">
-                                01 / 05 &middot; GCES Hostel &middot; Client Dashboard
-                            </span>
-                            <div class="segmented-track" role="tablist" aria-label="Jump to project chapter">
-                                <button type="button" role="tab" data-cinema-nav="01" aria-selected="true" class="segmented-tab is-active !px-3 !py-1.5">01</button>
-                                <button type="button" role="tab" data-cinema-nav="02" aria-selected="false" class="segmented-tab !px-3 !py-1.5">02</button>
-                                <button type="button" role="tab" data-cinema-nav="03" aria-selected="false" class="segmented-tab !px-3 !py-1.5">03</button>
-                                <button type="button" role="tab" data-cinema-nav="04" aria-selected="false" class="segmented-tab !px-3 !py-1.5">04</button>
-                                <button type="button" role="tab" data-cinema-nav="05" aria-selected="false" class="segmented-tab !px-3 !py-1.5">05</button>
-                            </div>
-                        </div>
-
-                        <!-- Open Floating Darkroom Exhibition Viewport -->
-                        <div class="cinema-viewport">
-                            <div class="cinema-spotlight" aria-hidden="true"></div>
-
-                            <!-- PANEL 01: GCES Hostel 4-Screen Phone + Animated Concurrency Topology -->
-                            <div data-cinema-panel="01" class="cinema-panel is-active w-full" aria-hidden="false">
-                                <div class="w-full grid grid-cols-12 gap-7 items-center">
-                                    <div class="col-span-5 flex flex-col items-center gap-4">
-                                        <div class="hardware-phone w-[186px] shrink-0 cursor-zoom-in" data-img-container>
-                                            <div class="hardware-screen" data-frame-group="hostel">
-                                                <span class="hardware-camera" aria-hidden="true"></span>
-                                                <span class="hardware-glare" aria-hidden="true"></span>
-                                                <img src="assets/hostelapp/hostel_1.jpg" alt="GCES Hostel Dashboard screen" data-frame-index="0" class="hardware-layer-base is-active-frame" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                                <img src="assets/hostelapp/hostel_3.jpg" alt="GCES Hostel Attendance and Meal Planner screen" data-frame-index="1" class="hardware-layer" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                                <img src="assets/hostelapp/hostel_4.jpg" alt="GCES Hostel Weekly Mess Menu screen" data-frame-index="2" class="hardware-layer" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                                <img src="assets/hostelapp/hostel_6.jpg" alt="GCES Hostel Weekly Food Analytics screen" data-frame-index="3" class="hardware-layer" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                                <div class="img-fallback-box aspect-[9/19] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">GCES Hostel</div>
-                                            </div>
-                                        </div>
-                                        <div class="segmented-track" role="tablist" aria-label="GCES Hostel screens">
-                                            <button type="button" role="tab" data-sync-group="hostel" data-frame-index="0" aria-selected="true" class="segmented-tab is-active !px-3 !py-1.5">Home</button>
-                                            <button type="button" role="tab" data-sync-group="hostel" data-frame-index="1" aria-selected="false" class="segmented-tab !px-3 !py-1.5">Meal</button>
-                                            <button type="button" role="tab" data-sync-group="hostel" data-frame-index="2" aria-selected="false" class="segmented-tab !px-3 !py-1.5">Menu</button>
-                                            <button type="button" role="tab" data-sync-group="hostel" data-frame-index="3" aria-selected="false" class="segmented-tab !px-3 !py-1.5">Stats</button>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-span-7 hostel-topo-panel">
-                                        <svg viewBox="0 0 330 356" class="w-full h-auto" role="img" aria-label="Spring Boot concurrency architecture: 1,200 Campus Devices through Bucket4j Token Gate and ShedLock JDBC Mutex into PostgreSQL Primary">
-                                            <line x1="165" y1="56" x2="165" y2="88" stroke="var(--hairline-strong)" stroke-width="1.5" />
-                                            <line x1="165" y1="56" x2="165" y2="88" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
-
-                                            <line x1="165" y1="146" x2="165" y2="178" stroke="var(--hairline-strong)" stroke-width="1.5" />
-                                            <line x1="165" y1="146" x2="165" y2="178" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
-
-                                            <line x1="165" y1="236" x2="165" y2="268" stroke="var(--hairline-strong)" stroke-width="1.5" />
-                                            <line x1="165" y1="236" x2="165" y2="268" stroke="var(--signal)" stroke-width="1.75" class="topo-flow-dash" />
-
-                                            <rect x="10" y="4" width="310" height="52" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
-                                            <circle cx="28" cy="30" r="3.5" fill="var(--signal-teal)" />
-                                            <text x="42" y="26" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">1,200 Campus Devices</text>
-                                            <text x="42" y="42" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Simultaneous meal-window check-ins</text>
-
-                                            <rect x="10" y="90" width="310" height="56" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
-                                            <circle cx="28" cy="118" r="3.5" fill="var(--signal)" />
-                                            <text x="42" y="114" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Bucket4j Token Gate</text>
-                                            <text x="42" y="130" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Burst shaping &middot; Spring Boot 3.5 API</text>
-                                            <text x="306" y="115" text-anchor="end" fill="var(--signal-teal)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">&lt;100ms</text>
-
-                                            <rect x="10" y="180" width="310" height="56" rx="8" fill="none" stroke="var(--signal-teal)" stroke-opacity="0.6" stroke-width="1.25" />
-                                            <circle cx="28" cy="208" r="3.5" fill="var(--signal-teal)" />
-                                            <text x="42" y="204" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">ShedLock JDBC Mutex</text>
-                                            <text x="42" y="220" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Single-node 00:00 rollover guarantee</text>
-                                            <text x="306" y="205" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">00:00 IST</text>
-
-                                            <rect x="10" y="270" width="310" height="56" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
-                                            <circle cx="28" cy="298" r="3.5" fill="var(--ink)" />
-                                            <text x="42" y="294" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">PostgreSQL Primary</text>
-                                            <text x="42" y="310" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">ACID ledger &middot; kitchen forecast views</text>
-                                            <text x="306" y="295" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">ACID</text>
-
-                                            <text x="10" y="348" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Multi-module Kotlin :app / :common / :server</text>
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- PANEL 02: ConnectLnx Dual Phones + 3-Phase Reactive Transport Bridge -->
-                            <div data-cinema-panel="02" class="cinema-panel w-full" aria-hidden="true">
-                                <div id="connectlnx-stage" data-proto-phase="0" class="w-full space-y-7">
-                                    <div class="flex items-center justify-center gap-6">
-                                        <div class="flex flex-col items-center gap-2 shrink-0 connectlnx-sender">
-                                            <div class="hardware-phone w-40 xl:w-44 cursor-zoom-in" data-img-container>
-                                                <div class="hardware-screen">
-                                                    <span class="hardware-camera" aria-hidden="true"></span>
-                                                    <span class="hardware-glare" aria-hidden="true"></span>
-                                                    <img src="assets/connectlnx/connectlnx_send.jpg" alt="ConnectLnx Android Send interface" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                                    <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Send</div>
-                                                </div>
-                                            </div>
-                                            <span class="text-xs font-mono text-ink-muted">Sender Node</span>
-                                        </div>
-
-                                        <div class="flex-1 max-w-[162px] flex flex-col items-center gap-3 connectlnx-bridge" aria-hidden="true">
-                                            <span id="connectlnx-bridge-top" class="text-[11px] font-mono text-ink-muted uppercase tracking-wider whitespace-nowrap">mDNS / QR PAIR</span>
-                                            <div class="w-full space-y-3 connectlnx-lanes">
-                                                <div class="tcp-lane" data-lane="0"><div class="tcp-packet"></div></div>
-                                                <div class="tcp-lane" data-lane="1"><div class="tcp-packet"></div></div>
-                                                <div class="tcp-lane" data-lane="2"><div class="tcp-packet"></div></div>
-                                                <div class="tcp-lane" data-lane="3"><div class="tcp-packet"></div></div>
-                                                <div class="tcp-lane" data-lane="4"><div class="tcp-packet"></div></div>
-                                            </div>
-                                            <span id="connectlnx-bridge-bottom" class="text-[11px] font-mono text-ink-muted whitespace-nowrap">Zero-Config LAN</span>
-                                        </div>
-
-                                        <div class="flex flex-col items-center gap-2 shrink-0 connectlnx-receiver">
-                                            <div class="hardware-phone w-40 xl:w-44 cursor-zoom-in" data-img-container>
-                                                <div class="hardware-screen">
-                                                    <span class="hardware-camera" aria-hidden="true"></span>
-                                                    <span class="hardware-glare" aria-hidden="true"></span>
-                                                    <img src="assets/connectlnx/connectlnx_receive.jpg" alt="ConnectLnx Android Receive QR interface" decoding="async" data-lightbox referrerpolicy="no-referrer">
-                                                    <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Receive</div>
-                                                </div>
-                                            </div>
-                                            <span class="text-xs font-mono text-ink-muted">Receiver Node</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="pt-5 border-t border-hairline space-y-3">
-                                        <div class="segmented-track flex-wrap" role="tablist" aria-label="ConnectLnx protocol phases">
-                                            <button type="button" role="tab" data-sync-group="connectlnx" data-protocol-index="0" aria-selected="true" class="segmented-tab is-active">01. mDNS / QR</button>
-                                            <button type="button" role="tab" data-sync-group="connectlnx" data-protocol-index="1" aria-selected="false" class="segmented-tab">02. Binary Header</button>
-                                            <button type="button" role="tab" data-sync-group="connectlnx" data-protocol-index="2" aria-selected="false" class="segmented-tab">03. 5&times; NIO Stream</button>
-                                        </div>
-                                        <p data-protocol-detail="connectlnx" class="text-sm text-ink-secondary leading-relaxed min-h-[2.75rem]">
-                                            Zero-config mDNS peer discovery across local subnets, falling back to ML Kit QR pairing when campus Wi-Fi isolates multicast.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- PANEL 03: aztrox-release 3-View Interactive Exhibition (Real TUI · 4-Surface Pipeline SVG · Safety & Remote) -->
-                            <div data-cinema-panel="03" class="cinema-panel w-full" aria-hidden="true">
-                                <div id="aztrox-stage" data-aztrox-view="0" class="aztrox-stage">
-
-                                    <div class="aztrox-display-area">
-                                        <!-- VIEW 0: Real Live Terminal Dashboard Screenshot -->
-                                        <div data-aztrox-panel="0" class="w-full stage-view-enter">
-                                            <div class="aztrox-tui-frame">
-                                                <div class="aztrox-tui-chrome">
-                                                    <span class="text-[#e4e8f0] font-medium">aztrox-release &middot; v3.0</span>
-                                                    <span>CachyOS &middot; Bash 5.3 &middot; Click to zoom</span>
-                                                </div>
-                                                <div class="aztrox-tui-shot-wrap cursor-zoom-in" data-img-container>
-                                                    <img src="assets/aztrox/aztrox_tui.png"
-                                                        alt="aztrox-release v3.0 live terminal dashboard showing tracked products GCESHostel, ConnectLnx, FreshOla, BloodLine, ExtraCam, SmartExpense, 136 SQLite releases, and recent pipeline runs"
-                                                        class="aztrox-tui-shot"
-                                                        decoding="async"
-                                                        data-lightbox
-                                                        data-caption="aztrox-release v3.0 — Real terminal dashboard on CachyOS backed by ~/.aztrox-release/history.db (136 releases, 4s watch refresh)"
-                                                        referrerpolicy="no-referrer">
-                                                    <div class="img-fallback-box aspect-[16/10] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">aztrox-release v3.0 Live Dashboard</div>
-                                                </div>
-                                                <div class="aztrox-tui-metrics tabular-nums">
-                                                    <div class="aztrox-tui-metric">
-                                                        <div class="text-sm font-semibold text-white">136</div>
-                                                        <div class="text-[10px] text-[#8e97aa]">SQLite Runs</div>
-                                                    </div>
-                                                    <div class="aztrox-tui-metric">
-                                                        <div class="text-sm font-semibold text-white">9</div>
-                                                        <div class="text-[10px] text-[#8e97aa]">Products</div>
-                                                    </div>
-                                                    <div class="aztrox-tui-metric">
-                                                        <div class="text-sm font-semibold text-[#34d399]">4</div>
-                                                        <div class="text-[10px] text-[#8e97aa]">Surfaces</div>
-                                                    </div>
-                                                    <div class="aztrox-tui-metric">
-                                                        <div class="text-sm font-semibold text-[#22c1d6]">4s</div>
-                                                        <div class="text-[10px] text-[#8e97aa]">Live Watch</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- VIEW 1: Architectural 4-Surface Pipeline Fan-Out SVG -->
-                                        <div data-aztrox-panel="1" class="hidden w-full">
-                                            <svg viewBox="0 0 620 356" class="w-full h-auto" role="img" aria-label="aztrox-release multi-surface pipeline: Preflight and Play versionCode Guard into Parallel Gradle builds and JDK 17 jarsigner fanning out to Google Play, GitHub and Arch AUR, Firebase Hosting, and Render plus HF Spaces, backed by SQLite history.db and LIFO exit rollbacks">
-                                                <!-- Vertical Spine & 4-Way Fan-Out Paths -->
-                                                <line x1="310" y1="54" x2="310" y2="88" stroke="var(--hairline-strong)" stroke-width="1.5" />
-                                                <line x1="310" y1="54" x2="310" y2="88" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
-
-                                                <path d="M 310 146 L 310 166 L 78 166 L 78 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
-                                                <path d="M 310 146 L 310 166 L 78 166 L 78 192" fill="none" stroke="var(--signal-emerald)" stroke-width="1.6" class="topo-flow-dash" />
-
-                                                <path d="M 310 146 L 310 166 L 233 166 L 233 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
-                                                <path d="M 310 146 L 310 166 L 233 166 L 233 192" fill="none" stroke="var(--signal)" stroke-width="1.6" class="topo-flow-dash" />
-
-                                                <path d="M 310 146 L 310 166 L 388 166 L 388 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
-                                                <path d="M 310 146 L 310 166 L 388 166 L 388 192" fill="none" stroke="var(--signal-teal)" stroke-width="1.6" class="topo-flow-dash" />
-
-                                                <path d="M 310 146 L 310 166 L 542 166 L 542 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
-                                                <path d="M 310 146 L 310 166 L 542 166 L 542 192" fill="none" stroke="var(--signal)" stroke-width="1.6" class="topo-flow-dash" />
-
-                                                <!-- Convergence to SQLite & Rollback Rail -->
-                                                <line x1="78" y1="264" x2="78" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
-                                                <line x1="233" y1="264" x2="233" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
-                                                <line x1="388" y1="264" x2="388" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
-                                                <line x1="542" y1="264" x2="542" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
-
-                                                <!-- Stage 1: Preflight & Play Store versionCode Guard -->
-                                                <rect x="64" y="4" width="492" height="50" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                <circle cx="84" cy="29" r="3.5" fill="var(--signal-teal)" />
-                                                <text x="98" y="25" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">01 &middot; Preflight &amp; Play versionCode Guard</text>
-                                                <text x="98" y="41" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">health &middot; check_git_clean &middot; keytool expiry &middot; fastlane auto-bump</text>
-                                                <text x="542" y="26" text-anchor="end" fill="var(--signal-teal)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">lib/checks.sh</text>
-
-                                                <!-- Stage 2: Parallel Gradle & JDK 17 Signing -->
-                                                <rect x="64" y="90" width="492" height="56" rx="8" fill="none" stroke="var(--signal-emerald)" stroke-opacity="0.65" stroke-width="1.25" />
-                                                <circle cx="84" cy="118" r="3.5" fill="var(--signal-emerald)" />
-                                                <text x="98" y="113" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">02 &middot; Parallel Builds &amp; JDK 17 Signing</text>
-                                                <text x="98" y="131" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">log_exec_bg (.deb + .aab) &middot; godot --headless &middot; jarsigner SHA256withRSA</text>
-                                                <text x="542" y="114" text-anchor="end" fill="var(--signal-emerald)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">lib/android.sh</text>
-
-                                                <!-- Stage 3: 4 Distribution Surfaces -->
-                                                <rect x="8" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                <circle cx="23" cy="214" r="3" fill="var(--signal-emerald)" />
-                                                <text x="33" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Google Play</text>
-                                                <text x="20" y="236" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">fastlane supply</text>
-                                                <text x="20" y="251" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">track promote</text>
-
-                                                <rect x="163" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                <circle cx="178" cy="214" r="3" fill="var(--signal)" />
-                                                <text x="188" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">GitHub + AUR</text>
-                                                <text x="175" y="236" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">gh release create</text>
-                                                <text x="175" y="251" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">PKGBUILD &middot; .SRCINFO</text>
-
-                                                <rect x="318" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                <circle cx="333" cy="214" r="3" fill="var(--signal-teal)" />
-                                                <text x="343" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Firebase Web</text>
-                                                <text x="330" y="236" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">website/release.sh</text>
-                                                <text x="330" y="251" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">firebase deploy</text>
-
-                                                <rect x="472" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                <circle cx="487" cy="214" r="3" fill="var(--signal)" />
-                                                <text x="497" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Render + HF</text>
-                                                <text x="484" y="236" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Fat JAR deploy.sh</text>
-                                                <text x="484" y="251" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">3x health probes</text>
-
-                                                <!-- Stage 4: Persistence & Rollback Safety Net -->
-                                                <rect x="8" y="294" width="604" height="54" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                <circle cx="28" cy="321" r="3.5" fill="var(--ink)" />
-                                                <text x="42" y="317" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">SQLite history.db + HTML Logs (Chart.js) + LIFO Exit Trap</text>
-                                                <text x="42" y="334" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">release_steps resume checkpoints &middot; trap run_rollbacks EXIT &middot; notify-send</text>
-                                                <text x="598" y="318" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">~/.aztrox-release</text>
-                                            </svg>
-                                        </div>
-
-                                        <!-- VIEW 2: Real LIFO Rollback, SQLite Resume & Remote Telegram QA -->
-                                        <div data-aztrox-panel="2" class="hidden w-full">
-                                            <div class="aztrox-safety-surface font-mono text-[12px] leading-relaxed">
-                                                <div class="aztrox-tui-chrome">
-                                                    <span class="text-[#e4e8f0] font-medium">lib/logger.sh &middot; lib/remote.sh &middot; lib/gcesjar.sh</span>
-                                                    <span>set -euo pipefail</span>
-                                                </div>
-
-                                                <!-- Top Pane: Automatic LIFO Rollback & SQLite Checkpoint Resume -->
-                                                <div class="p-4 sm:p-5 space-y-2 border-b border-white/10">
-                                                    <div class="flex items-center justify-between text-[11px] text-[#8e97aa]">
-                                                        <span class="text-[#f4f5f7] font-semibold">01 &middot; Atomic LIFO Rollback &amp; Resume</span>
-                                                        <span>trap run_rollbacks EXIT</span>
-                                                    </div>
-                                                    <div>
-                                                        <span class="text-[#34d399]">&gt;</span>
-                                                        <span class="text-[#f4f5f7]"> ./aztrox-release connectlnxApp --track internal,production</span>
-                                                    </div>
-                                                    <div class="text-[#8e97aa] space-y-1 pl-2">
-                                                        <div>[rollback] registered: <span class="text-[#cbd5e1]">mv gradle.properties.bak gradle.properties</span></div>
-                                                        <div>[rollback] registered: <span class="text-[#cbd5e1]">git tag -d v3.6.0 &amp;&amp; git reset --hard HEAD~1</span></div>
-                                                        <div>[sqlite] &nbsp; <span class="text-[#22c1d6]">find_resumable_release</span> skips completed <span class="text-[#cbd5e1]">release_steps</span> on retry</div>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Bottom Pane: Remote Telegram APK Dispatch & 3-Node Health Probes -->
-                                                <div class="p-4 sm:p-5 space-y-2">
-                                                    <div class="flex items-center justify-between text-[11px] text-[#8e97aa]">
-                                                        <span class="text-[#f4f5f7] font-semibold">02 &middot; Remote Telegram QA &amp; Server Probes</span>
-                                                        <span>curl &middot; /api/debug/version</span>
-                                                    </div>
-                                                    <div>
-                                                        <span class="text-[#34d399]">&gt;</span>
-                                                        <span class="text-[#f4f5f7]"> ./aztrox-release remote run connectlnx --release</span>
-                                                    </div>
-                                                    <div class="space-y-1 pl-2 text-[#cbd5e1]">
-                                                        <div class="flex items-center justify-between gap-3">
-                                                            <span><span class="text-[#34d399]">&#10003;</span> R8 APK &rarr; Telegram <span class="text-[#8e97aa]">sendDocument</span></span>
-                                                            <span class="text-[#8e97aa] tabular-nums">version + commit caption</span>
-                                                        </div>
-                                                        <div class="flex items-center justify-between gap-3">
-                                                            <span><span class="text-[#34d399]">&#10003;</span> <span class="text-white">server-status</span> <span class="text-[#8e97aa]">Render (2x) + HF Spaces</span></span>
-                                                            <span class="text-[#34d399] tabular-nums">3/3 synced</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="pt-1 text-[#22c1d6]">
-                                                        Tip: ./aztrox-release health &middot; dashboard --watch &middot; diff gceshostel<span class="terminal-cursor" aria-hidden="true"></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Synced Bottom Segmented Switcher (Matches Panels 01, 02 & 04) -->
-                                    <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
-                                        <div class="segmented-track" role="tablist" aria-label="aztrox-release showcase views">
-                                            <button type="button" role="tab" data-sync-group="aztrox" data-aztrox-index="0" aria-selected="true" class="segmented-tab is-active">01. Live TUI</button>
-                                            <button type="button" role="tab" data-sync-group="aztrox" data-aztrox-index="1" aria-selected="false" class="segmented-tab">02. Pipeline</button>
-                                            <button type="button" role="tab" data-sync-group="aztrox" data-aztrox-index="2" aria-selected="false" class="segmented-tab">03. Safety &amp; Remote</button>
-                                        </div>
-                                        <span id="aztrox-stage-detail" class="text-xs font-mono text-ink-muted">
-                                            Real CachyOS dashboard &middot; 136 runs in history.db
-                                        </span>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <!-- PANEL 04: Floating 3-Phone Perspective Fan Stage (Smart Expense Tracker) -->
-                            <div data-cinema-panel="04" class="cinema-panel w-full" aria-hidden="true">
-                                <div class="w-full space-y-5">
-                                    <div id="expense-fan-stage" class="expense-fan-stage">
-                                        <div data-fan-card="0" class="fan-card fan-center">
-                                            <div class="hardware-phone" data-img-container>
-                                                <div class="hardware-screen">
-                                                    <span class="hardware-camera" aria-hidden="true"></span>
-                                                    <span class="hardware-glare" aria-hidden="true"></span>
-                                                    <img src="assets/smartexpense/expense_1.jpg" alt="Smart Expense Tracker Balance Ledger dashboard" decoding="async" data-lightbox data-caption="Smart Expense Tracker — Reactive Room Flow Balance Ledger" referrerpolicy="no-referrer">
-                                                    <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Balance Ledger</div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div data-fan-card="1" class="fan-card fan-right">
-                                            <div class="hardware-phone" data-img-container>
-                                                <div class="hardware-screen">
-                                                    <span class="hardware-camera" aria-hidden="true"></span>
-                                                    <span class="hardware-glare" aria-hidden="true"></span>
-                                                    <img src="assets/smartexpense/expense_3.jpg" alt="Smart Expense Tracker Compose Canvas analytics" decoding="async" data-lightbox data-caption="Smart Expense Tracker — 60fps Jetpack Compose Canvas Charts" referrerpolicy="no-referrer">
-                                                    <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Canvas Charts</div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div data-fan-card="2" class="fan-card fan-left">
-                                            <div class="hardware-phone" data-img-container>
-                                                <div class="hardware-screen">
-                                                    <span class="hardware-camera" aria-hidden="true"></span>
-                                                    <span class="hardware-glare" aria-hidden="true"></span>
-                                                    <img src="assets/smartexpense/expense_4.jpg" alt="Smart Expense Tracker Category Breakdown" decoding="async" data-lightbox data-caption="Smart Expense Tracker — On-Device Category Distribution" referrerpolicy="no-referrer">
-                                                    <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Categories</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="pt-4 border-t border-hairline flex items-center justify-between gap-4">
-                                        <div class="segmented-track" role="tablist" aria-label="Smart Expense Tracker screens">
-                                            <button type="button" role="tab" data-fan-select="0" aria-selected="true" class="segmented-tab is-active">Ledger</button>
-                                            <button type="button" role="tab" data-fan-select="1" aria-selected="false" class="segmented-tab">Charts</button>
-                                            <button type="button" role="tab" data-fan-select="2" aria-selected="false" class="segmented-tab">Categories</button>
-                                        </div>
-                                        <span id="expense-fan-caption" class="text-xs font-mono text-ink-muted">
-                                            Room Flow reactive balance &amp; daily limits
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- PANEL 05: Sculptural Stockfish Tactical Chessboard + Metrics -->
-                            <div data-cinema-panel="05" class="cinema-panel w-full" aria-hidden="true">
-                                <div class="w-full grid grid-cols-12 gap-8 items-center">
-                                    <div class="col-span-6 flex justify-center">
-                                        <div class="w-64 h-64 rounded-xl border border-hairline-strong overflow-hidden grid grid-cols-8 grid-rows-8 text-xl leading-none select-none shadow-2xl" role="img" aria-label="Tactical Stockfish chess position Re8 checkmate preview">
-                                            <div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-signal/40 flex items-center justify-center text-ink font-semibold">&#9814;</div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink">&#9818;</div><div class="bg-canvas/75"></div>
-                                            <div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink-secondary">&#9823;</div><div class="bg-canvas/75 flex items-center justify-center text-ink-secondary">&#9823;</div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink-secondary">&#9823;</div>
-                                            <div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div>
-                                            <div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink-secondary">&#9819;</div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div>
-                                            <div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div>
-                                            <div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75 flex items-center justify-center text-ink">&#9813;</div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div>
-                                            <div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-signal/15"></div><div class="bg-canvas/75 flex items-center justify-center text-ink">&#9817;</div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink">&#9817;</div><div class="bg-canvas/75"></div>
-                                            <div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75 flex items-center justify-center text-ink">&#9812;</div><div class="bg-surface-subtle/65"></div>
-                                        </div>
-                                    </div>
-                                    <div class="col-span-6 space-y-1 font-mono text-xs tabular-nums">
-                                        <div class="text-ink font-semibold text-sm px-1 pb-2.5 border-b border-hairline">Stockfish C++ Runtime</div>
-                                        <div class="flex justify-between px-1 py-2.5 border-b border-hairline"><span class="text-ink-muted">Binding</span><span class="text-ink font-semibold">C++ GDExtension</span></div>
-                                        <div class="flex justify-between px-1 py-2.5 border-b border-hairline"><span class="text-ink-muted">Search Eval</span><span class="text-ink font-semibold">Re8# &middot; Depth 22</span></div>
-                                        <div class="flex justify-between px-1 py-2.5 border-b border-hairline"><span class="text-ink-muted">Engine Loop</span><span class="text-ink font-semibold">60fps Non-Blocking</span></div>
-                                        <div class="flex justify-between px-1 py-2.5"><span class="text-ink-muted">Arcade Mode</span><span class="text-ink font-semibold">Zero-Latency Local</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Minimal Bottom Architectural Action Bar -->
-                        <div class="pt-4 border-t border-hairline flex items-center justify-between gap-4 text-xs">
-                            <span id="cinema-stage-caption" class="font-mono text-ink-muted">
-                                Kotlin Multi-Module &middot; Jetpack Compose &middot; 1,200 DAU
-                            </span>
-                            <a id="cinema-stage-cta" href="gceshostel/" class="editorial-link font-semibold text-ink whitespace-nowrap shrink-0">
-                                Open Case Study &rarr;
-                            </a>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </section>
+              <div class="pb-5 mb-4 border-b border-hairline flex flex-wrap items-baseline justify-between gap-4">
+                  <div class="flex items-baseline gap-4">
+                      <h2 class="text-3xl sm:text-4xl font-display font-bold tracking-tight">Selected Work</h2>
+                  </div>
+                  <span class="text-xs font-mono text-ink-muted">2024 &ndash; 2026 &middot; 05 Production Chapters</span>
+              </div>
+
+              <div id="work-cinema" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-stretch">
+
+                  <!-- LEFT COLUMN: Synchronized Editorial Scroll Beats -->
+                  <div class="lg:col-span-5 lg:pr-12">
+
+                      <!-- BEAT 01A: GCES Hostel Origin -->
+                      <article id="work-hostel" data-cinema-beat="01a" data-cinema-chapter="01" class="cinema-beat is-active">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="cinema-chapter-num">01</span>
+                                  <span class="text-xs font-mono text-ink-muted">GCES Hostel &middot; Google Play</span>
+                              </div>
+                              <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
+                                  <a href="gceshostel/" class="project-heading-link hover:opacity-85">
+                                      <span>Paper mess registers to 1,200 daily users</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
+                                  </a>
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Replaced manual campus logbooks with a multi-module Kotlin Android app and Spring Boot backend tracking daily attendance, digital menus, and kitchen forecasts.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Modules</span>
+                                      <span>Clean separation across <code class="font-mono text-xs text-ink">:app</code>, <code class="font-mono text-xs text-ink">:common</code>, and <code class="font-mono text-xs text-ink">:server</code>.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Adoption</span>
+                                      <span>1,200 daily active hostel residents live on Google Play.</span>
+                                  </div>
+                              </div>
+
+                              <!-- Mobile Inline Preview -->
+                              <div class="lg:hidden py-6 flex flex-col items-center gap-3">
+                                  <div class="hardware-phone w-44 cursor-zoom-in" data-img-container>
+                                      <div class="hardware-screen">
+                                          <span class="hardware-camera" aria-hidden="true"></span>
+                                          <span class="hardware-glare" aria-hidden="true"></span>
+                                          <img src="assets/hostelapp/hostel_1.jpg" alt="GCES Hostel Dashboard screen" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                          <div class="img-fallback-box aspect-[9/19] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">GCES Hostel</div>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <div class="flex flex-wrap items-center gap-3 pt-1">
+                                  <a href="gceshostel/" class="btn-primary text-xs">Open Case Study &rarr;</a>
+                                  <a href="https://play.google.com/store/apps/details?id=com.barath.gceshostel" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs">Google Play &nearr;</a>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 01B: GCES Hostel Atomic Midnight Rollover (Morphs Hostel screen to Meal & illuminates Concurrency SVG!) -->
+                      <article id="work-hostel-scale" data-cinema-beat="01b" data-cinema-chapter="01" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="font-mono text-xs font-semibold text-ink">01.2 &middot; CONCURRENCY</span>
+                                  <span class="text-xs font-mono text-ink-muted">Spring Boot 3.5 &middot; PostgreSQL</span>
+                              </div>
+                              <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
+                                  Atomic midnight rollovers under meal rush
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Meal windows spike traffic simultaneously, and scheduled 00:00 resets acquire a ShedLock JDBC mutex so duplicate cron executions never corrupt next-day kitchen meal counts.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Cron Lock</span>
+                                      <span>ShedLock JDBC enforces single-node ownership on 00:00 resets.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Throughput</span>
+                                      <span>Bucket4j token buckets hold PostgreSQL P95 latency under 100ms.</span>
+                                  </div>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 01C: GCES Hostel Weekly Mess Menu (Morphs Hostel screen to Menu) -->
+                      <article id="work-hostel-menu" data-cinema-beat="01c" data-cinema-chapter="01" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="font-mono text-xs font-semibold text-ink">01.3 &middot; LIVE MENU SYNC</span>
+                                  <span class="text-xs font-mono text-ink-muted">Room Cache &middot; Zero-Update</span>
+                              </div>
+                              <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
+                                  Dynamic weekly menus with offline resilience
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Mess schedule changes publish straight from the warden console to 1,200 devices without Play Store updates, backed by a local Room cache for dead-zone hostel blocks.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Sync</span>
+                                      <span>Diff-based Compose state updates reflect menu edits in seconds.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Offline</span>
+                                      <span>Local Room cache preserves today&rsquo;s timetable when campus Wi-Fi drops.</span>
+                                  </div>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 01D: GCES Hostel Analytics & Demand Forecasting (Morphs Hostel screen to Stats) -->
+                      <article id="work-hostel-stats" data-cinema-beat="01d" data-cinema-chapter="01" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="font-mono text-xs font-semibold text-ink">01.4 &middot; KITCHEN ANALYTICS</span>
+                                  <span class="text-xs font-mono text-ink-muted">PostgreSQL Views &middot; Demand</span>
+                              </div>
+                              <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
+                                  Live meal ratings &amp; kitchen demand forecasting
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Resident meal feedback and daily opt-in counts aggregate into SQL forecast views, letting kitchen staff cook to actual headcount and cut recurring food waste.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Forecast</span>
+                                      <span>Pre-meal opt-in totals replace guesswork with exact batch counts.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Feedback</span>
+                                      <span>Weekly dish ratings surface quality dips across breakfast, lunch, and dinner.</span>
+                                  </div>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 02A: ConnectLnx Discovery -->
+                      <article id="work-connectlnx" data-cinema-beat="02a" data-cinema-chapter="02" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="cinema-chapter-num">02</span>
+                                  <span class="text-xs font-mono text-ink-muted">Play Store &middot; Arch AUR &middot; Windows</span>
+                              </div>
+                              <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
+                                  <a href="connectlnx/" class="project-heading-link hover:opacity-85">
+                                      <span>Zero-cloud LAN transfer over 5 NIO sockets</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
+                                  </a>
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Built to move builds and multi-gigabyte files between Arch Linux, Windows, and Android at full local Wi-Fi speed without USB cables or remote cloud relays.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Pairing</span>
+                                      <span>Zero-config mDNS peer broadcast with ML Kit QR fallback when Wi-Fi blocks multicast.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Packaging</span>
+                                      <span>Shared Kotlin Multiplatform core shipping across Android, Arch AUR, and Windows.</span>
+                                  </div>
+                              </div>
+
+                              <!-- Mobile Inline Preview -->
+                              <div class="lg:hidden py-6 flex items-center justify-center gap-4">
+                                  <div class="hardware-phone w-32 cursor-zoom-in" data-img-container>
+                                      <div class="hardware-screen">
+                                          <span class="hardware-camera" aria-hidden="true"></span>
+                                          <span class="hardware-glare" aria-hidden="true"></span>
+                                          <img src="assets/connectlnx/connectlnx_send.jpg" alt="ConnectLnx Send screen" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                          <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Send</div>
+                                      </div>
+                                  </div>
+                                  <div class="hardware-phone w-32 cursor-zoom-in" data-img-container>
+                                      <div class="hardware-screen">
+                                          <span class="hardware-camera" aria-hidden="true"></span>
+                                          <span class="hardware-glare" aria-hidden="true"></span>
+                                          <img src="assets/connectlnx/connectlnx_receive.jpg" alt="ConnectLnx Receive QR screen" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                          <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Receive</div>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <div class="flex flex-wrap items-center gap-3 pt-1">
+                                  <a href="connectlnx/" class="btn-primary text-xs">Technical Breakdown &rarr;</a>
+                                  <a href="https://github.com/3dbarath/ConnectLnx" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs">GitHub &nearr;</a>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 02B: ConnectLnx Binary Frame Handshake (Advances protocol tab to 02. Binary Header) -->
+                      <article id="work-connectlnx-header" data-cinema-beat="02b" data-cinema-chapter="02" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="font-mono text-xs font-semibold text-ink">02.2 &middot; BINARY HANDSHAKE</span>
+                                  <span class="text-xs font-mono text-ink-muted">SHA-256 &middot; Frame Metadata</span>
+                              </div>
+                              <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
+                                  Deterministic binary framing &amp; integrity headers
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Before any payload byte moves, peers negotiate a compact binary control frame encoding filenames, byte offsets, chunk tables, and SHA-256 checksums for verified resumption.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Wire Format</span>
+                                      <span>Fixed-overhead binary header avoids JSON parsing stalls on multi-file batches.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Integrity</span>
+                                      <span>Per-chunk SHA-256 digests guarantee bit-identical delivery across OS boundaries.</span>
+                                  </div>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 02C: ConnectLnx 5x NIO Striping (Advances protocol tab to 03. 5x NIO Stream & accelerates lanes) -->
+                      <article id="work-connectlnx-nio" data-cinema-beat="02c" data-cinema-chapter="02" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="font-mono text-xs font-semibold text-ink">02.3 &middot; PARALLEL TRANSPORT</span>
+                                  <span class="text-xs font-mono text-ink-muted">5&times; Java NIO Channels</span>
+                              </div>
+                              <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
+                                  Parallel striping across 5 concurrent TCP channels
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  A single TCP stream stalls under Wi-Fi jitter. ConnectLnx stripes file chunks simultaneously across 5 non-blocking Java NIO SocketChannels to saturate full local router bandwidth.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Channels</span>
+                                      <span>5 concurrent non-blocking NIO sockets eliminate single-stream congestion.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Zero Relay</span>
+                                      <span>Direct peer-to-peer LAN transfer with zero cloud bandwidth caps.</span>
+                                  </div>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 03A: aztrox-release CLI Overview -->
+                      <article id="work-aztrox" data-cinema-beat="03a" data-cinema-chapter="03" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="cinema-chapter-num">03</span>
+                                  <span class="text-xs font-mono text-ink-muted">aztrox-release &middot; Bash 5.3</span>
+                              </div>
+                              <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
+                                  One Bash 5.3 engine shipping 9 products across 4 surfaces
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Shipping 9 apps across 6+ private repos with ad-hoc Gradle and fastlane commands caused silent Play <code class="font-mono text-xs text-ink">versionCode</code> clashes. <strong class="text-ink font-semibold">aztrox-release</strong> collapses every pipeline into one local CLI with thin per-product drivers over shared <code class="font-mono text-xs text-ink">lib/</code> libraries.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Architecture</span>
+                                      <span>Shared <code class="font-mono text-xs text-ink">lib/</code> (<code class="font-mono text-xs text-ink">android.sh</code>, <code class="font-mono text-xs text-ink">playstore.sh</code>, <code class="font-mono text-xs text-ink">logger.sh</code>) behind thin <code class="font-mono text-xs text-ink">projects/*/release.sh</code> drivers.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">State &amp; TUI</span>
+                                      <span>SQLite <code class="font-mono text-xs text-ink">history.db</code> (136+ runs), HTML logs with Chart.js analytics, and <code class="font-mono text-xs text-ink">dashboard --watch</code> via <code class="font-mono text-xs text-ink">fzf</code> / <code class="font-mono text-xs text-ink">gum</code> / <code class="font-mono text-xs text-ink">glow</code>.</span>
+                                  </div>
+                              </div>
+
+                              <!-- Mobile Inline Preview (Real Terminal Screenshot) -->
+                              <div class="lg:hidden py-5">
+                                  <div class="aztrox-tui-frame cursor-zoom-in" data-img-container>
+                                      <div class="aztrox-tui-chrome">
+                                          <span class="text-[#e4e8f0] font-medium">aztrox-release &middot; v3.0</span>
+                                          <span>Bash 5.3 &middot; CachyOS</span>
+                                      </div>
+                                      <div class="aztrox-tui-shot-wrap">
+                                          <img src="assets/aztrox/aztrox_tui.png"
+                                              alt="aztrox-release v3.0 live terminal dashboard showing 6 tracked projects, 136 SQLite releases, and recent ConnectLnx pipeline runs"
+                                              class="aztrox-tui-shot"
+                                              decoding="async"
+                                              data-lightbox
+                                              data-caption="aztrox-release v3.0 — Live terminal dashboard backed by SQLite history.db (136 releases, 4s watch refresh)"
+                                              referrerpolicy="no-referrer">
+                                          <div class="img-fallback-box aspect-[16/10] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">aztrox-release TUI</div>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 03B: aztrox-release Parallel Builds & 4-Surface Fan-Out -->
+                      <article id="work-aztrox-pipeline" data-cinema-beat="03b" data-cinema-chapter="03" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="font-mono text-xs font-semibold text-ink">03.2 &middot; MULTI-SURFACE PIPELINE</span>
+                                  <span class="text-xs font-mono text-ink-muted">Fastlane &middot; AUR &middot; Firebase &middot; Render</span>
+                              </div>
+                              <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
+                                  Parallel builds, Play guards &amp; 4-surface fan-out
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Before mutating a single file, preflight gates validate keystores, git state, and live Play Store <code class="font-mono text-xs text-ink">versionCode</code> ceilings via Ruby&rsquo;s Android Publisher API &mdash; then build <code class="font-mono text-xs text-ink">.deb</code> + <code class="font-mono text-xs text-ink">.aab</code> in parallel, sign with JDK 17 <code class="font-mono text-xs text-ink">jarsigner</code>, and fan out to all 4 targets.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Play &amp; AUR</span>
+                                      <span><code class="font-mono text-xs text-ink">fastlane supply</code> auto-promotes tracks while <code class="font-mono text-xs text-ink">gh release</code> + <code class="font-mono text-xs text-ink">makepkg --printsrcinfo</code> publish Arch AUR.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Web &amp; Cloud</span>
+                                      <span>Triggers Firebase Hosting (<code class="font-mono text-xs text-ink">website/release.sh</code>) and Fat JAR deploys across Render &amp; HF Spaces.</span>
+                                  </div>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 03C: aztrox-release Atomic LIFO Rollbacks & Remote QA -->
+                      <article id="work-aztrox-safety" data-cinema-beat="03c" data-cinema-chapter="03" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="font-mono text-xs font-semibold text-ink">03.3 &middot; SAFETY &amp; REMOTE QA</span>
+                                  <span class="text-xs font-mono text-ink-muted">LIFO Exit Trap &middot; Telegram Bot API</span>
+                              </div>
+                              <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
+                                  Atomic LIFO exit rollbacks &amp; one-command Telegram QA
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Every destructive mutation registers a compensating command via <code class="font-mono text-xs text-ink">register_rollback</code>; on any non-zero exit, <code class="font-mono text-xs text-ink">trap run_rollbacks EXIT</code> unwinds version files, commits, tags, and branches in reverse order while SQLite <code class="font-mono text-xs text-ink">release_steps</code> lets retries resume mid-pipeline.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Remote APK</span>
+                                      <span><code class="font-mono text-xs text-ink">remote run &lt;app&gt; --release</code> builds R8-shrunk APKs and dispatches them straight to Telegram with commit metadata.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Live Ops</span>
+                                      <span><code class="font-mono text-xs text-ink">run</code> (ABI-matched ADB), <code class="font-mono text-xs text-ink">health</code> (keystore expiry), and <code class="font-mono text-xs text-ink">server-status</code> (3-node probes).</span>
+                                  </div>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 04A: Smart Expense Tracker Ledger -->
+                      <article id="work-expense" data-cinema-beat="04a" data-cinema-chapter="04" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="cinema-chapter-num">04</span>
+                                  <span class="text-xs font-mono text-ink-muted">Smart Expense Tracker &middot; Room</span>
+                              </div>
+                              <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
+                                  <a href="smart-expense-tracker/" class="project-heading-link hover:opacity-85">
+                                      <span>Local-first finance with zero remote servers</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
+                                  </a>
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Private personal finance built directly on SQLite and Room Flow: instant reactive ledger updates, biometric app lock, and deterministic WorkManager alerts.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Storage</span>
+                                      <span>Offline Room Flow ledger keeping financial history strictly on-device.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Alerts</span>
+                                      <span>WorkManager threshold checks without background cloud telemetry.</span>
+                                  </div>
+                              </div>
+
+                              <!-- Mobile Inline Preview -->
+                              <div class="lg:hidden py-6 flex justify-center">
+                                  <div class="hardware-phone w-44 cursor-zoom-in" data-img-container>
+                                      <div class="hardware-screen">
+                                          <span class="hardware-camera" aria-hidden="true"></span>
+                                          <span class="hardware-glare" aria-hidden="true"></span>
+                                          <img src="assets/smartexpense/expense_1.jpg" alt="Smart Expense Tracker Balance Ledger" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                          <div class="img-fallback-box aspect-[9/19] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">Balance Ledger</div>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <div class="pt-1">
+                                  <a href="smart-expense-tracker/" class="btn-primary text-xs">11-Screen Walkthrough &rarr;</a>
+                              </div>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 04B: Smart Expense Tracker Compose Canvas (Auto-rotates 3D Fanned Phones to Charts!) -->
+                      <article id="work-expense-canvas" data-cinema-beat="04b" data-cinema-chapter="04" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="font-mono text-xs font-semibold text-ink">04.2 &middot; CUSTOM RENDERING</span>
+                                  <span class="text-xs font-mono text-ink-muted">Jetpack Compose Canvas</span>
+                              </div>
+                              <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
+                                  Custom 60fps Jetpack Compose Canvas analytics
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  Instead of heavy third-party charting libraries, every bar graph, net-worth curve, and category ring is drawn natively on Jetpack Compose Canvas with tactile scrub interactions.
+                              </p>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 04C: Smart Expense Tracker Categories (Auto-rotates 3D Fanned Phones to Categories!) -->
+                      <article id="work-expense-categories" data-cinema-beat="04c" data-cinema-chapter="04" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="font-mono text-xs font-semibold text-ink">04.3 &middot; SPENDING GUARDRAILS</span>
+                                  <span class="text-xs font-mono text-ink-muted">WorkManager &middot; Categories</span>
+                              </div>
+                              <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
+                                  Category caps &amp; deterministic local budget alerts
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  On-device SQL queries slice expenses across custom categories and trigger deterministic WorkManager budget warnings without syncing a single byte to external servers.
+                              </p>
+                          </div>
+                      </article>
+
+                      <!-- BEAT 05: Stockfish Interop & Arcade Suite -->
+                      <article id="work-chess" data-cinema-beat="05" data-cinema-chapter="05" class="cinema-beat">
+                          <div class="space-y-4">
+                              <div class="flex items-baseline justify-between gap-4">
+                                  <span class="cinema-chapter-num">05</span>
+                                  <span class="text-xs font-mono text-ink-muted">C++ GDExtension &middot; Godot Engine</span>
+                              </div>
+                              <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
+                                  <a href="chessgame/" class="project-heading-link hover:opacity-85">
+                                      <span>Stockfish Interop &amp; Arcade Suite</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
+                                  </a>
+                              </h3>
+                              <p class="text-[15px] text-ink-secondary leading-relaxed">
+                                  C++ GDExtension bindings embedding the Stockfish chess engine natively inside Godot at 60fps, alongside local multiplayer titles engineered for zero network latency.
+                              </p>
+                              <div class="story-beats text-sm text-ink-secondary">
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Binding</span>
+                                      <span>Native C++ GDExtension bridging Godot scenes directly to Stockfish.</span>
+                                  </div>
+                                  <div class="story-beat">
+                                      <span class="story-beat-label">Runtime</span>
+                                      <span>Depth 22 local evaluation without blocking the 60fps render loop.</span>
+                                  </div>
+                              </div>
+                              <div class="flex flex-wrap items-center gap-3 pt-1">
+                                  <a href="chessgame/" class="btn-primary text-xs">Chess Engine &rarr;</a>
+                                  <a href="two-player-games/" class="btn-outline text-xs">Arcade Suite &rarr;</a>
+                              </div>
+                          </div>
+                      </article>
+
+                  </div>
+
+                  <!-- RIGHT COLUMN: Open Borderless Sticky Exhibition Stage (ZERO Nested Card Cage!) -->
+                  <div class="hidden lg:block lg:col-span-7">
+                      <div id="cinema-stage" class="cinema-stage" data-chapter="01" data-beat="01a">
+
+                          <!-- Minimal Top Architectural Coordinate Bar -->
+                          <div class="flex items-center justify-between gap-4 pb-4 border-b border-hairline">
+                              <span id="cinema-stage-label" class="text-xs font-mono text-ink-secondary">
+                                  01 / 05 &middot; GCES Hostel &middot; Client Dashboard
+                              </span>
+                              <div class="segmented-track" role="tablist" aria-label="Jump to project chapter">
+                                  <button type="button" role="tab" data-cinema-nav="01" aria-selected="true" class="segmented-tab is-active !px-3 !py-1.5">01</button>
+                                  <button type="button" role="tab" data-cinema-nav="02" aria-selected="false" class="segmented-tab !px-3 !py-1.5">02</button>
+                                  <button type="button" role="tab" data-cinema-nav="03" aria-selected="false" class="segmented-tab !px-3 !py-1.5">03</button>
+                                  <button type="button" role="tab" data-cinema-nav="04" aria-selected="false" class="segmented-tab !px-3 !py-1.5">04</button>
+                                  <button type="button" role="tab" data-cinema-nav="05" aria-selected="false" class="segmented-tab !px-3 !py-1.5">05</button>
+                              </div>
+                          </div>
+
+                          <!-- Open Floating Darkroom Exhibition Viewport -->
+                          <div class="cinema-viewport">
+                              <div class="cinema-spotlight" aria-hidden="true"></div>
+
+                              <!-- PANEL 01: GCES Hostel 4-Screen Phone + Animated Concurrency Topology -->
+                              <div data-cinema-panel="01" class="cinema-panel is-active w-full" aria-hidden="false">
+                                  <div class="w-full grid grid-cols-12 gap-7 items-center">
+                                      <div class="col-span-5 flex flex-col items-center gap-4">
+                                          <div class="hardware-phone w-[186px] shrink-0 cursor-zoom-in" data-img-container>
+                                              <div class="hardware-screen" data-frame-group="hostel">
+                                                  <span class="hardware-camera" aria-hidden="true"></span>
+                                                  <span class="hardware-glare" aria-hidden="true"></span>
+                                                  <img src="assets/hostelapp/hostel_1.jpg" alt="GCES Hostel Dashboard screen" data-frame-index="0" class="hardware-layer-base is-active-frame" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                                  <img src="assets/hostelapp/hostel_3.jpg" alt="GCES Hostel Attendance and Meal Planner screen" data-frame-index="1" class="hardware-layer" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                                  <img src="assets/hostelapp/hostel_4.jpg" alt="GCES Hostel Weekly Mess Menu screen" data-frame-index="2" class="hardware-layer" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                                  <img src="assets/hostelapp/hostel_6.jpg" alt="GCES Hostel Weekly Food Analytics screen" data-frame-index="3" class="hardware-layer" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                                  <div class="img-fallback-box aspect-[9/19] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">GCES Hostel</div>
+                                              </div>
+                                          </div>
+                                          <div class="segmented-track" role="tablist" aria-label="GCES Hostel screens">
+                                              <button type="button" role="tab" data-sync-group="hostel" data-frame-index="0" aria-selected="true" class="segmented-tab is-active !px-3 !py-1.5">Home</button>
+                                              <button type="button" role="tab" data-sync-group="hostel" data-frame-index="1" aria-selected="false" class="segmented-tab !px-3 !py-1.5">Meal</button>
+                                              <button type="button" role="tab" data-sync-group="hostel" data-frame-index="2" aria-selected="false" class="segmented-tab !px-3 !py-1.5">Menu</button>
+                                              <button type="button" role="tab" data-sync-group="hostel" data-frame-index="3" aria-selected="false" class="segmented-tab !px-3 !py-1.5">Stats</button>
+                                          </div>
+                                      </div>
+
+                                      <div class="col-span-7 hostel-topo-panel">
+                                          <svg viewBox="0 0 330 356" class="w-full h-auto" role="img" aria-label="Spring Boot concurrency architecture: 1,200 Campus Devices through Bucket4j Token Gate and ShedLock JDBC Mutex into PostgreSQL Primary">
+                                              <line x1="165" y1="56" x2="165" y2="88" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                                              <line x1="165" y1="56" x2="165" y2="88" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
+
+                                              <line x1="165" y1="146" x2="165" y2="178" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                                              <line x1="165" y1="146" x2="165" y2="178" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
+
+                                              <line x1="165" y1="236" x2="165" y2="268" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                                              <line x1="165" y1="236" x2="165" y2="268" stroke="var(--signal)" stroke-width="1.75" class="topo-flow-dash" />
+
+                                              <rect x="10" y="4" width="310" height="52" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
+                                              <circle cx="28" cy="30" r="3.5" fill="var(--signal-teal)" />
+                                              <text x="42" y="26" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">1,200 Campus Devices</text>
+                                              <text x="42" y="42" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Simultaneous meal-window check-ins</text>
+
+                                              <rect x="10" y="90" width="310" height="56" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
+                                              <circle cx="28" cy="118" r="3.5" fill="var(--signal)" />
+                                              <text x="42" y="114" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Bucket4j Token Gate</text>
+                                              <text x="42" y="130" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Burst shaping &middot; Spring Boot 3.5 API</text>
+                                              <text x="306" y="115" text-anchor="end" fill="var(--signal-teal)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">&lt;100ms</text>
+
+                                              <rect x="10" y="180" width="310" height="56" rx="8" fill="none" stroke="var(--signal-teal)" stroke-opacity="0.6" stroke-width="1.25" />
+                                              <circle cx="28" cy="208" r="3.5" fill="var(--signal-teal)" />
+                                              <text x="42" y="204" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">ShedLock JDBC Mutex</text>
+                                              <text x="42" y="220" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Single-node 00:00 rollover guarantee</text>
+                                              <text x="306" y="205" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">00:00 IST</text>
+
+                                              <rect x="10" y="270" width="310" height="56" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
+                                              <circle cx="28" cy="298" r="3.5" fill="var(--ink)" />
+                                              <text x="42" y="294" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">PostgreSQL Primary</text>
+                                              <text x="42" y="310" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">ACID ledger &middot; kitchen forecast views</text>
+                                              <text x="306" y="295" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">ACID</text>
+
+                                              <text x="10" y="348" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Multi-module Kotlin :app / :common / :server</text>
+                                          </svg>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <!-- PANEL 02: ConnectLnx Dual Phones + 3-Phase Reactive Transport Bridge -->
+                              <div data-cinema-panel="02" class="cinema-panel w-full" aria-hidden="true">
+                                  <div id="connectlnx-stage" data-proto-phase="0" class="w-full space-y-7">
+                                      <div class="flex items-center justify-center gap-6">
+                                          <div class="flex flex-col items-center gap-2 shrink-0 connectlnx-sender">
+                                              <div class="hardware-phone w-40 xl:w-44 cursor-zoom-in" data-img-container>
+                                                  <div class="hardware-screen">
+                                                      <span class="hardware-camera" aria-hidden="true"></span>
+                                                      <span class="hardware-glare" aria-hidden="true"></span>
+                                                      <img src="assets/connectlnx/connectlnx_send.jpg" alt="ConnectLnx Android Send interface" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                                      <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Send</div>
+                                                  </div>
+                                              </div>
+                                              <span class="text-xs font-mono text-ink-muted">Sender Node</span>
+                                          </div>
+
+                                          <div class="flex-1 max-w-[162px] flex flex-col items-center gap-3 connectlnx-bridge" aria-hidden="true">
+                                              <span id="connectlnx-bridge-top" class="text-[11px] font-mono text-ink-muted uppercase tracking-wider whitespace-nowrap">mDNS / QR PAIR</span>
+                                              <div class="w-full space-y-3 connectlnx-lanes">
+                                                  <div class="tcp-lane" data-lane="0"><div class="tcp-packet"></div></div>
+                                                  <div class="tcp-lane" data-lane="1"><div class="tcp-packet"></div></div>
+                                                  <div class="tcp-lane" data-lane="2"><div class="tcp-packet"></div></div>
+                                                  <div class="tcp-lane" data-lane="3"><div class="tcp-packet"></div></div>
+                                                  <div class="tcp-lane" data-lane="4"><div class="tcp-packet"></div></div>
+                                              </div>
+                                              <span id="connectlnx-bridge-bottom" class="text-[11px] font-mono text-ink-muted whitespace-nowrap">Zero-Config LAN</span>
+                                          </div>
+
+                                          <div class="flex flex-col items-center gap-2 shrink-0 connectlnx-receiver">
+                                              <div class="hardware-phone w-40 xl:w-44 cursor-zoom-in" data-img-container>
+                                                  <div class="hardware-screen">
+                                                      <span class="hardware-camera" aria-hidden="true"></span>
+                                                      <span class="hardware-glare" aria-hidden="true"></span>
+                                                      <img src="assets/connectlnx/connectlnx_receive.jpg" alt="ConnectLnx Android Receive QR interface" decoding="async" data-lightbox referrerpolicy="no-referrer">
+                                                      <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Receive</div>
+                                                  </div>
+                                              </div>
+                                              <span class="text-xs font-mono text-ink-muted">Receiver Node</span>
+                                          </div>
+                                      </div>
+
+                                      <div class="pt-5 border-t border-hairline space-y-3">
+                                          <div class="segmented-track flex-wrap" role="tablist" aria-label="ConnectLnx protocol phases">
+                                              <button type="button" role="tab" data-sync-group="connectlnx" data-protocol-index="0" aria-selected="true" class="segmented-tab is-active">01. mDNS / QR</button>
+                                              <button type="button" role="tab" data-sync-group="connectlnx" data-protocol-index="1" aria-selected="false" class="segmented-tab">02. Binary Header</button>
+                                              <button type="button" role="tab" data-sync-group="connectlnx" data-protocol-index="2" aria-selected="false" class="segmented-tab">03. 5&times; NIO Stream</button>
+                                          </div>
+                                          <p data-protocol-detail="connectlnx" class="text-sm text-ink-secondary leading-relaxed min-h-[2.75rem]">
+                                              Zero-config mDNS peer discovery across local subnets, falling back to ML Kit QR pairing when campus Wi-Fi isolates multicast.
+                                          </p>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <!-- PANEL 03: aztrox-release 3-View Interactive Exhibition (Real TUI · 4-Surface Pipeline SVG · Safety & Remote) -->
+                              <div data-cinema-panel="03" class="cinema-panel w-full" aria-hidden="true">
+                                  <div id="aztrox-stage" data-aztrox-view="0" class="aztrox-stage">
+
+                                      <div class="aztrox-display-area">
+                                          <!-- VIEW 0: Real Live Terminal Dashboard Screenshot -->
+                                          <div data-aztrox-panel="0" class="w-full stage-view-enter">
+                                              <div class="aztrox-tui-frame">
+                                                  <div class="aztrox-tui-chrome">
+                                                      <span class="text-[#e4e8f0] font-medium">aztrox-release &middot; v3.0</span>
+                                                      <span>CachyOS &middot; Bash 5.3 &middot; Click to zoom</span>
+                                                  </div>
+                                                  <div class="aztrox-tui-shot-wrap cursor-zoom-in" data-img-container>
+                                                      <img src="assets/aztrox/aztrox_tui.png"
+                                                          alt="aztrox-release v3.0 live terminal dashboard showing tracked products GCESHostel, ConnectLnx, FreshOla, BloodLine, ExtraCam, SmartExpense, 136 SQLite releases, and recent pipeline runs"
+                                                          class="aztrox-tui-shot"
+                                                          decoding="async"
+                                                          data-lightbox
+                                                          data-caption="aztrox-release v3.0 — Real terminal dashboard on CachyOS backed by ~/.aztrox-release/history.db (136 releases, 4s watch refresh)"
+                                                          referrerpolicy="no-referrer">
+                                                      <div class="img-fallback-box aspect-[16/10] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">aztrox-release v3.0 Live Dashboard</div>
+                                                  </div>
+                                                  <div class="aztrox-tui-metrics tabular-nums">
+                                                      <div class="aztrox-tui-metric">
+                                                          <div class="text-sm font-semibold text-white">136</div>
+                                                          <div class="text-[10px] text-[#8e97aa]">SQLite Runs</div>
+                                                      </div>
+                                                      <div class="aztrox-tui-metric">
+                                                          <div class="text-sm font-semibold text-white">9</div>
+                                                          <div class="text-[10px] text-[#8e97aa]">Products</div>
+                                                      </div>
+                                                      <div class="aztrox-tui-metric">
+                                                          <div class="text-sm font-semibold text-[#34d399]">4</div>
+                                                          <div class="text-[10px] text-[#8e97aa]">Surfaces</div>
+                                                      </div>
+                                                      <div class="aztrox-tui-metric">
+                                                          <div class="text-sm font-semibold text-[#22c1d6]">4s</div>
+                                                          <div class="text-[10px] text-[#8e97aa]">Live Watch</div>
+                                                      </div>
+                                                  </div>
+                                              </div>
+                                          </div>
+
+                                          <!-- VIEW 1: Architectural 4-Surface Pipeline Fan-Out SVG -->
+                                          <div data-aztrox-panel="1" class="hidden w-full">
+                                              <svg viewBox="0 0 620 356" class="w-full h-auto" role="img" aria-label="aztrox-release multi-surface pipeline: Preflight and Play versionCode Guard into Parallel Gradle builds and JDK 17 jarsigner fanning out to Google Play, GitHub and Arch AUR, Firebase Hosting, and Render plus HF Spaces, backed by SQLite history.db and LIFO exit rollbacks">
+                                                  <!-- Vertical Spine & 4-Way Fan-Out Paths -->
+                                                  <line x1="310" y1="54" x2="310" y2="88" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                                                  <line x1="310" y1="54" x2="310" y2="88" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
+
+                                                  <path d="M 310 146 L 310 166 L 78 166 L 78 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
+                                                  <path d="M 310 146 L 310 166 L 78 166 L 78 192" fill="none" stroke="var(--signal-emerald)" stroke-width="1.6" class="topo-flow-dash" />
+
+                                                  <path d="M 310 146 L 310 166 L 233 166 L 233 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
+                                                  <path d="M 310 146 L 310 166 L 233 166 L 233 192" fill="none" stroke="var(--signal)" stroke-width="1.6" class="topo-flow-dash" />
+
+                                                  <path d="M 310 146 L 310 166 L 388 166 L 388 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
+                                                  <path d="M 310 146 L 310 166 L 388 166 L 388 192" fill="none" stroke="var(--signal-teal)" stroke-width="1.6" class="topo-flow-dash" />
+
+                                                  <path d="M 310 146 L 310 166 L 542 166 L 542 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
+                                                  <path d="M 310 146 L 310 166 L 542 166 L 542 192" fill="none" stroke="var(--signal)" stroke-width="1.6" class="topo-flow-dash" />
+
+                                                  <!-- Convergence to SQLite & Rollback Rail -->
+                                                  <line x1="78" y1="264" x2="78" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
+                                                  <line x1="233" y1="264" x2="233" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
+                                                  <line x1="388" y1="264" x2="388" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
+                                                  <line x1="542" y1="264" x2="542" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
+
+                                                  <!-- Stage 1: Preflight & Play Store versionCode Guard -->
+                                                  <rect x="64" y="4" width="492" height="50" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                  <circle cx="84" cy="29" r="3.5" fill="var(--signal-teal)" />
+                                                  <text x="98" y="25" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">01 &middot; Preflight &amp; Play versionCode Guard</text>
+                                                  <text x="98" y="41" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">health &middot; check_git_clean &middot; keytool expiry &middot; fastlane auto-bump</text>
+                                                  <text x="542" y="26" text-anchor="end" fill="var(--signal-teal)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">lib/checks.sh</text>
+
+                                                  <!-- Stage 2: Parallel Gradle & JDK 17 Signing -->
+                                                  <rect x="64" y="90" width="492" height="56" rx="8" fill="none" stroke="var(--signal-emerald)" stroke-opacity="0.65" stroke-width="1.25" />
+                                                  <circle cx="84" cy="118" r="3.5" fill="var(--signal-emerald)" />
+                                                  <text x="98" y="113" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">02 &middot; Parallel Builds &amp; JDK 17 Signing</text>
+                                                  <text x="98" y="131" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">log_exec_bg (.deb + .aab) &middot; godot --headless &middot; jarsigner SHA256withRSA</text>
+                                                  <text x="542" y="114" text-anchor="end" fill="var(--signal-emerald)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">lib/android.sh</text>
+
+                                                  <!-- Stage 3: 4 Distribution Surfaces -->
+                                                  <rect x="8" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                  <circle cx="23" cy="214" r="3" fill="var(--signal-emerald)" />
+                                                  <text x="33" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Google Play</text>
+                                                  <text x="20" y="236" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">fastlane supply</text>
+                                                  <text x="20" y="251" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">track promote</text>
+
+                                                  <rect x="163" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                  <circle cx="178" cy="214" r="3" fill="var(--signal)" />
+                                                  <text x="188" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">GitHub + AUR</text>
+                                                  <text x="175" y="236" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">gh release create</text>
+                                                  <text x="175" y="251" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">PKGBUILD &middot; .SRCINFO</text>
+
+                                                  <rect x="318" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                  <circle cx="333" cy="214" r="3" fill="var(--signal-teal)" />
+                                                  <text x="343" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Firebase Web</text>
+                                                  <text x="330" y="236" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">website/release.sh</text>
+                                                  <text x="330" y="251" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">firebase deploy</text>
+
+                                                  <rect x="472" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                  <circle cx="487" cy="214" r="3" fill="var(--signal)" />
+                                                  <text x="497" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Render + HF</text>
+                                                  <text x="484" y="236" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Fat JAR deploy.sh</text>
+                                                  <text x="484" y="251" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">3x health probes</text>
+
+                                                  <!-- Stage 4: Persistence & Rollback Safety Net -->
+                                                  <rect x="8" y="294" width="604" height="54" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                  <circle cx="28" cy="321" r="3.5" fill="var(--ink)" />
+                                                  <text x="42" y="317" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">SQLite history.db + HTML Logs (Chart.js) + LIFO Exit Trap</text>
+                                                  <text x="42" y="334" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">release_steps resume checkpoints &middot; trap run_rollbacks EXIT &middot; notify-send</text>
+                                                  <text x="598" y="318" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">~/.aztrox-release</text>
+                                              </svg>
+                                          </div>
+
+                                          <!-- VIEW 2: Real LIFO Rollback, SQLite Resume & Remote Telegram QA -->
+                                          <div data-aztrox-panel="2" class="hidden w-full">
+                                              <div class="aztrox-safety-surface font-mono text-[12px] leading-relaxed">
+                                                  <div class="aztrox-tui-chrome">
+                                                      <span class="text-[#e4e8f0] font-medium">lib/logger.sh &middot; lib/remote.sh &middot; lib/gcesjar.sh</span>
+                                                      <span>set -euo pipefail</span>
+                                                  </div>
+
+                                                  <!-- Top Pane: Automatic LIFO Rollback & SQLite Checkpoint Resume -->
+                                                  <div class="p-4 sm:p-5 space-y-2 border-b border-white/10">
+                                                      <div class="flex items-center justify-between text-[11px] text-[#8e97aa]">
+                                                          <span class="text-[#f4f5f7] font-semibold">01 &middot; Atomic LIFO Rollback &amp; Resume</span>
+                                                          <span>trap run_rollbacks EXIT</span>
+                                                      </div>
+                                                      <div>
+                                                          <span class="text-[#34d399]">&gt;</span>
+                                                          <span class="text-[#f4f5f7]"> ./aztrox-release connectlnxApp --track internal,production</span>
+                                                      </div>
+                                                      <div class="text-[#8e97aa] space-y-1 pl-2">
+                                                          <div>[rollback] registered: <span class="text-[#cbd5e1]">mv gradle.properties.bak gradle.properties</span></div>
+                                                          <div>[rollback] registered: <span class="text-[#cbd5e1]">git tag -d v3.6.0 &amp;&amp; git reset --hard HEAD~1</span></div>
+                                                          <div>[sqlite] &nbsp; <span class="text-[#22c1d6]">find_resumable_release</span> skips completed <span class="text-[#cbd5e1]">release_steps</span> on retry</div>
+                                                      </div>
+                                                  </div>
+
+                                                  <!-- Bottom Pane: Remote Telegram APK Dispatch & 3-Node Health Probes -->
+                                                  <div class="p-4 sm:p-5 space-y-2">
+                                                      <div class="flex items-center justify-between text-[11px] text-[#8e97aa]">
+                                                          <span class="text-[#f4f5f7] font-semibold">02 &middot; Remote Telegram QA &amp; Server Probes</span>
+                                                          <span>curl &middot; /api/debug/version</span>
+                                                      </div>
+                                                      <div>
+                                                          <span class="text-[#34d399]">&gt;</span>
+                                                          <span class="text-[#f4f5f7]"> ./aztrox-release remote run connectlnx --release</span>
+                                                      </div>
+                                                      <div class="space-y-1 pl-2 text-[#cbd5e1]">
+                                                          <div class="flex items-center justify-between gap-3">
+                                                              <span><span class="text-[#34d399]">&#10003;</span> R8 APK &rarr; Telegram <span class="text-[#8e97aa]">sendDocument</span></span>
+                                                              <span class="text-[#8e97aa] tabular-nums">version + commit caption</span>
+                                                          </div>
+                                                          <div class="flex items-center justify-between gap-3">
+                                                              <span><span class="text-[#34d399]">&#10003;</span> <span class="text-white">server-status</span> <span class="text-[#8e97aa]">Render (2x) + HF Spaces</span></span>
+                                                              <span class="text-[#34d399] tabular-nums">3/3 synced</span>
+                                                          </div>
+                                                      </div>
+                                                      <div class="pt-1 text-[#22c1d6]">
+                                                          Tip: ./aztrox-release health &middot; dashboard --watch &middot; diff gceshostel<span class="terminal-cursor" aria-hidden="true"></span>
+                                                      </div>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                      </div>
+
+                                      <!-- Synced Bottom Segmented Switcher (Matches Panels 01, 02 & 04) -->
+                                      <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                                          <div class="segmented-track" role="tablist" aria-label="aztrox-release showcase views">
+                                              <button type="button" role="tab" data-sync-group="aztrox" data-aztrox-index="0" aria-selected="true" class="segmented-tab is-active">01. Live TUI</button>
+                                              <button type="button" role="tab" data-sync-group="aztrox" data-aztrox-index="1" aria-selected="false" class="segmented-tab">02. Pipeline</button>
+                                              <button type="button" role="tab" data-sync-group="aztrox" data-aztrox-index="2" aria-selected="false" class="segmented-tab">03. Safety &amp; Remote</button>
+                                          </div>
+                                          <span id="aztrox-stage-detail" class="text-xs font-mono text-ink-muted">
+                                              Real CachyOS dashboard &middot; 136 runs in history.db
+                                          </span>
+                                      </div>
+
+                                  </div>
+                              </div>
+
+                              <!-- PANEL 04: Floating 3-Phone Perspective Fan Stage (Smart Expense Tracker) -->
+                              <div data-cinema-panel="04" class="cinema-panel w-full" aria-hidden="true">
+                                  <div class="w-full space-y-5">
+                                      <div id="expense-fan-stage" class="expense-fan-stage">
+                                          <div data-fan-card="0" class="fan-card fan-center">
+                                              <div class="hardware-phone" data-img-container>
+                                                  <div class="hardware-screen">
+                                                      <span class="hardware-camera" aria-hidden="true"></span>
+                                                      <span class="hardware-glare" aria-hidden="true"></span>
+                                                      <img src="assets/smartexpense/expense_1.jpg" alt="Smart Expense Tracker Balance Ledger dashboard" decoding="async" data-lightbox data-caption="Smart Expense Tracker — Reactive Room Flow Balance Ledger" referrerpolicy="no-referrer">
+                                                      <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Balance Ledger</div>
+                                                  </div>
+                                              </div>
+                                          </div>
+
+                                          <div data-fan-card="1" class="fan-card fan-right">
+                                              <div class="hardware-phone" data-img-container>
+                                                  <div class="hardware-screen">
+                                                      <span class="hardware-camera" aria-hidden="true"></span>
+                                                      <span class="hardware-glare" aria-hidden="true"></span>
+                                                      <img src="assets/smartexpense/expense_3.jpg" alt="Smart Expense Tracker Compose Canvas analytics" decoding="async" data-lightbox data-caption="Smart Expense Tracker — 60fps Jetpack Compose Canvas Charts" referrerpolicy="no-referrer">
+                                                      <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Canvas Charts</div>
+                                                  </div>
+                                              </div>
+                                          </div>
+
+                                          <div data-fan-card="2" class="fan-card fan-left">
+                                              <div class="hardware-phone" data-img-container>
+                                                  <div class="hardware-screen">
+                                                      <span class="hardware-camera" aria-hidden="true"></span>
+                                                      <span class="hardware-glare" aria-hidden="true"></span>
+                                                      <img src="assets/smartexpense/expense_4.jpg" alt="Smart Expense Tracker Category Breakdown" decoding="async" data-lightbox data-caption="Smart Expense Tracker — On-Device Category Distribution" referrerpolicy="no-referrer">
+                                                      <div class="img-fallback-box aspect-[9/19] items-center justify-center p-3 text-center text-xs font-mono text-ink-muted bg-surface">Categories</div>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                      </div>
+
+                                      <div class="pt-4 border-t border-hairline flex items-center justify-between gap-4">
+                                          <div class="segmented-track" role="tablist" aria-label="Smart Expense Tracker screens">
+                                              <button type="button" role="tab" data-fan-select="0" aria-selected="true" class="segmented-tab is-active">Ledger</button>
+                                              <button type="button" role="tab" data-fan-select="1" aria-selected="false" class="segmented-tab">Charts</button>
+                                              <button type="button" role="tab" data-fan-select="2" aria-selected="false" class="segmented-tab">Categories</button>
+                                          </div>
+                                          <span id="expense-fan-caption" class="text-xs font-mono text-ink-muted">
+                                              Room Flow reactive balance &amp; daily limits
+                                          </span>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <!-- PANEL 05: Sculptural Stockfish Tactical Chessboard + Metrics -->
+                              <div data-cinema-panel="05" class="cinema-panel w-full" aria-hidden="true">
+                                  <div class="w-full grid grid-cols-12 gap-8 items-center">
+                                      <div class="col-span-6 flex justify-center">
+                                          <div class="w-64 h-64 rounded-xl border border-hairline-strong overflow-hidden grid grid-cols-8 grid-rows-8 text-xl leading-none select-none shadow-2xl" role="img" aria-label="Tactical Stockfish chess position Re8 checkmate preview">
+                                              <div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-signal/40 flex items-center justify-center text-ink font-semibold">&#9814;</div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink">&#9818;</div><div class="bg-canvas/75"></div>
+                                              <div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink-secondary">&#9823;</div><div class="bg-canvas/75 flex items-center justify-center text-ink-secondary">&#9823;</div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink-secondary">&#9823;</div>
+                                              <div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div>
+                                              <div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink-secondary">&#9819;</div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div>
+                                              <div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div>
+                                              <div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75 flex items-center justify-center text-ink">&#9813;</div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div>
+                                              <div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-signal/15"></div><div class="bg-canvas/75 flex items-center justify-center text-ink">&#9817;</div><div class="bg-surface-subtle/65 flex items-center justify-center text-ink">&#9817;</div><div class="bg-canvas/75"></div>
+                                              <div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75"></div><div class="bg-surface-subtle/65"></div><div class="bg-canvas/75 flex items-center justify-center text-ink">&#9812;</div><div class="bg-surface-subtle/65"></div>
+                                          </div>
+                                      </div>
+                                      <div class="col-span-6 space-y-1 font-mono text-xs tabular-nums">
+                                          <div class="text-ink font-semibold text-sm px-1 pb-2.5 border-b border-hairline">Stockfish C++ Runtime</div>
+                                          <div class="flex justify-between px-1 py-2.5 border-b border-hairline"><span class="text-ink-muted">Binding</span><span class="text-ink font-semibold">C++ GDExtension</span></div>
+                                          <div class="flex justify-between px-1 py-2.5 border-b border-hairline"><span class="text-ink-muted">Search Eval</span><span class="text-ink font-semibold">Re8# &middot; Depth 22</span></div>
+                                          <div class="flex justify-between px-1 py-2.5 border-b border-hairline"><span class="text-ink-muted">Engine Loop</span><span class="text-ink font-semibold">60fps Non-Blocking</span></div>
+                                          <div class="flex justify-between px-1 py-2.5"><span class="text-ink-muted">Arcade Mode</span><span class="text-ink font-semibold">Zero-Latency Local</span></div>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+
+                          <!-- Minimal Bottom Architectural Action Bar -->
+                          <div class="pt-4 border-t border-hairline flex items-center justify-between gap-4 text-xs">
+                              <span id="cinema-stage-caption" class="font-mono text-ink-muted">
+                                  Kotlin Multi-Module &middot; Jetpack Compose &middot; 1,200 DAU
+                              </span>
+                              <a id="cinema-stage-cta" href="gceshostel/" class="editorial-link font-semibold text-ink whitespace-nowrap shrink-0">
+                                  Open Case Study &rarr;
+                              </a>
+                          </div>
+
+                      </div>
+                  </div>
+
+              </div>
+          </section>
+
 
         <!-- ================================================================
              BAND 3 · EXPERIENCE (OPEN ARCHITECTURAL PIPELINE — ZERO SAAS BOX!)

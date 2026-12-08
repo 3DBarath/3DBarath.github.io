@@ -326,15 +326,16 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
       display: flex;
       flex-direction: column;
       justify-content: center;
-      opacity: 0.82;
-    }
-
-    .cinema-beat:hover {
-      opacity: 0.82;
+      opacity: 0.06;
+      filter: blur(2px);
+      pointer-events: none;
+      transition: opacity 380ms var(--ease-settle), filter 380ms var(--ease-settle), transform 380ms var(--ease-settle);
     }
 
     .cinema-beat.is-active {
       opacity: 1;
+      filter: blur(0);
+      pointer-events: auto;
     }
 
     .cinema-beat:last-child {
