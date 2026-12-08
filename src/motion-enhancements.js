@@ -39,12 +39,30 @@ function initSpringInteractions({ animate, inView }) {
   const easeJelly = [0.34, 1.35, 0.64, 1];
   const easeSettle = [0.16, 1, 0.3, 1];
 
-  const heroStage = document.querySelector('.hero-specimen-stage');
-  if (heroStage) {
+  const heroWave = document.querySelector('#hero .m3-hero-wave');
+  if (heroWave) {
     animate(
-      heroStage,
-      { opacity: [0, 1], transform: ['translateY(18px) scale(0.985)', 'translateY(0px) scale(1)'] },
+      heroWave,
+      { transform: ['translateX(24px) scale(0.97)', 'translateX(0px) scale(1)'] },
       { duration: 0.75, easing: easeSettle }
+    );
+  }
+
+  const heroPhone = document.querySelector('#hero .hardware-phone');
+  if (heroPhone) {
+    animate(
+      heroPhone,
+      { transform: ['translateY(14px) scale(0.975)', 'translateY(0px) scale(1)'] },
+      { duration: 0.65, easing: easeSettle }
+    );
+  }
+
+  const heroBadge = document.querySelector('#hero .m3-hero-live-badge');
+  if (heroBadge) {
+    animate(
+      heroBadge,
+      { transform: ['rotate(-9deg) scale(0.9)', 'rotate(-4deg) scale(1)'] },
+      { duration: 0.55, delay: 0.14, easing: easeJelly }
     );
   }
 
@@ -229,9 +247,9 @@ function initResearchChartAnimation(anime) {
 }
 
 function initHeroSpecimenTilt(Ola) {
-  const stage = document.querySelector('.hero-specimen-stage');
-  const device = document.querySelector('.hero-device-wrap');
-  const plate = document.querySelector('.hero-glass-plate');
+  const stage = document.querySelector('#hero .lg\\:col-span-5');
+  const device = document.querySelector('#hero .hardware-phone');
+  const plate = document.querySelector('#hero .m3-hero-live-badge');
   if (!stage || !device) return;
 
   // Skip on touch-primary devices
@@ -249,7 +267,7 @@ function initHeroSpecimenTilt(Ola) {
 
     device.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
     if (plate) {
-      plate.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
+      plate.style.transform = `rotate(-4deg) translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
     }
 
     const settled =
