@@ -102,8 +102,15 @@
                     </svg>
                 </button>
                 <a href="resume.pdf" target="_blank" rel="noopener noreferrer"
-                    class="btn-primary !min-h-9 text-xs py-2 !px-3 sm:!px-4 whitespace-nowrap shrink-0">
-                    <span>Resume</span><span class="hidden sm:inline">PDF</span>
+                    class="m3-pill-btn btn-primary !min-h-9 text-xs py-1.5 !px-3.5 whitespace-nowrap shrink-0">
+                    <span>Resume</span>
+                    <span class="m3-pill-arrow" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                    </span>
+                </a>
+                <a href="#contact"
+                    class="m3-pill-btn btn-outline hidden sm:inline-flex !min-h-9 text-xs py-1.5 !px-3.5 whitespace-nowrap shrink-0">
+                    <span>Contact</span>
                 </a>
                 <button id="mobile-menu-toggle"
                     class="md:hidden p-2.5 -mr-2 text-ink-secondary hover:text-ink cursor-pointer rounded-md"
@@ -144,7 +151,9 @@
         <!-- ================================================================
              BAND 1 · MONUMENTAL FULL-VIEWPORT EDITORIAL HERO
              ================================================================ -->
-        <section id="hero" class="min-h-[calc(100vh-5rem)] flex flex-col justify-between pb-16 mb-16">
+        <section id="hero" class="relative min-h-[calc(100vh-5rem)] flex flex-col justify-between pb-16 mb-8 overflow-visible">
+            <div class="m3-blob m3-blob-sage" aria-hidden="true"></div>
+            <div class="m3-blob m3-blob-amber" aria-hidden="true"></div>
 
             <!-- Architectural Coordinate Strip -->
             <div class="flex flex-wrap items-center justify-between gap-4 py-3 border-b border-hairline text-xs font-mono text-ink-muted">
@@ -176,15 +185,39 @@
                         Starting from a 1,200-student hostel that ran on paper ledgers, I write software designed to hold up under daily load &mdash; across <strong class="text-ink font-semibold">GCES Hostel</strong>, <strong class="text-ink font-semibold">ConnectLnx</strong>, and <strong class="text-ink font-semibold">aztrox-release</strong>.
                     </p>
 
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                        <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-surface-subtle border border-hairline text-ink">
+                            <span class="w-2 h-2 rounded-full bg-[var(--m3-sage)]" aria-hidden="true"></span>
+                            1,200+ DAU
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-surface-subtle border border-hairline text-ink">
+                            <span class="w-2 h-2 rounded-full bg-[var(--m3-sky)]" aria-hidden="true"></span>
+                            KMP Multi-Socket
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-surface-subtle border border-hairline text-ink">
+                            <span class="w-2 h-2 rounded-full bg-[var(--m3-coral)]" aria-hidden="true"></span>
+                            Systems &amp; Release
+                        </span>
+                    </div>
+
                     <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                        <a href="#work" class="btn-primary !px-6 !min-h-11">
-                            Explore Work &darr;
+                        <a href="#work" class="m3-pill-btn btn-primary !px-5 !min-h-11">
+                            <span>Explore Work</span>
+                            <span class="m3-pill-arrow" aria-hidden="true">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></svg>
+                            </span>
                         </a>
-                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline !px-5 !min-h-11">
-                            Resume (PDF) &nearr;
+                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="m3-pill-btn btn-outline !px-5 !min-h-11">
+                            <span>Resume (PDF)</span>
+                            <span class="m3-pill-arrow" aria-hidden="true">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                            </span>
                         </a>
-                        <a href="#contact" class="btn-outline !px-5 !min-h-11">
-                            Contact
+                        <a href="#contact" class="m3-pill-btn btn-outline !px-5 !min-h-11">
+                            <span>Contact</span>
+                        </a>
+                        <a href="https://github.com/3DBarath" target="_blank" rel="noopener noreferrer" class="m3-pill-btn btn-outline !px-5 !min-h-11">
+                            <span>GitHub</span>
                         </a>
                     </div>
                 </div>
@@ -274,32 +307,52 @@
                 </div>
             </div>
 
-            <!-- Bottom Architectural Proof Strip + Scroll Cue -->
-            <div class="border-y border-hairline py-6 grid grid-cols-2 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-3">
-                    <div class="text-2xl sm:text-3xl font-display font-bold tabular-nums text-ink">1,200</div>
-                    <div class="text-xs font-mono text-ink-muted mt-1">Daily active users &middot; GCES Hostel</div>
-                </div>
-                <div class="lg:col-span-3 lg:border-l lg:border-hairline lg:pl-6">
-                    <div class="text-2xl sm:text-3xl font-display font-bold tabular-nums text-ink">5&times; TCP</div>
-                    <div class="text-xs font-mono text-ink-muted mt-1">Parallel NIO sockets &middot; ConnectLnx</div>
-                </div>
-                <div class="lg:col-span-3 lg:border-l lg:border-hairline lg:pl-6">
-                    <div class="text-2xl sm:text-3xl font-display font-bold tabular-nums text-ink">37.7%</div>
-                    <div class="text-xs font-mono text-ink-muted mt-1">Oracle depth ceiling &middot; XSum</div>
-                </div>
-                <div class="lg:col-span-3 lg:border-l lg:border-hairline lg:pl-6 flex items-center justify-between gap-4">
+            <!-- Bottom Expressive Proof Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+                <div class="m3-card p-5 flex items-center gap-4">
+                    <span class="m3-icon-badge m3-badge-sage shrink-0" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </span>
                     <div>
-                        <div class="text-2xl sm:text-3xl font-display font-bold tabular-nums text-ink">9 Products</div>
-                        <div class="text-xs font-mono text-ink-muted mt-1">4 surfaces &middot; aztrox-release</div>
+                        <div class="text-2xl font-display font-bold tabular-nums text-ink">1,200+</div>
+                        <div class="text-xs font-mono text-ink-muted">Daily active users &middot; GCES Hostel</div>
                     </div>
-                    <div class="hidden xl:flex items-center gap-2.5 text-[11px] font-mono text-ink-muted" aria-hidden="true">
-                        <div class="scroll-cue-line"></div>
-                        <span>SCROLL</span>
+                </div>
+                <div class="m3-card p-5 flex items-center gap-4">
+                    <span class="m3-icon-badge m3-badge-sky shrink-0" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                    </span>
+                    <div>
+                        <div class="text-2xl font-display font-bold tabular-nums text-ink">5&times; TCP</div>
+                        <div class="text-xs font-mono text-ink-muted">Parallel NIO sockets &middot; ConnectLnx</div>
+                    </div>
+                </div>
+                <div class="m3-card p-5 flex items-center gap-4">
+                    <span class="m3-icon-badge m3-badge-amber shrink-0" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </span>
+                    <div>
+                        <div class="text-2xl font-display font-bold tabular-nums text-ink">37.7%</div>
+                        <div class="text-xs font-mono text-ink-muted">Oracle depth ceiling &middot; XSum</div>
+                    </div>
+                </div>
+                <div class="m3-card p-5 flex items-center gap-4">
+                    <span class="m3-icon-badge m3-badge-coral shrink-0" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                    <div>
+                        <div class="text-2xl font-display font-bold tabular-nums text-ink">9 Products</div>
+                        <div class="text-xs font-mono text-ink-muted">4 surfaces &middot; aztrox-release</div>
                     </div>
                 </div>
             </div>
         </section>
+
+        <div class="m3-wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="w-full h-8">
+                <path d="M0,20 Q60,0 120,20 T240,20 T360,20 T480,20 T600,20 T720,20 T840,20 T960,20 T1080,20 T1200,20" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            </svg>
+        </div>
 
         <!-- ================================================================
              BAND 2 · SCROLL-DRIVEN EXHIBITION CINEMA (AUTO-MORPHS ON SCROLL)
@@ -1173,7 +1226,13 @@
         <!-- ================================================================
              BAND 3 · EXPERIENCE (OPEN ARCHITECTURAL PIPELINE — ZERO SAAS BOX!)
              ================================================================ -->
-        <section id="experience" class="mb-32 scroll-mt-24 reveal-init">
+        <div class="m3-wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="w-full h-8">
+                <path d="M0,20 Q60,0 120,20 T240,20 T360,20 T480,20 T600,20 T720,20 T840,20 T960,20 T1080,20 T1200,20" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            </svg>
+        </div>
+
+        <section id="experience" class="mb-24 scroll-mt-24 reveal-init">
             <div class="pb-5 mb-10 border-b border-hairline flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <h2 class="text-3xl sm:text-4xl font-display font-bold tracking-tight">Experience</h2>
                 <span class="text-xs font-mono text-ink-muted">Thinkster Math &middot; May &ndash; Jun 2026 &middot; Remote (USA)</span>
@@ -1192,10 +1251,10 @@
                 </div>
             </div>
 
-            <ol class="border-y border-hairline grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
-                <li class="py-8 lg:pr-10 space-y-3">
+            <ol class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <li class="m3-card p-6 sm:p-7 space-y-4">
                     <div class="flex items-center justify-between text-xs font-mono text-ink-muted">
-                        <span class="text-ink font-semibold">01 / CAPTURE</span>
+                        <span class="m3-icon-badge m3-badge-sage font-mono font-bold text-xs" aria-hidden="true">01</span>
                         <span>WebDriver</span>
                     </div>
                     <h4 class="font-display font-bold text-xl text-ink">Selenium Harness</h4>
@@ -1203,9 +1262,9 @@
                         Unattended browser harness managing authenticated student sessions, live curriculum math rendering, and deterministic viewport frame capture.
                     </p>
                 </li>
-                <li class="py-8 lg:px-10 space-y-3">
+                <li class="m3-card p-6 sm:p-7 space-y-4">
                     <div class="flex items-center justify-between text-xs font-mono text-ink-muted">
-                        <span class="text-ink font-semibold">02 / VERIFY</span>
+                        <span class="m3-icon-badge m3-badge-amber font-mono font-bold text-xs" aria-hidden="true">02</span>
                         <span>Multimodal</span>
                     </div>
                     <h4 class="font-display font-bold text-xl text-ink">Vision LLM QA</h4>
@@ -1213,9 +1272,9 @@
                         Structured multimodal Vision LLM checks on rendered question frames validating mathematical proofs, answer keys, and visual layout regressions.
                     </p>
                 </li>
-                <li class="py-8 lg:pl-10 space-y-3">
+                <li class="m3-card p-6 sm:p-7 space-y-4">
                     <div class="flex items-center justify-between text-xs font-mono text-ink-muted">
-                        <span class="text-ink font-semibold">03 / PERSIST</span>
+                        <span class="m3-icon-badge m3-badge-coral font-mono font-bold text-xs" aria-hidden="true">03</span>
                         <span>Thread-Safe</span>
                     </div>
                     <h4 class="font-display font-bold text-xl text-ink">Flask &amp; MongoDB API</h4>
@@ -1229,7 +1288,13 @@
         <!-- ================================================================
              BAND 4 · RESEARCH (OPEN MONOGRAPH SPREAD + 16-LAYER SVG CHART)
              ================================================================ -->
-        <section id="research" class="mb-32 scroll-mt-24 reveal-init">
+        <div class="m3-wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="w-full h-8">
+                <path d="M0,20 Q60,0 120,20 T240,20 T360,20 T480,20 T600,20 T720,20 T840,20 T960,20 T1080,20 T1200,20" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            </svg>
+        </div>
+
+        <section id="research" class="mb-24 scroll-mt-24 reveal-init">
             <div class="pb-5 mb-12 border-b border-hairline flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <h2 class="text-3xl sm:text-4xl font-display font-bold tracking-tight">Research</h2>
                 <span class="text-xs font-mono text-ink-muted">PyTorch Evaluation Suite &middot; XSum Benchmark</span>
@@ -1332,32 +1397,42 @@
         <!-- ================================================================
              BAND 5 · STACK & EDUCATION
              ================================================================ -->
-        <section id="stack" class="mb-28 scroll-mt-24 reveal-init">
+        <div class="m3-wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="w-full h-8">
+                <path d="M0,20 Q60,0 120,20 T240,20 T360,20 T480,20 T600,20 T720,20 T840,20 T960,20 T1080,20 T1200,20" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            </svg>
+        </div>
+
+        <section id="stack" class="mb-24 scroll-mt-24 reveal-init">
             <div class="pb-5 mb-10 border-b border-hairline flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="text-3xl sm:text-4xl font-display font-bold tracking-tight">Stack &amp; Education</h2>
                 <span class="text-xs font-mono text-ink-muted">Core Production Tooling</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="m3-card p-6 space-y-3">
+                    <span class="m3-icon-badge m3-badge-sage font-mono text-xs font-bold" aria-hidden="true">KMP</span>
                     <h3 class="font-display font-bold text-base text-ink">Mobile &amp; KMP</h3>
                     <p class="text-sm text-ink-secondary leading-relaxed">Kotlin &middot; Jetpack Compose &middot; Kotlin Multiplatform &middot; Coroutines &amp; Flow &middot; Hilt &middot; Room</p>
                 </div>
-                <div class="space-y-2.5">
+                <div class="m3-card p-6 space-y-3">
+                    <span class="m3-icon-badge m3-badge-sky font-mono text-xs font-bold" aria-hidden="true">NET</span>
                     <h3 class="font-display font-bold text-base text-ink">Backend &amp; Net</h3>
                     <p class="text-sm text-ink-secondary leading-relaxed">Spring Boot 3.5 &middot; PostgreSQL &middot; ShedLock &middot; Bucket4j &middot; Java NIO &middot; Docker</p>
                 </div>
-                <div class="space-y-2.5">
+                <div class="m3-card p-6 space-y-3">
+                    <span class="m3-icon-badge m3-badge-amber font-mono text-xs font-bold" aria-hidden="true">AI</span>
                     <h3 class="font-display font-bold text-base text-ink">AI &amp; Automation</h3>
                     <p class="text-sm text-ink-secondary leading-relaxed">Python &middot; Selenium &middot; Vision LLMs &middot; Flask &middot; MongoDB &middot; PyTorch</p>
                 </div>
-                <div class="space-y-2.5">
+                <div class="m3-card p-6 space-y-3">
+                    <span class="m3-icon-badge m3-badge-coral font-mono text-xs font-bold" aria-hidden="true">OPS</span>
                     <h3 class="font-display font-bold text-base text-ink">Release &amp; Infra</h3>
                     <p class="text-sm text-ink-secondary leading-relaxed">Bash &middot; SQLite &middot; Fastlane &middot; AUR Packaging &middot; GitHub Actions &middot; Linux</p>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10 pt-8 border-t border-hairline text-sm">
+            <div class="m3-card p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8 text-sm">
                 <div class="lg:col-span-7">
                     <div class="font-mono text-xs text-ink-muted mb-1 tabular-nums">B.E. Computer Science &middot; 2023 &ndash; 2027 &middot; CGPA 7.6</div>
                     <div class="font-display font-bold text-xl text-ink">Government College of Engineering, Srirangam</div>
@@ -1375,7 +1450,13 @@
         <!-- ================================================================
              BAND 6 · MONUMENTAL BORDERLESS CONTACT FINALE
              ================================================================ -->
-        <section id="contact" class="relative py-20 border-t border-hairline overflow-hidden scroll-mt-24 reveal-init">
+        <div class="m3-wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="w-full h-8">
+                <path d="M0,20 Q60,0 120,20 T240,20 T360,20 T480,20 T600,20 T720,20 T840,20 T960,20 T1080,20 T1200,20" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            </svg>
+        </div>
+
+        <section id="contact" class="relative py-20 overflow-hidden scroll-mt-24 reveal-init">
             <div class="contact-aura" aria-hidden="true"></div>
             <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
                 <div class="space-y-5 max-w-2xl">
@@ -1388,8 +1469,11 @@
                             class="editorial-link font-mono text-base sm:text-lg font-medium text-ink">
                             barathjack77@gmail.com
                         </a>
-                        <button id="copy-email-btn" type="button" class="btn-primary text-xs py-2.5 px-5" aria-label="Copy email address">
+                        <button id="copy-email-btn" type="button" class="m3-pill-btn btn-primary text-xs py-2 px-5" aria-label="Copy email address">
                             <span id="copy-btn-text">Copy Email</span>
+                            <span class="m3-pill-arrow" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            </span>
                         </button>
                         <span id="copy-live-status" class="text-xs font-mono text-ink opacity-0 transition-opacity" role="status" aria-live="polite">
                             Copied
