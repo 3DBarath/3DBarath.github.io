@@ -244,18 +244,24 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   inset: 0;
   background: radial-gradient(
     ellipse 72% 46% at 62% -10%,
-    rgba(96, 150, 255, 0.14) 0%,
-    rgba(96, 150, 255, 0.03) 48%,
+    rgba(130, 183, 75, 0.10) 0%,
+    rgba(244, 196, 68, 0.05) 48%,
     transparent 78%
   );
 }
 
-.light-theme .atmosphere-zenith-glow {
+.dark .atmosphere-zenith-glow,
+.dark-theme .atmosphere-zenith-glow {
   background: radial-gradient(
     ellipse 72% 46% at 62% -10%,
-    rgba(37, 99, 235, 0.08) 0%,
-    transparent 74%
+    rgba(130, 183, 75, 0.14) 0%,
+    rgba(79, 168, 224, 0.04) 48%,
+    transparent 78%
   );
+}
+
+#hero {
+  background-color: var(--canvas);
 }
 
 .atmosphere-grid-field {
