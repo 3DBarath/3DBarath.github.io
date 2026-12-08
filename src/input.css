@@ -70,10 +70,10 @@
   --hairline: rgba(245, 243, 236, 0.12);
   --hairline-strong: rgba(245, 243, 236, 0.24);
 
-  --m3-sage: #8CC452;
-  --m3-amber: #F5CA54;
-  --m3-coral: #FF6B56;
-  --m3-sky: #5EB4E8;
+  --m3-sage: #73A942;
+  --m3-amber: #DFB13B;
+  --m3-coral: #E85B46;
+  --m3-sky: #4799CC;
 
   --milk: #FAF8F2;
   --milk-ink: #1F2421;
@@ -389,7 +389,7 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
     inset: -12%;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.9;
+    opacity: 0.22;
     transition: background 600ms var(--ease-settle);
     background: radial-gradient(ellipse 62% 58% at 52% 48%, rgba(130, 183, 75, 0.14) 0%, rgba(244, 196, 68, 0.05) 48%, transparent 74%);
   }
@@ -813,56 +813,46 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
     overflow: hidden;
   }
 
-  /* Flagship Machined Titanium OLED Hardware Frame */
+  /* Sleek Matte Graphite Hardware Frame */
   .hardware-phone {
     position: relative;
-    background: linear-gradient(
-      148deg,
-      rgba(220, 232, 255, 0.34) 0%,
-      rgba(96, 126, 180, 0.16) 20%,
-      rgba(16, 20, 30, 0.96) 48%,
-      rgba(28, 35, 50, 0.94) 76%,
-      rgba(165, 195, 250, 0.24) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 2.05rem;
-    padding: 0.32rem;
+    background: linear-gradient(155deg, #272B28 0%, #161917 55%, #202421 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 2.15rem;
+    padding: 0.22rem;
     box-shadow:
-      0 32px 64px -18px rgba(10, 12, 18, 0.45),
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.72);
+      0 28px 56px -16px rgba(10, 12, 11, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition: transform 360ms var(--ease-settle), box-shadow 360ms var(--ease-settle), border-color 360ms var(--ease-settle);
   }
 
   .hardware-phone:hover {
-    transform: translateY(-5px) scale(1.015);
-    border-color: rgba(180, 208, 255, 0.32);
+    transform: translateY(-4px) scale(1.012);
+    border-color: rgba(255, 255, 255, 0.24);
     box-shadow:
-      0 40px 76px -16px rgba(10, 12, 18, 0.55),
-      inset 0 1px 1px rgba(255, 255, 255, 0.46),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.72);
+      0 36px 68px -16px rgba(10, 12, 11, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
   .light-theme .hardware-phone {
-    background: linear-gradient(150deg, #3c4354 0%, #121620 52%, #282f3f 100%);
-    border-color: rgba(10, 12, 18, 0.24);
+    background: linear-gradient(155deg, #2A2E2B 0%, #161917 55%, #222623 100%);
+    border-color: rgba(31, 36, 33, 0.22);
     box-shadow:
-      0 26px 56px -14px rgba(10, 12, 18, 0.28),
-      0 0 0 1px rgba(10, 12, 18, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      0 24px 48px -14px rgba(31, 36, 33, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
 
   .light-theme .hardware-phone:hover {
     box-shadow:
-      0 34px 68px -14px rgba(10, 12, 18, 0.36),
-      0 0 0 1px rgba(10, 12, 18, 0.22);
+      0 32px 60px -14px rgba(31, 36, 33, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26);
   }
 
   .hardware-screen {
     position: relative;
-    border-radius: 1.72rem;
+    border-radius: 1.92rem;
     overflow: hidden;
-    background-color: #05070c;
+    background-color: #0B0D0C;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   }
 
@@ -1692,6 +1682,12 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   z-index: 0;
 }
 
+.m3-hero-wave {
+  opacity: 0.92;
+}
+
+.dark .m3-hero-wave,
+.dark-theme .m3-hero-wave,
 .dark .m3-blob-sky,
 .dark-theme .m3-blob-sky,
 .dark .m3-blob-coral,
