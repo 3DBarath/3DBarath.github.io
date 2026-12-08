@@ -138,7 +138,7 @@
         <!-- ================================================================
              BAND 1 · WILDROOT M3 EXPRESSIVE HERO
              ================================================================ -->
-        <section id="hero" class="relative flex flex-col justify-between pb-2 mb-4 overflow-visible">
+        <section id="hero" class="relative flex flex-col justify-between pb-6 mb-8 overflow-visible">
             <!-- Sweeping Organic Sage-Green SVG Wave (hero-scoped, full-bleed right) -->
             <div class="m3-hero-wave pointer-events-none hidden md:block absolute -top-20 z-0" style="right: calc(50% - 50vw); width: min(44vw, 640px); height: 590px;" aria-hidden="true">
                 <svg viewBox="0 0 640 580" fill="none" preserveAspectRatio="none" class="w-full h-full">
@@ -160,11 +160,17 @@
                         Multi-module Kotlin apps, NIO networking, and release infra built for daily load.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
                         <a href="#work" class="m3-pill-btn m3-pill-btn--sage !px-6 !min-h-11 uppercase tracking-wide text-xs font-bold">
                             <span>EXPLORE WORK</span>
                             <span class="m3-pill-arrow" aria-hidden="true">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></svg>
+                            </span>
+                        </a>
+                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="m3-pill-btn btn-outline !px-5 !min-h-11 uppercase tracking-wide text-xs font-bold">
+                            <span>RESUME</span>
+                            <span class="m3-pill-arrow" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
                             </span>
                         </a>
                     </div>
@@ -174,12 +180,9 @@
                 <div class="lg:col-span-5 flex flex-col items-center lg:items-end">
                     <div class="relative flex flex-col items-center">
                         <!-- Floating Amber Pill Badge -->
-                        <a href="#work" class="m3-hero-live-badge">
-                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>
-                            <span>LIVE &middot; 1,200 DAU</span>
-                            <span class="m3-hero-live-badge-arrow" aria-hidden="true">
-                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></svg>
-                            </span>
+                        <a href="#work" class="badge-compact-amber" data-hero-badge>
+                          <span>HOSTEL &middot; 1,200 DAU</span>
+                          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></svg>
                         </a>
 
                         <div class="hardware-phone w-[185px] sm:w-[202px] cursor-zoom-in" data-img-container>
@@ -233,69 +236,17 @@
         </section>
 
         <!-- Wildroot-style Wavy Flanking Prompt + 4 Tonal Cards -->
-        <section class="relative z-10 mb-24 pt-4" aria-label="Production highlights">
+        <section class="relative z-10 mb-24 pt-4 reveal-init" aria-label="Production highlights">
             <div class="flex items-center justify-center gap-5 max-w-4xl mx-auto mb-7">
-                <svg class="hidden sm:block flex-1 h-3 text-[var(--m3-sage)]" viewBox="0 0 280 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0 6 Q 17.5 1 35 6 T 70 6 T 105 6 T 140 6 T 175 6 T 210 6 T 245 6 T 280 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
-                </svg>
+                <svg class="hidden sm:block flex-1 h-3 text-[var(--m3-sage)]" viewBox="0 0 280 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 17.5 1 35 6 T 70 6 T 105 6 T 140 6 T 175 6 T 210 6 T 245 6 T 280 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
                 <h2 class="text-xl sm:text-2xl font-display font-bold tracking-tight text-ink whitespace-nowrap">Built for daily production load</h2>
-                <svg class="hidden sm:block flex-1 h-3 text-[var(--m3-sage)]" viewBox="0 0 280 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0 6 Q 17.5 1 35 6 T 70 6 T 105 6 T 140 6 T 175 6 T 210 6 T 245 6 T 280 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
-                </svg>
+                <svg class="hidden sm:block flex-1 h-3 text-[var(--m3-sage)]" viewBox="0 0 280 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 17.5 1 35 6 T 70 6 T 105 6 T 140 6 T 175 6 T 210 6 T 245 6 T 280 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <a href="#work" class="m3-card m3-card--sage m3-tonal-sage p-5 flex items-center gap-4 group">
-                    <span class="m3-icon-badge m3-badge-sage shrink-0" aria-hidden="true">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-xl font-display font-bold text-ink leading-tight">GCES Hostel</div>
-                        <div class="text-xs text-ink-secondary mt-1 leading-snug">1,200+ daily active students</div>
-                    </div>
-                    <span class="m3-pill-arrow !w-7 !h-7 self-end shrink-0" aria-hidden="true">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                    </span>
-                </a>
-
-                <a href="#work-connectlnx" class="m3-card m3-card--sky m3-tonal-sky p-5 flex items-center gap-4 group">
-                    <span class="m3-icon-badge m3-badge-sky shrink-0" aria-hidden="true">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">5&times; TCP NIO</div>
-                        <div class="text-xs text-ink-secondary mt-1 leading-snug">Parallel LAN transfer engine</div>
-                    </div>
-                    <span class="m3-pill-arrow m3-pill-arrow--sky !w-7 !h-7 self-end shrink-0" aria-hidden="true">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                    </span>
-                </a>
-
-                <a href="#research" class="m3-card m3-card--amber m3-tonal-amber p-5 flex items-center gap-4 group">
-                    <span class="m3-icon-badge m3-badge-amber shrink-0" aria-hidden="true">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">37.7% Depth</div>
-                        <div class="text-xs text-ink-secondary mt-1 leading-snug">Oracle routing ceiling on XSum</div>
-                    </div>
-                    <span class="m3-pill-arrow m3-pill-arrow--amber !w-7 !h-7 self-end shrink-0" aria-hidden="true">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                    </span>
-                </a>
-
-                <a href="#work-aztrox" class="m3-card m3-card--coral m3-tonal-coral p-5 flex items-center gap-4 group">
-                    <span class="m3-icon-badge m3-badge-coral shrink-0" aria-hidden="true">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">9 Products</div>
-                        <div class="text-xs text-ink-secondary mt-1 leading-snug">Shipped via aztrox-release CLI</div>
-                    </div>
-                    <span class="m3-pill-arrow m3-pill-arrow--coral !w-7 !h-7 self-end shrink-0" aria-hidden="true">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                    </span>
-                </a>
+                <a href="#work" class="anim-wipe-card m3-card m3-card--sage m3-tonal-sage p-5 flex items-center gap-4 group" style="--i:0"><span class="m3-icon-badge m3-badge-sage shrink-0" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span><div class="min-w-0 flex-1"><div class="text-xl font-display font-bold text-ink leading-tight">GCES Hostel</div><div class="text-xs text-ink-secondary mt-1 leading-snug">1,200+ daily active students</div></div><span class="m3-pill-arrow !w-7 !h-7 self-end shrink-0" aria-hidden="true"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></a>
+                <a href="#work-connectlnx" class="anim-wipe-card m3-card m3-card--sky m3-tonal-sky p-5 flex items-center gap-4 group" style="--i:1"><span class="m3-icon-badge m3-badge-sky shrink-0" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg></span><div class="min-w-0 flex-1"><div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">5&times; TCP NIO</div><div class="text-xs text-ink-secondary mt-1 leading-snug">Parallel LAN transfer engine</div></div><span class="m3-pill-arrow m3-pill-arrow--sky !w-7 !h-7 self-end shrink-0" aria-hidden="true"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></a>
+                <a href="#research" class="anim-wipe-card m3-card m3-card--amber m3-tonal-amber p-5 flex items-center gap-4 group" style="--i:2"><span class="m3-icon-badge m3-badge-amber shrink-0" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></span><div class="min-w-0 flex-1"><div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">37.7% Depth</div><div class="text-xs text-ink-secondary mt-1 leading-snug">Oracle routing ceiling on XSum</div></div><span class="m3-pill-arrow m3-pill-arrow--amber !w-7 !h-7 self-end shrink-0" aria-hidden="true"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></a>
+                <a href="#work-aztrox" class="anim-wipe-card m3-card m3-card--coral m3-tonal-coral p-5 flex items-center gap-4 group" style="--i:3"><span class="m3-icon-badge m3-badge-coral shrink-0" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg></span><div class="min-w-0 flex-1"><div class="text-xl font-display font-bold tabular-nums text-ink leading-tight">9 Products</div><div class="text-xs text-ink-secondary mt-1 leading-snug">Shipped via aztrox-release CLI</div></div><span class="m3-pill-arrow m3-pill-arrow--coral !w-7 !h-7 self-end shrink-0" aria-hidden="true"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></a>
             </div>
         </section>
 
@@ -829,44 +780,37 @@
                                       </div>
 
                                       <div class="col-span-7 hostel-topo-panel">
-                                          <svg viewBox="0 0 330 356" class="w-full h-auto" role="img" aria-label="Spring Boot concurrency architecture: 1,200 Campus Devices through Bucket4j Token Gate and ShedLock JDBC Mutex into PostgreSQL Primary">
-                                              <line x1="165" y1="56" x2="165" y2="88" stroke="var(--hairline-strong)" stroke-width="1.5" />
-                                              <line x1="165" y1="56" x2="165" y2="88" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
-
-                                              <line x1="165" y1="146" x2="165" y2="178" stroke="var(--hairline-strong)" stroke-width="1.5" />
-                                              <line x1="165" y1="146" x2="165" y2="178" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
-
-                                              <line x1="165" y1="236" x2="165" y2="268" stroke="var(--hairline-strong)" stroke-width="1.5" />
-                                              <line x1="165" y1="236" x2="165" y2="268" stroke="var(--signal)" stroke-width="1.75" class="topo-flow-dash" />
-
-                                              <rect x="10" y="4" width="310" height="52" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
-                                              <circle cx="28" cy="30" r="3.5" fill="var(--signal-teal)" />
-                                              <text x="42" y="26" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">1,200 Devices</text>
-                                              <text x="42" y="42" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Meal-window check-ins</text>
-
-                                              <rect x="10" y="90" width="310" height="56" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
-                                              <circle cx="28" cy="118" r="3.5" fill="var(--signal)" />
-                                              <text x="42" y="114" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Bucket4j Gate</text>
-                                              <text x="42" y="130" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Burst shaping &middot; Spring Boot</text>
-                                              <text x="306" y="115" text-anchor="end" fill="var(--signal-teal)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">&lt;100ms</text>
-
-                                              <rect x="10" y="180" width="310" height="56" rx="8" fill="none" stroke="var(--signal-teal)" stroke-opacity="0.6" stroke-width="1.25" />
-                                              <circle cx="28" cy="208" r="3.5" fill="var(--signal-teal)" />
-                                              <text x="42" y="204" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">ShedLock Mutex</text>
-                                              <text x="42" y="220" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">00:00 atomic rollover</text>
-                                              <text x="306" y="205" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">00:00 IST</text>
-
-                                              <rect x="10" y="270" width="310" height="56" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
-                                              <circle cx="28" cy="298" r="3.5" fill="var(--ink)" />
-                                              <text x="42" y="294" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">PostgreSQL</text>
-                                              <text x="42" y="310" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">ACID ledger &middot; Forecasts</text>
-                                              <text x="306" y="295" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">ACID</text>
-
-                                              <text x="10" y="348" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">:app / :common / :server</text>
-                                          </svg>
+                                          <svg viewBox="0 0 360 356" class="w-full max-w-[380px] mx-auto block h-auto" role="img" aria-label="Spring Boot concurrency architecture">
+                                              <line x1="180" y1="60" x2="180" y2="92" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                                              <line x1="180" y1="60" x2="180" y2="92" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
+                                              <line x1="180" y1="148" x2="180" y2="180" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                                              <line x1="180" y1="148" x2="180" y2="180" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
+                                              <line x1="180" y1="236" x2="180" y2="268" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                                              <line x1="180" y1="236" x2="180" y2="268" stroke="var(--signal)" stroke-width="1.75" class="topo-flow-dash" />
+                                              <rect x="30" y="8" width="300" height="52" rx="12" fill="var(--surface, #fff)" stroke="var(--hairline-strong)" stroke-width="1" />
+                                              <circle cx="50" cy="34" r="4" fill="var(--signal-teal)" />
+                                              <text x="64" y="30" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">1,200 Devices</text>
+                                              <text x="64" y="46" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Meal-window check-ins</text>
+                                              <rect x="30" y="92" width="300" height="56" rx="12" fill="var(--surface, #fff)" stroke="var(--hairline-strong)" stroke-width="1" />
+                                              <circle cx="50" cy="120" r="4" fill="var(--signal)" />
+                                              <text x="64" y="116" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Bucket4j Gate</text>
+                                              <text x="64" y="132" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Burst shaping &middot; Spring Boot</text>
+                                              <text x="314" y="122" text-anchor="end" fill="var(--signal-teal)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">&lt;100ms</text>
+                                              <rect x="30" y="180" width="300" height="56" rx="12" fill="var(--surface, #fff)" stroke="var(--signal-teal)" stroke-opacity="0.7" stroke-width="1.4" />
+                                              <circle cx="50" cy="208" r="4" fill="var(--signal-teal)" />
+                                              <text x="64" y="204" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">ShedLock Mutex</text>
+                                              <text x="64" y="220" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">00:00 atomic rollover</text>
+                                              <text x="314" y="210" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">00:00 IST</text>
+                                              <rect x="30" y="268" width="300" height="56" rx="12" fill="var(--surface, #fff)" stroke="var(--hairline-strong)" stroke-width="1" />
+                                              <circle cx="50" cy="296" r="4" fill="var(--ink)" />
+                                              <text x="64" y="292" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">PostgreSQL</text>
+                                              <text x="64" y="308" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">ACID ledger &middot; Forecasts</text>
+                                              <text x="314" y="298" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">ACID</text>
+                                              <text x="180" y="346" text-anchor="middle" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">:app / :common / :server</text>
+                                            </svg>
+                                          </div>
                                       </div>
                                   </div>
-                              </div>
 
                               <!-- PANEL 02: ConnectLnx Dual Phones + 3-Phase Reactive Transport Bridge -->
                               <div data-cinema-panel="02" class="cinema-panel w-full" aria-hidden="true">
@@ -923,166 +867,166 @@
                               <div data-cinema-panel="03" class="cinema-panel w-full" aria-hidden="true">
                                   <div id="aztrox-stage" data-aztrox-view="0" class="aztrox-stage">
 
-                                      <div class="aztrox-display-area">
-                                          <!-- VIEW 0: Real Live Terminal Dashboard Screenshot -->
-                                          <div data-aztrox-panel="0" class="w-full stage-view-enter">
-                                              <div class="aztrox-tui-frame">
-                                                  <div class="aztrox-tui-chrome">
-                                                      <span class="text-[#e4e8f0] font-medium">aztrox-release &middot; v3.0</span>
-                                                      <span>CachyOS &middot; Bash 5.3 &middot; Click to zoom</span>
-                                                  </div>
-                                                  <div class="aztrox-tui-shot-wrap cursor-zoom-in" data-img-container>
-                                                      <img src="assets/aztrox/aztrox_tui.png"
-                                                          alt="aztrox-release v3.0 live terminal dashboard showing tracked products GCESHostel, ConnectLnx, FreshOla, BloodLine, ExtraCam, SmartExpense, 136 SQLite releases, and recent pipeline runs"
-                                                          class="aztrox-tui-shot"
-                                                          decoding="async"
-                                                          data-lightbox
-                                                          data-caption="aztrox-release v3.0 — Real terminal dashboard on CachyOS backed by ~/.aztrox-release/history.db (136 releases, 4s watch refresh)"
-                                                          referrerpolicy="no-referrer">
-                                                      <div class="img-fallback-box aspect-[16/10] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">aztrox-release v3.0 Live Dashboard</div>
-                                                  </div>
-                                                  <div class="aztrox-tui-metrics tabular-nums">
-                                                      <div class="aztrox-tui-metric">
-                                                          <div class="text-sm font-semibold text-white">136</div>
-                                                          <div class="text-[10px] text-[#8e97aa]">SQLite Runs</div>
+                                          <div class="aztrox-display-area">
+                                              <!-- VIEW 0: Real Live Terminal Dashboard Screenshot -->
+                                              <div data-aztrox-panel="0" class="w-full stage-view-enter">
+                                                  <div class="aztrox-tui-frame">
+                                                      <div class="aztrox-tui-chrome">
+                                                          <span class="text-[#e4e8f0] font-medium">aztrox-release &middot; v3.0</span>
+                                                          <span>CachyOS &middot; Bash 5.3 &middot; Click to zoom</span>
                                                       </div>
-                                                      <div class="aztrox-tui-metric">
-                                                          <div class="text-sm font-semibold text-white">9</div>
-                                                          <div class="text-[10px] text-[#8e97aa]">Products</div>
+                                                      <div class="aztrox-tui-shot-wrap cursor-zoom-in" data-img-container>
+                                                          <img src="assets/aztrox/aztrox_tui.png"
+                                                              alt="aztrox-release v3.0 live terminal dashboard showing tracked products GCESHostel, ConnectLnx, FreshOla, BloodLine, ExtraCam, SmartExpense, 136 SQLite releases, and recent pipeline runs"
+                                                              class="aztrox-tui-shot"
+                                                              decoding="async"
+                                                              data-lightbox
+                                                              data-caption="aztrox-release v3.0 — Real terminal dashboard on CachyOS backed by ~/.aztrox-release/history.db (136 releases, 4s watch refresh)"
+                                                              referrerpolicy="no-referrer">
+                                                          <div class="img-fallback-box aspect-[16/10] items-center justify-center p-4 text-center text-xs font-mono text-ink-muted bg-surface">aztrox-release v3.0 Live Dashboard</div>
                                                       </div>
-                                                      <div class="aztrox-tui-metric">
-                                                          <div class="text-sm font-semibold text-[#34d399]">4</div>
-                                                          <div class="text-[10px] text-[#8e97aa]">Surfaces</div>
-                                                      </div>
-                                                      <div class="aztrox-tui-metric">
-                                                          <div class="text-sm font-semibold text-[#22c1d6]">4s</div>
-                                                          <div class="text-[10px] text-[#8e97aa]">Live Watch</div>
+                                                      <div class="aztrox-tui-metrics tabular-nums">
+                                                          <div class="aztrox-tui-metric">
+                                                              <div class="text-sm font-semibold text-white">136</div>
+                                                              <div class="text-[10px] text-[#8e97aa]">SQLite Runs</div>
+                                                          </div>
+                                                          <div class="aztrox-tui-metric">
+                                                              <div class="text-sm font-semibold text-white">9</div>
+                                                              <div class="text-[10px] text-[#8e97aa]">Products</div>
+                                                          </div>
+                                                          <div class="aztrox-tui-metric">
+                                                              <div class="text-sm font-semibold text-[#34d399]">4</div>
+                                                              <div class="text-[10px] text-[#8e97aa]">Surfaces</div>
+                                                          </div>
+                                                          <div class="aztrox-tui-metric">
+                                                              <div class="text-sm font-semibold text-[#22c1d6]">4s</div>
+                                                              <div class="text-[10px] text-[#8e97aa]">Live Watch</div>
+                                                          </div>
                                                       </div>
                                                   </div>
                                               </div>
-                                          </div>
 
-                                          <!-- VIEW 1: Architectural 4-Surface Pipeline Fan-Out SVG -->
-                                          <div data-aztrox-panel="1" class="hidden w-full">
-                                              <svg viewBox="0 0 620 356" class="w-full h-auto" role="img" aria-label="aztrox-release multi-surface pipeline: Preflight and Play versionCode Guard into Parallel Gradle builds and JDK 17 jarsigner fanning out to Google Play, GitHub and Arch AUR, Firebase Hosting, and Render plus HF Spaces, backed by SQLite history.db and LIFO exit rollbacks">
-                                                  <!-- Vertical Spine & 4-Way Fan-Out Paths -->
-                                                  <line x1="310" y1="54" x2="310" y2="88" stroke="var(--hairline-strong)" stroke-width="1.5" />
-                                                  <line x1="310" y1="54" x2="310" y2="88" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
+                                              <!-- VIEW 1: Architectural 4-Surface Pipeline Fan-Out SVG -->
+                                              <div data-aztrox-panel="1" class="hidden w-full">
+                                                  <svg viewBox="0 0 620 356" class="w-full h-auto" role="img" aria-label="aztrox-release multi-surface pipeline: Preflight and Play versionCode Guard into Parallel Gradle builds and JDK 17 jarsigner fanning out to Google Play, GitHub and Arch AUR, Firebase Hosting, and Render plus HF Spaces, backed by SQLite history.db and LIFO exit rollbacks">
+                                                      <!-- Vertical Spine & 4-Way Fan-Out Paths -->
+                                                      <line x1="310" y1="54" x2="310" y2="88" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                                                      <line x1="310" y1="54" x2="310" y2="88" stroke="var(--signal-teal)" stroke-width="1.75" class="topo-flow-dash" />
 
-                                                  <path d="M 310 146 L 310 166 L 78 166 L 78 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
-                                                  <path d="M 310 146 L 310 166 L 78 166 L 78 192" fill="none" stroke="var(--signal-emerald)" stroke-width="1.6" class="topo-flow-dash" />
+                                                      <path d="M 310 146 L 310 166 L 78 166 L 78 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
+                                                      <path d="M 310 146 L 310 166 L 78 166 L 78 192" fill="none" stroke="var(--signal-emerald)" stroke-width="1.6" class="topo-flow-dash" />
 
-                                                  <path d="M 310 146 L 310 166 L 233 166 L 233 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
-                                                  <path d="M 310 146 L 310 166 L 233 166 L 233 192" fill="none" stroke="var(--signal)" stroke-width="1.6" class="topo-flow-dash" />
+                                                      <path d="M 310 146 L 310 166 L 233 166 L 233 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
+                                                      <path d="M 310 146 L 310 166 L 233 166 L 233 192" fill="none" stroke="var(--signal)" stroke-width="1.6" class="topo-flow-dash" />
 
-                                                  <path d="M 310 146 L 310 166 L 388 166 L 388 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
-                                                  <path d="M 310 146 L 310 166 L 388 166 L 388 192" fill="none" stroke="var(--signal-teal)" stroke-width="1.6" class="topo-flow-dash" />
+                                                      <path d="M 310 146 L 310 166 L 388 166 L 388 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
+                                                      <path d="M 310 146 L 310 166 L 388 166 L 388 192" fill="none" stroke="var(--signal-teal)" stroke-width="1.6" class="topo-flow-dash" />
 
-                                                  <path d="M 310 146 L 310 166 L 542 166 L 542 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
-                                                  <path d="M 310 146 L 310 166 L 542 166 L 542 192" fill="none" stroke="var(--signal)" stroke-width="1.6" class="topo-flow-dash" />
+                                                      <path d="M 310 146 L 310 166 L 542 166 L 542 192" fill="none" stroke="var(--hairline-strong)" stroke-width="1.4" />
+                                                      <path d="M 310 146 L 310 166 L 542 166 L 542 192" fill="none" stroke="var(--signal)" stroke-width="1.6" class="topo-flow-dash" />
 
-                                                  <!-- Convergence to SQLite & Rollback Rail -->
-                                                  <line x1="78" y1="264" x2="78" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
-                                                  <line x1="233" y1="264" x2="233" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
-                                                  <line x1="388" y1="264" x2="388" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
-                                                  <line x1="542" y1="264" x2="542" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
+                                                      <!-- Convergence to SQLite & Rollback Rail -->
+                                                      <line x1="78" y1="264" x2="78" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
+                                                      <line x1="233" y1="264" x2="233" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
+                                                      <line x1="388" y1="264" x2="388" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
+                                                      <line x1="542" y1="264" x2="542" y2="292" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 4" />
 
-                                                  <!-- Stage 1: Preflight & Play Store versionCode Guard -->
-                                                  <rect x="64" y="4" width="492" height="50" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                  <circle cx="84" cy="29" r="3.5" fill="var(--signal-teal)" />
-                                                  <text x="98" y="25" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">01 &middot; Preflight &amp; Play Guard</text>
-                                                  <text x="98" y="41" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Git &middot; Keystore expiry &middot; versionCode</text>
-                                                  <text x="542" y="26" text-anchor="end" fill="var(--signal-teal)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">checks.sh</text>
+                                                      <!-- Stage 1: Preflight & Play Store versionCode Guard -->
+                                                      <rect x="64" y="4" width="492" height="50" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                      <circle cx="84" cy="29" r="3.5" fill="var(--signal-teal)" />
+                                                      <text x="98" y="25" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">01 &middot; Preflight &amp; Play Guard</text>
+                                                      <text x="98" y="41" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Git &middot; Keystore expiry &middot; versionCode</text>
+                                                      <text x="542" y="26" text-anchor="end" fill="var(--signal-teal)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">checks.sh</text>
 
-                                                  <!-- Stage 2: Parallel Gradle & JDK 17 Signing -->
-                                                  <rect x="64" y="90" width="492" height="56" rx="8" fill="none" stroke="var(--signal-emerald)" stroke-opacity="0.65" stroke-width="1.25" />
-                                                  <circle cx="84" cy="118" r="3.5" fill="var(--signal-emerald)" />
-                                                  <text x="98" y="113" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">02 &middot; Parallel Build &amp; Sign</text>
-                                                  <text x="98" y="131" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">.deb + .aab &middot; Godot &middot; JDK 17</text>
-                                                  <text x="542" y="114" text-anchor="end" fill="var(--signal-emerald)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">android.sh</text>
+                                                      <!-- Stage 2: Parallel Gradle & JDK 17 Signing -->
+                                                      <rect x="64" y="90" width="492" height="56" rx="8" fill="none" stroke="var(--signal-emerald)" stroke-opacity="0.65" stroke-width="1.25" />
+                                                      <circle cx="84" cy="118" r="3.5" fill="var(--signal-emerald)" />
+                                                      <text x="98" y="113" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">02 &middot; Parallel Build &amp; Sign</text>
+                                                      <text x="98" y="131" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">.deb + .aab &middot; Godot &middot; JDK 17</text>
+                                                      <text x="542" y="114" text-anchor="end" fill="var(--signal-emerald)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">android.sh</text>
 
-                                                  <!-- Stage 3: 4 Distribution Surfaces -->
-                                                  <rect x="8" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                  <circle cx="23" cy="214" r="3" fill="var(--signal-emerald)" />
-                                                  <text x="33" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Google Play</text>
-                                                  <text x="20" y="238" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">fastlane supply</text>
+                                                      <!-- Stage 3: 4 Distribution Surfaces -->
+                                                      <rect x="8" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                      <circle cx="23" cy="214" r="3" fill="var(--signal-emerald)" />
+                                                      <text x="33" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Google Play</text>
+                                                      <text x="20" y="238" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">fastlane supply</text>
 
-                                                  <rect x="163" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                  <circle cx="178" cy="214" r="3" fill="var(--signal)" />
-                                                  <text x="188" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">GitHub + AUR</text>
-                                                  <text x="175" y="238" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Release &middot; PKGBUILD</text>
+                                                      <rect x="163" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                      <circle cx="178" cy="214" r="3" fill="var(--signal)" />
+                                                      <text x="188" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">GitHub + AUR</text>
+                                                      <text x="175" y="238" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Release &middot; PKGBUILD</text>
 
-                                                  <rect x="318" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                  <circle cx="333" cy="214" r="3" fill="var(--signal-teal)" />
-                                                  <text x="343" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Firebase Web</text>
-                                                  <text x="330" y="238" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Static deploy</text>
+                                                      <rect x="318" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                      <circle cx="333" cy="214" r="3" fill="var(--signal-teal)" />
+                                                      <text x="343" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Firebase Web</text>
+                                                      <text x="330" y="238" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Static deploy</text>
 
-                                                  <rect x="472" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                  <circle cx="487" cy="214" r="3" fill="var(--signal)" />
-                                                  <text x="497" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Render + HF</text>
-                                                  <text x="484" y="238" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Fat JAR &middot; Probes</text>
+                                                      <rect x="472" y="194" width="140" height="70" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                      <circle cx="487" cy="214" r="3" fill="var(--signal)" />
+                                                      <text x="497" y="218" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Render + HF</text>
+                                                      <text x="484" y="238" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Fat JAR &middot; Probes</text>
 
-                                                  <!-- Stage 4: Persistence & Rollback Safety Net -->
-                                                  <rect x="8" y="294" width="604" height="54" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
-                                                  <circle cx="28" cy="321" r="3.5" fill="var(--ink)" />
-                                                  <text x="42" y="317" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">SQLite State + LIFO Exit Rollback</text>
-                                                  <text x="42" y="334" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Checkpoint resume &middot; Auto-revert on fail</text>
-                                                  <text x="598" y="318" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">~/.aztrox-release</text>
-                                              </svg>
-                                          </div>
+                                                      <!-- Stage 4: Persistence & Rollback Safety Net -->
+                                                      <rect x="14" y="294" width="592" height="54" rx="8" fill="none" stroke="var(--hairline-strong)" stroke-width="1.1" />
+                                                      <circle cx="28" cy="321" r="3.5" fill="var(--ink)" />
+                                                      <text x="42" y="317" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">SQLite State + LIFO Exit Rollback</text>
+                                                      <text x="42" y="334" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">Checkpoint resume &middot; Auto-revert on fail</text>
+                                                      <text x="598" y="318" text-anchor="end" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">~/.aztrox-release</text>
+                                                  </svg>
+                                              </div>
 
-                                          <!-- VIEW 2: Real LIFO Rollback, SQLite Resume & Remote Telegram QA -->
-                                          <div data-aztrox-panel="2" class="hidden w-full">
-                                              <div class="aztrox-safety-surface font-mono text-[12px] leading-relaxed">
-                                                  <div class="aztrox-tui-chrome">
-                                                      <span class="text-[#e4e8f0] font-medium">lib/logger.sh &middot; lib/remote.sh &middot; lib/gcesjar.sh</span>
-                                                      <span>set -euo pipefail</span>
-                                                  </div>
-
-                                                  <!-- Top Pane: Automatic LIFO Rollback & SQLite Checkpoint Resume -->
-                                                  <div class="p-4 sm:p-5 space-y-2 border-b border-white/10">
-                                                      <div class="flex items-center justify-between text-[11px] text-[#8e97aa]">
-                                                          <span class="text-[#f4f5f7] font-semibold">01 &middot; Atomic LIFO Rollback &amp; Resume</span>
-                                                          <span>trap run_rollbacks EXIT</span>
+                                              <!-- VIEW 2: Real LIFO Rollback, SQLite Resume & Remote Telegram QA -->
+                                              <div data-aztrox-panel="2" class="hidden w-full">
+                                                  <div class="aztrox-safety-surface font-mono text-[12px] leading-relaxed">
+                                                      <div class="aztrox-tui-chrome">
+                                                          <span class="text-[#e4e8f0] font-medium">lib/logger.sh &middot; lib/remote.sh &middot; lib/gcesjar.sh</span>
+                                                          <span>set -euo pipefail</span>
                                                       </div>
-                                                      <div>
-                                                          <span class="text-[#34d399]">&gt;</span>
-                                                          <span class="text-[#f4f5f7]"> ./aztrox-release connectlnxApp --track internal,production</span>
-                                                      </div>
-                                                      <div class="text-[#8e97aa] space-y-1 pl-2">
-                                                          <div>[rollback] registered: <span class="text-[#cbd5e1]">mv gradle.properties.bak gradle.properties</span></div>
-                                                          <div>[rollback] registered: <span class="text-[#cbd5e1]">git tag -d v3.6.0 &amp;&amp; git reset --hard HEAD~1</span></div>
-                                                          <div>[sqlite] &nbsp; <span class="text-[#22c1d6]">find_resumable_release</span> skips completed <span class="text-[#cbd5e1]">release_steps</span> on retry</div>
-                                                      </div>
-                                                  </div>
 
-                                                  <!-- Bottom Pane: Remote Telegram APK Dispatch & 3-Node Health Probes -->
-                                                  <div class="p-4 sm:p-5 space-y-2">
-                                                      <div class="flex items-center justify-between text-[11px] text-[#8e97aa]">
-                                                          <span class="text-[#f4f5f7] font-semibold">02 &middot; Remote Telegram QA &amp; Server Probes</span>
-                                                          <span>curl &middot; /api/debug/version</span>
-                                                      </div>
-                                                      <div>
-                                                          <span class="text-[#34d399]">&gt;</span>
-                                                          <span class="text-[#f4f5f7]"> ./aztrox-release remote run connectlnx --release</span>
-                                                      </div>
-                                                      <div class="space-y-1 pl-2 text-[#cbd5e1]">
-                                                          <div class="flex items-center justify-between gap-3">
-                                                              <span><span class="text-[#34d399]">&#10003;</span> R8 APK &rarr; Telegram <span class="text-[#8e97aa]">sendDocument</span></span>
-                                                              <span class="text-[#8e97aa] tabular-nums">version + commit caption</span>
+                                                      <!-- Top Pane: Automatic LIFO Rollback & SQLite Checkpoint Resume -->
+                                                      <div class="p-4 sm:p-5 space-y-2 border-b border-white/10">
+                                                          <div class="flex items-center justify-between text-[11px] text-[#8e97aa]">
+                                                              <span class="text-[#f4f5f7] font-semibold">01 &middot; Atomic LIFO Rollback &amp; Resume</span>
+                                                              <span>trap run_rollbacks EXIT</span>
                                                           </div>
-                                                          <div class="flex items-center justify-between gap-3">
-                                                              <span><span class="text-[#34d399]">&#10003;</span> <span class="text-white">server-status</span> <span class="text-[#8e97aa]">Render (2x) + HF Spaces</span></span>
-                                                              <span class="text-[#34d399] tabular-nums">3/3 synced</span>
+                                                          <div>
+                                                              <span class="text-[#34d399]">&gt;</span>
+                                                              <span class="text-[#f4f5f7]"> ./aztrox-release connectlnxApp --track internal,production</span>
+                                                          </div>
+                                                          <div class="text-[#8e97aa] space-y-1 pl-2">
+                                                              <div>[rollback] registered: <span class="text-[#cbd5e1]">mv gradle.properties.bak gradle.properties</span></div>
+                                                              <div>[rollback] registered: <span class="text-[#cbd5e1]">git tag -d v3.6.0 &amp;&amp; git reset --hard HEAD~1</span></div>
+                                                              <div>[sqlite] &nbsp; <span class="text-[#22c1d6]">find_resumable_release</span> skips completed <span class="text-[#cbd5e1]">release_steps</span> on retry</div>
                                                           </div>
                                                       </div>
-                                                      <div class="pt-1 text-[#22c1d6]">
-                                                          Tip: ./aztrox-release health &middot; dashboard --watch &middot; diff gceshostel<span class="terminal-cursor" aria-hidden="true"></span>
+
+                                                      <!-- Bottom Pane: Remote Telegram APK Dispatch & 3-Node Health Probes -->
+                                                      <div class="p-4 sm:p-5 space-y-2">
+                                                          <div class="flex items-center justify-between text-[11px] text-[#8e97aa]">
+                                                              <span class="text-[#f4f5f7] font-semibold">02 &middot; Remote Telegram QA &amp; Server Probes</span>
+                                                              <span>curl &middot; /api/debug/version</span>
+                                                          </div>
+                                                          <div>
+                                                              <span class="text-[#34d399]">&gt;</span>
+                                                              <span class="text-[#f4f5f7]"> ./aztrox-release remote run connectlnx --release</span>
+                                                          </div>
+                                                          <div class="space-y-1 pl-2 text-[#cbd5e1]">
+                                                              <div class="flex items-center justify-between gap-3">
+                                                                  <span><span class="text-[#34d399]">&#10003;</span> R8 APK &rarr; Telegram <span class="text-[#8e97aa]">sendDocument</span></span>
+                                                                  <span class="text-[#8e97aa] tabular-nums">version + commit caption</span>
+                                                              </div>
+                                                              <div class="flex items-center justify-between gap-3">
+                                                                  <span><span class="text-[#34d399]">&#10003;</span> <span class="text-white">server-status</span> <span class="text-[#8e97aa]">Render (2x) + HF Spaces</span></span>
+                                                                  <span class="text-[#34d399] tabular-nums">3/3 synced</span>
+                                                              </div>
+                                                          </div>
+                                                          <div class="pt-1 text-[#22c1d6]">
+                                                              Tip: ./aztrox-release health &middot; dashboard --watch &middot; diff gceshostel<span class="terminal-cursor" aria-hidden="true"></span>
+                                                          </div>
                                                       </div>
                                                   </div>
                                               </div>
-                                          </div>
-                                      </div>
+                                        </div>
 
                                       <!-- Synced Bottom Segmented Switcher (Matches Panels 01, 02 & 04) -->
                                       <div class="pt-4 border-t border-hairline flex items-center justify-center">
