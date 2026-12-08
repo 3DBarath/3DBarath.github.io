@@ -237,6 +237,13 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   width: 100vw;
   height: 100vh;
   display: block;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-settle);
+}
+
+.dark .atmosphere-shader-canvas,
+.dark-theme .atmosphere-shader-canvas {
+  opacity: 1;
 }
 
 .atmosphere-zenith-glow {
@@ -1841,21 +1848,23 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   border-color: color-mix(in srgb, var(--m3-sky) 34%, transparent);
 }
 
-.m3-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  border-radius: 9999px;
-  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  line-height: 1;
-  border: 1px solid var(--hairline-strong);
-  background-color: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
-  transition: transform 0.32s var(--ease-jelly), background-color 0.22s var(--ease-settle), border-color 0.22s var(--ease-settle);
+@layer components {
+  .m3-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 9999px;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1;
+    border: 1px solid var(--hairline-strong);
+    background-color: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.32s var(--ease-jelly), background-color 0.22s var(--ease-settle), border-color 0.22s var(--ease-settle);
+  }
 }
 
 .m3-pill-btn:hover {
@@ -1911,9 +1920,10 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   flex-shrink: 0;
 }
 
-.m3-icon-badge--amber { background-color: var(--m3-amber); }
-.m3-icon-badge--coral { background-color: var(--m3-coral); color: #FAF8F2; }
-.m3-icon-badge--sky { background-color: var(--m3-sky); }
+.m3-icon-badge--amber, .m3-badge-amber { background-color: var(--m3-amber); }
+.m3-icon-badge--coral, .m3-badge-coral { background-color: var(--m3-coral); color: #FAF8F2; }
+.m3-icon-badge--sky, .m3-badge-sky { background-color: var(--m3-sky); }
+.m3-icon-badge--sage, .m3-badge-sage { background-color: var(--m3-sage); }
 
 .m3-blob {
   pointer-events: none;
