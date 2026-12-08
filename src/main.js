@@ -3,7 +3,6 @@
  * Scroll-Driven Exhibition Choreography + Interactive Engineering Artifacts
  */
 
-import { initAtmosphere, setAtmosphereChapter } from './visual-modes.js?v=27';
 import { initMotionEnhancements } from './motion-enhancements.js?v=1';
 
 let setExpenseFanFocus = null;
@@ -11,7 +10,6 @@ let activateConnectLnxStep = null;
 let activateAztroxView = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  initAtmosphere();
   initThemeToggle();
   initNavUnderline();
   initScrollProgressAndSpy();
@@ -639,12 +637,6 @@ function initScrollCinema() {
     }
 
     cfg.onEnter?.();
-
-    // Update ambient WebGL contour hue if user is inside work section
-    const cinemaRect = cinemaRoot.getBoundingClientRect();
-    if (cinemaRect.top < window.innerHeight * 0.65 && cinemaRect.bottom > window.innerHeight * 0.25) {
-      setAtmosphereChapter(cfg.chapter);
-    }
   }
 
   // Click chapter tabs in sticky stage header to jump smoothly + activate immediately
@@ -666,13 +658,6 @@ function initScrollCinema() {
     rafPending = false;
     const cinemaRect = cinemaRoot.getBoundingClientRect();
     const vh = window.innerHeight;
-
-    // Reset shader tint back to Hero sapphire when scrolled to top
-    if (window.scrollY < vh * 0.45) {
-      setAtmosphereChapter('hero');
-    } else if (cinemaRect.bottom < vh * 0.25) {
-      setAtmosphereChapter('02');
-    }
 
     const focusY = vh * 0.44;
     let closestBeat = beats[0];
