@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *, :not(.light-theme) *));
+@custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
 @source "../index.html";
 @source "../**/*.html";
 @source "../src/**/*.js";
@@ -1791,11 +1791,16 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 .m3-pill-btn--sage {
   background-color: var(--m3-sage);
   color: #1F2421;
-  border-color: color-mix(in srgb, var(--m3-sage) 80%, #1F2421);
+  border-color: transparent;
 }
 
 .m3-pill-btn--sage:hover {
-  background-color: color-mix(in srgb, var(--m3-sage) 88%, #FAF8F2);
+  background-color: color-mix(in srgb, var(--m3-sage) 90%, #1F2421);
+}
+
+.m3-pill-btn--sage .m3-pill-arrow {
+  background-color: #1F2421;
+  color: #FAF8F2;
 }
 
 .m3-pill-arrow {
@@ -1844,25 +1849,32 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 }
 
 .m3-blob-sky {
-  position: absolute;
-  left: -4rem;
-  bottom: -4rem;
-  width: clamp(9rem, 16vw, 15rem);
-  height: clamp(9rem, 16vw, 15rem);
+  position: fixed;
+  left: -7.5rem;
+  bottom: -6rem;
+  width: 15rem;
+  height: 16rem;
   background-color: var(--m3-sky);
-  opacity: 0.22;
+  opacity: 0.92;
   z-index: 0;
 }
 
 .m3-blob-coral {
-  position: absolute;
-  right: -4rem;
-  bottom: -4rem;
-  width: clamp(9rem, 16vw, 15rem);
-  height: clamp(9rem, 16vw, 15rem);
+  position: fixed;
+  right: -7.5rem;
+  bottom: -6.5rem;
+  width: 16rem;
+  height: 17rem;
   background-color: var(--m3-coral);
-  opacity: 0.18;
+  opacity: 0.92;
   z-index: 0;
+}
+
+.dark .m3-blob-sky,
+.dark-theme .m3-blob-sky,
+.dark .m3-blob-coral,
+.dark-theme .m3-blob-coral {
+  opacity: 0.22;
 }
 
 @keyframes m3BlobMorph {
