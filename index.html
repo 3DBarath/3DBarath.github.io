@@ -157,7 +157,7 @@
                     </h1>
 
                     <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
-                        From a 1,200-student hostel that ran on paper ledgers to multi-socket Kotlin tools &mdash; software built to hold up under daily load.
+                        Multi-module Kotlin apps, NIO networking, and release infra built for daily load.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3.5 pt-1">
@@ -331,20 +331,20 @@
                               </div>
                               <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
                                   <a href="gceshostel/" class="project-heading-link hover:opacity-85">
-                                      <span>Paper mess registers to 1,200 daily users</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
+                                      <span>1,200 daily users off paper mess registers</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
                                   </a>
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Replaced manual campus logbooks with a multi-module Kotlin Android app and Spring Boot backend tracking daily attendance, digital menus, and kitchen forecasts.
+                                  Kotlin Android app and Spring Boot backend for attendance, menus, and kitchen forecasts.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Modules</span>
-                                      <span>Clean separation across <code class="font-mono text-xs text-ink">:app</code>, <code class="font-mono text-xs text-ink">:common</code>, and <code class="font-mono text-xs text-ink">:server</code>.</span>
+                                      <span><code class="font-mono text-xs text-ink">:app</code>, <code class="font-mono text-xs text-ink">:common</code>, <code class="font-mono text-xs text-ink">:server</code></span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Adoption</span>
-                                      <span>1,200 daily active hostel residents live on Google Play.</span>
+                                      <span>1,200 DAU live on Google Play.</span>
                                   </div>
                               </div>
 
@@ -384,16 +384,16 @@
                                   Atomic midnight rollovers under meal rush
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Meal windows spike traffic simultaneously, and scheduled 00:00 resets acquire a ShedLock JDBC mutex so duplicate cron executions never corrupt next-day kitchen meal counts.
+                                  00:00 resets lock via ShedLock JDBC while Bucket4j absorbs meal-window spikes.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Cron Lock</span>
-                                      <span>ShedLock JDBC enforces single-node ownership on 00:00 resets.</span>
+                                      <span>Single-node ShedLock JDBC mutex.</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Throughput</span>
-                                      <span>Bucket4j token buckets hold PostgreSQL P95 latency under 100ms.</span>
+                                      <span>PostgreSQL P95 &lt; 100ms under rush.</span>
                                   </div>
                               </div>
                           </div>
@@ -407,19 +407,19 @@
                                   <span class="text-xs font-mono text-ink-muted">Room Cache &middot; Zero-Update</span>
                               </div>
                               <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                  Dynamic weekly menus with offline resilience
+                                  Live menus with offline Room cache
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Mess schedule changes publish straight from the warden console to 1,200 devices without Play Store updates, backed by a local Room cache for dead-zone hostel blocks.
+                                  Warden menu edits push to 1,200 devices instantly with zero app updates.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Sync</span>
-                                      <span>Diff-based Compose state updates reflect menu edits in seconds.</span>
+                                      <span>Diff-based Compose state in seconds.</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Offline</span>
-                                      <span>Local Room cache preserves today&rsquo;s timetable when campus Wi-Fi drops.</span>
+                                      <span>Room cache for campus Wi-Fi dead zones.</span>
                                   </div>
                               </div>
                           </div>
@@ -433,19 +433,19 @@
                                   <span class="text-xs font-mono text-ink-muted">PostgreSQL Views &middot; Demand</span>
                               </div>
                               <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                  Live meal ratings &amp; kitchen demand forecasting
+                                  Meal ratings &amp; kitchen demand forecasting
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Resident meal feedback and daily opt-in counts aggregate into SQL forecast views, letting kitchen staff cook to actual headcount and cut recurring food waste.
+                                  Daily opt-ins and ratings aggregate into SQL views so kitchens cook to headcount.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Forecast</span>
-                                      <span>Pre-meal opt-in totals replace guesswork with exact batch counts.</span>
+                                      <span>Exact pre-meal headcounts cut food waste.</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Feedback</span>
-                                      <span>Weekly dish ratings surface quality dips across breakfast, lunch, and dinner.</span>
+                                      <span>Weekly dish ratings per meal slot.</span>
                                   </div>
                               </div>
                           </div>
@@ -474,16 +474,16 @@
                                   </a>
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Built to move builds and multi-gigabyte files between Arch Linux, Windows, and Android at full local Wi-Fi speed without USB cables or remote cloud relays.
+                                  Multi-gigabyte transfers across Arch Linux, Windows, and Android at full Wi-Fi speed.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Pairing</span>
-                                      <span>Zero-config mDNS peer broadcast with ML Kit QR fallback when Wi-Fi blocks multicast.</span>
+                                      <span>mDNS discovery with ML Kit QR fallback.</span>
                                   </div>
                                   <div class="story-beat">
-                                      <span class="story-beat-label">Packaging</span>
-                                      <span>Shared Kotlin Multiplatform core shipping across Android, Arch AUR, and Windows.</span>
+                                      <span class="story-beat-label">Targets</span>
+                                      <span>Shared KMP core: Android, Arch AUR, Windows.</span>
                                   </div>
                               </div>
 
@@ -528,19 +528,19 @@
                                   <span class="text-xs font-mono text-ink-muted">SHA-256 &middot; Frame Metadata</span>
                               </div>
                               <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                  Deterministic binary framing &amp; integrity headers
+                                  Binary framing &amp; SHA-256 headers
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Before any payload byte moves, peers negotiate a compact binary control frame encoding filenames, byte offsets, chunk tables, and SHA-256 checksums for verified resumption.
+                                  Compact binary control frames negotiate filenames, byte offsets, and checksums before transfer.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Wire Format</span>
-                                      <span>Fixed-overhead binary header avoids JSON parsing stalls on multi-file batches.</span>
+                                      <span>Fixed-overhead binary headers, zero JSON stalls.</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Integrity</span>
-                                      <span>Per-chunk SHA-256 digests guarantee bit-identical delivery across OS boundaries.</span>
+                                      <span>Per-chunk SHA-256 verification and resume.</span>
                                   </div>
                               </div>
                           </div>
@@ -554,19 +554,19 @@
                                   <span class="text-xs font-mono text-ink-muted">5&times; Java NIO Channels</span>
                               </div>
                               <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                  Parallel striping across 5 concurrent TCP channels
+                                  5-channel parallel TCP striping
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  A single TCP stream stalls under Wi-Fi jitter. ConnectLnx stripes file chunks simultaneously across 5 non-blocking Java NIO SocketChannels to saturate full local router bandwidth.
+                                  Stripes chunks across 5 non-blocking Java NIO channels to saturate router bandwidth.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Channels</span>
-                                      <span>5 concurrent non-blocking NIO sockets eliminate single-stream congestion.</span>
+                                      <span>5 concurrent NIO sockets beat single-stream jitter.</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Zero Relay</span>
-                                      <span>Direct peer-to-peer LAN transfer with zero cloud bandwidth caps.</span>
+                                      <span>Direct P2P LAN with zero cloud caps.</span>
                                   </div>
                               </div>
                           </div>
@@ -580,19 +580,19 @@
                                   <span class="text-xs font-mono text-ink-muted">aztrox-release &middot; Bash 5.3</span>
                               </div>
                               <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
-                                  One Bash 5.3 engine shipping 9 products across 4 surfaces
+                                  One Bash 5.3 CLI shipping 9 products
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Ad-hoc Gradle and fastlane scripts across 9 apps caused silent Play <code class="font-mono text-xs text-ink">versionCode</code> clashes. <strong class="text-ink font-semibold">aztrox-release</strong> puts every pipeline behind one local CLI and shared <code class="font-mono text-xs text-ink">lib/</code> helpers.
+                                  Unifies 9 app release pipelines behind shared <code class="font-mono text-xs text-ink">lib/</code> helpers and SQLite state.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
-                                      <span class="story-beat-label">Architecture</span>
-                                      <span>Shared <code class="font-mono text-xs text-ink">lib/</code> (<code class="font-mono text-xs text-ink">android.sh</code>, <code class="font-mono text-xs text-ink">playstore.sh</code>, <code class="font-mono text-xs text-ink">logger.sh</code>) behind thin <code class="font-mono text-xs text-ink">projects/*/release.sh</code> drivers.</span>
+                                      <span class="story-beat-label">Core</span>
+                                      <span>Shared <code class="font-mono text-xs text-ink">lib/</code> drivers (<code class="font-mono text-xs text-ink">android.sh</code>, <code class="font-mono text-xs text-ink">playstore.sh</code>).</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">State &amp; TUI</span>
-                                      <span>SQLite <code class="font-mono text-xs text-ink">history.db</code> (136+ runs), HTML logs with Chart.js analytics, and <code class="font-mono text-xs text-ink">dashboard --watch</code> via <code class="font-mono text-xs text-ink">fzf</code> / <code class="font-mono text-xs text-ink">gum</code> / <code class="font-mono text-xs text-ink">glow</code>.</span>
+                                      <span>SQLite <code class="font-mono text-xs text-ink">history.db</code> (136+ runs) &amp; <code class="font-mono text-xs text-ink">fzf</code>/<code class="font-mono text-xs text-ink">gum</code> watch TUI.</span>
                                   </div>
                               </div>
 
@@ -626,19 +626,19 @@
                                   <span class="text-xs font-mono text-ink-muted">Fastlane &middot; AUR &middot; Firebase &middot; Render</span>
                               </div>
                               <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                  Parallel builds, Play guards &amp; 4-surface fan-out
+                                  Parallel builds &amp; 4-surface fan-out
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Preflight checks verify keystores, git state, and live Play Store <code class="font-mono text-xs text-ink">versionCode</code> limits before touching a file &mdash; then build, sign, and ship to all four targets in parallel.
+                                  Preflight checks verify keystores and <code class="font-mono text-xs text-ink">versionCode</code> limits before shipping to all 4 targets.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Play &amp; AUR</span>
-                                      <span><code class="font-mono text-xs text-ink">fastlane supply</code> auto-promotes tracks while <code class="font-mono text-xs text-ink">gh release</code> + <code class="font-mono text-xs text-ink">makepkg --printsrcinfo</code> publish Arch AUR.</span>
+                                      <span><code class="font-mono text-xs text-ink">fastlane supply</code> + <code class="font-mono text-xs text-ink">gh release</code> / <code class="font-mono text-xs text-ink">makepkg</code>.</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Web &amp; Cloud</span>
-                                      <span>Triggers Firebase Hosting (<code class="font-mono text-xs text-ink">website/release.sh</code>) and Fat JAR deploys across Render &amp; HF Spaces.</span>
+                                      <span>Firebase Hosting, Render, and HF Spaces.</span>
                                   </div>
                               </div>
                           </div>
@@ -652,19 +652,19 @@
                                   <span class="text-xs font-mono text-ink-muted">LIFO Exit Trap &middot; Telegram Bot API</span>
                               </div>
                               <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                  Atomic LIFO exit rollbacks &amp; one-command Telegram QA
+                                  LIFO rollbacks &amp; Telegram QA
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Every step registers an undo hook. If anything fails, an exit trap rolls back version bumps, commits, and tags in reverse while SQLite checkpoints let retries resume.
+                                  Exit traps revert version bumps and tags on failure; SQLite checkpoints resume retries.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Remote APK</span>
-                                      <span><code class="font-mono text-xs text-ink">remote run &lt;app&gt; --release</code> builds R8-shrunk APKs and dispatches them straight to Telegram with commit metadata.</span>
+                                      <span>R8-shrunk APKs dispatched to Telegram.</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Live Ops</span>
-                                      <span><code class="font-mono text-xs text-ink">run</code> (ABI-matched ADB), <code class="font-mono text-xs text-ink">health</code> (keystore expiry), and <code class="font-mono text-xs text-ink">server-status</code> (3-node probes).</span>
+                                      <span><code class="font-mono text-xs text-ink">run</code> (ADB), <code class="font-mono text-xs text-ink">health</code>, and <code class="font-mono text-xs text-ink">server-status</code>.</span>
                                   </div>
                               </div>
                           </div>
@@ -679,20 +679,20 @@
                               </div>
                               <h3 class="text-2xl sm:text-[1.75rem] font-display font-bold leading-tight tracking-tight">
                                   <a href="smart-expense-tracker/" class="project-heading-link hover:opacity-85">
-                                      <span>Local-first finance with zero remote servers</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
+                                      <span>Local-first finance, zero servers</span><span class="heading-arrow" aria-hidden="true">&nearr;</span>
                                   </a>
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Private personal finance built directly on SQLite and Room Flow: instant reactive ledger updates, biometric app lock, and deterministic WorkManager alerts.
+                                  SQLite + Room Flow ledger with biometric lock and WorkManager alerts.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Storage</span>
-                                      <span>Offline Room Flow ledger keeping financial history strictly on-device.</span>
+                                      <span>100% on-device Room Flow history.</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Alerts</span>
-                                      <span>WorkManager threshold checks without background cloud telemetry.</span>
+                                      <span>Local WorkManager budget checks.</span>
                                   </div>
                               </div>
 
@@ -722,10 +722,10 @@
                                   <span class="text-xs font-mono text-ink-muted">Jetpack Compose Canvas</span>
                               </div>
                               <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                  Custom 60fps Jetpack Compose Canvas analytics
+                                  60fps Compose Canvas analytics
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  Instead of heavy third-party charting libraries, every bar graph, net-worth curve, and category ring is drawn natively on Jetpack Compose Canvas with tactile scrub interactions.
+                                  Bar graphs, net-worth curves, and category rings drawn natively on Compose Canvas with scrub touch.
                               </p>
                           </div>
                       </article>
@@ -738,10 +738,10 @@
                                   <span class="text-xs font-mono text-ink-muted">WorkManager &middot; Categories</span>
                               </div>
                               <h3 class="text-2xl font-display font-bold leading-tight tracking-tight">
-                                  Category caps &amp; deterministic local budget alerts
+                                  Category caps &amp; local budget alerts
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  On-device SQL queries slice expenses across custom categories and trigger deterministic WorkManager budget warnings without syncing a single byte to external servers.
+                                  On-device SQL slices trigger deterministic WorkManager warnings with zero cloud sync.
                               </p>
                           </div>
                       </article>
@@ -762,16 +762,16 @@
                                   </a>
                               </h3>
                               <p class="text-[15px] text-ink-secondary leading-relaxed">
-                                  C++ GDExtension bindings embedding the Stockfish chess engine natively inside Godot at 60fps, alongside local multiplayer titles engineered for zero network latency.
+                                  C++ GDExtension binding Stockfish natively into Godot at 60fps, plus local multiplayer games.
                               </p>
                               <div class="story-beats text-sm text-ink-secondary">
                                   <div class="story-beat">
                                       <span class="story-beat-label">Binding</span>
-                                      <span>Native C++ GDExtension bridging Godot scenes directly to Stockfish.</span>
+                                      <span>Native C++ GDExtension to Stockfish.</span>
                                   </div>
                                   <div class="story-beat">
                                       <span class="story-beat-label">Runtime</span>
-                                      <span>Depth 22 local evaluation without blocking the 60fps render loop.</span>
+                                      <span>Depth-22 eval without dropping 60fps.</span>
                                   </div>
                               </div>
                               <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -1220,7 +1220,7 @@
                     <div class="text-xs font-mono text-ink-muted">AI Systems &amp; Automation Intern</div>
                     <h3 class="text-2xl sm:text-3xl font-display font-bold tracking-tight">Thinkster Math &mdash; Automated Visual QA Pipeline</h3>
                     <p class="text-[15px] text-ink-secondary leading-relaxed max-w-2xl">
-                        Manual QA couldn&rsquo;t keep pace with math curriculum updates &mdash; so I engineered an unattended verification pipeline combining Selenium rendering, multimodal Vision LLMs, and thread-safe Flask workers.
+                        Replaced manual curriculum QA with an unattended Selenium, Vision LLM, and Flask pipeline.
                     </p>
                 </div>
                 <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-2">
@@ -1256,7 +1256,7 @@
                     </div>
                     <h4 class="font-display font-bold text-xl text-ink">Selenium Harness</h4>
                     <p class="text-sm text-ink-secondary leading-relaxed">
-                        Unattended browser harness managing authenticated student sessions, live curriculum math rendering, and deterministic viewport frame capture.
+                        Automated browser sessions capturing rendered curriculum math frames.
                     </p>
                 </li>
                 <li class="m3-card p-6 sm:p-7 space-y-4">
@@ -1268,7 +1268,7 @@
                     </div>
                     <h4 class="font-display font-bold text-xl text-ink">Vision LLM QA</h4>
                     <p class="text-sm text-ink-secondary leading-relaxed">
-                        Structured multimodal Vision LLM checks on rendered question frames validating mathematical proofs, answer keys, and visual layout regressions.
+                        Multimodal checks validating math proofs, answer keys, and layout regressions.
                     </p>
                 </li>
                 <li class="m3-card p-6 sm:p-7 space-y-4">
@@ -1280,7 +1280,7 @@
                     </div>
                     <h4 class="font-display font-bold text-xl text-ink">Flask &amp; MongoDB API</h4>
                     <p class="text-sm text-ink-secondary leading-relaxed">
-                        Concurrent worker pool coordinated with shared state locks for deadlock-free parallel batch execution and audit reporting into MongoDB.
+                        Thread-safe worker pool running parallel batches with MongoDB audit logs.
                     </p>
                 </li>
             </ol>
@@ -1311,21 +1311,21 @@
                         How Deep Does a Next-Concept Model Need to Run?
                     </h3>
                     <p class="text-[15px] text-ink-secondary leading-relaxed">
-                        Why run every transformer layer on easy tokens? I measured <strong class="text-ink font-semibold">37.7%</strong> wasted depth on XSum, then built an early-exit rule that skips <strong class="text-ink font-semibold">1 in 8 passes</strong> at just 0.20 ROUGE-L drop.
+                        Measured <strong class="text-ink font-semibold">37.7%</strong> wasted transformer depth on XSum and built an early-exit rule skipping redundant upper layers.
                     </p>
 
                     <div class="story-beats text-sm text-ink-secondary tabular-nums">
                         <div class="story-beat">
                             <span class="story-beat-label">Oracle</span>
-                            <span><strong class="text-ink font-semibold">37.7%</strong> redundant upper-layer depth ceiling on XSum.</span>
+                            <span><strong class="text-ink font-semibold">37.7%</strong> redundant upper-layer depth.</span>
                         </div>
                         <div class="story-beat">
                             <span class="story-beat-label">Exit Gain</span>
-                            <span><strong class="text-ink font-semibold">1 in 8 passes</strong> saved via unsupervised entity saturation.</span>
+                            <span><strong class="text-ink font-semibold">1 in 8 passes</strong> skipped via entity saturation.</span>
                         </div>
                         <div class="story-beat">
                             <span class="story-beat-label">Quality</span>
-                            <span><strong class="text-ink font-semibold">0.20</strong> ROUGE-L delta against full-depth baseline.</span>
+                            <span><strong class="text-ink font-semibold">0.20</strong> ROUGE-L delta vs full baseline.</span>
                         </div>
                     </div>
                 </div>
