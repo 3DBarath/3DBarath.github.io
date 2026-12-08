@@ -221,102 +221,6 @@ html.theme-toggle-active::view-transition-image-pair(root) { isolation: isolate;
 html.theme-toggle-active::view-transition-old(root) { z-index: 1; }
 html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 
-/* ==========================================================================
-   Full-Viewport Scroll-Reactive WebGL Atmosphere & Precision Grid
-   ========================================================================== */
-
-.atmosphere-root {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.atmosphere-shader-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  display: block;
-  opacity: 0;
-  transition: opacity 0.35s var(--ease-settle);
-}
-
-.dark .atmosphere-shader-canvas,
-.dark-theme .atmosphere-shader-canvas {
-  opacity: 1;
-}
-
-.atmosphere-zenith-glow {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 72% 46% at 62% -10%,
-    rgba(130, 183, 75, 0.10) 0%,
-    rgba(244, 196, 68, 0.05) 48%,
-    transparent 78%
-  );
-}
-
-.dark .atmosphere-zenith-glow,
-.dark-theme .atmosphere-zenith-glow {
-  background: radial-gradient(
-    ellipse 72% 46% at 62% -10%,
-    rgba(130, 183, 75, 0.14) 0%,
-    rgba(79, 168, 224, 0.04) 48%,
-    transparent 78%
-  );
-}
-
-.atmosphere-grid-field {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.45;
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(245, 246, 248, 0.16) 1px, transparent 0),
-    linear-gradient(to right, rgba(245, 246, 248, 0.024) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 246, 248, 0.024) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center top;
-  mask-image: radial-gradient(ellipse 92% 84% at 50% 45%, #000 18%, rgba(0, 0, 0, 0.35) 72%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 92% 84% at 50% 45%, #000 18%, rgba(0, 0, 0, 0.35) 72%, transparent 100%);
-}
-
-.light-theme .atmosphere-grid-field {
-  opacity: 0.45;
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(10, 12, 18, 0.14) 1px, transparent 0),
-    linear-gradient(to right, rgba(10, 12, 18, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 12, 18, 0.028) 1px, transparent 1px);
-}
-
-/* Keep canvas pure velvet silk across all 6 Aurora variants without competing grid boxes */
-.atmosphere-grid-field {
-  opacity: 0.06;
-  transition: opacity 420ms var(--ease-settle);
-}
-
-.light-theme .atmosphere-grid-field {
-  opacity: 0.06;
-}
-
-.atmosphere-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: overlay;
-}
-
-.light-theme .atmosphere-grain {
-  opacity: 0.016;
-}
-
 @layer components {
   /* Monumental Editorial Hero Typography */
   .hero-display {
@@ -1059,46 +963,6 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
     flex-shrink: 0;
   }
 
-  .hero-glass-plate {
-    position: relative;
-    z-index: 1;
-    width: 252px;
-    flex-shrink: 0;
-    padding: 1.05rem 1.15rem;
-    margin-right: 0;
-    margin-top: 1.5rem;
-    border-radius: 1.5rem;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--hairline-strong);
-    box-shadow:
-      0 24px 52px -18px rgba(31, 36, 33, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    transition: transform 420ms var(--ease-settle), border-color 300ms var(--ease-settle);
-  }
-
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .hero-glass-plate {
-      width: 224px;
-      padding: 0.95rem 1rem;
-    }
-  }
-
-  .hero-specimen-stage:hover .hero-glass-plate {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--m3-sage) 55%, var(--hairline-strong));
-  }
-
-  .dark .hero-glass-plate,
-  .dark-theme .hero-glass-plate {
-    background: linear-gradient(155deg, rgba(28, 32, 29, 0.88) 0%, rgba(20, 23, 21, 0.82) 100%);
-    border-color: rgba(245, 243, 236, 0.14);
-    box-shadow:
-      0 32px 68px -20px rgba(0, 0, 0, 0.72),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
   /* Authentic CachyOS Terminal Display & Multi-View Exhibition (aztrox-release) */
   .aztrox-stage {
     width: 100%;
@@ -1837,6 +1701,54 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
   border-color: color-mix(in srgb, var(--m3-sky) 34%, transparent);
 }
 
+.m3-tonal-sage {
+  background-color: #EFF5E6;
+  border: 1px solid rgba(130, 183, 75, 0.34);
+  border-radius: 1.5rem;
+}
+
+.m3-tonal-amber {
+  background-color: #FEF7E2;
+  border: 1px solid rgba(244, 196, 68, 0.42);
+  border-radius: 1.5rem;
+}
+
+.m3-tonal-coral {
+  background-color: #FDECE8;
+  border: 1px solid rgba(255, 90, 67, 0.32);
+  border-radius: 1.5rem;
+}
+
+.m3-tonal-sky {
+  background-color: #EAF4FB;
+  border: 1px solid rgba(79, 168, 224, 0.34);
+  border-radius: 1.5rem;
+}
+
+.dark .m3-tonal-sage,
+.dark-theme .m3-tonal-sage {
+  background-color: #1C2618;
+  border-color: rgba(140, 196, 82, 0.28);
+}
+
+.dark .m3-tonal-amber,
+.dark-theme .m3-tonal-amber {
+  background-color: #272215;
+  border-color: rgba(245, 202, 84, 0.3);
+}
+
+.dark .m3-tonal-coral,
+.dark-theme .m3-tonal-coral {
+  background-color: #2A1B19;
+  border-color: rgba(255, 107, 86, 0.28);
+}
+
+.dark .m3-tonal-sky,
+.dark-theme .m3-tonal-sky {
+  background-color: #17232B;
+  border-color: rgba(94, 180, 232, 0.28);
+}
+
 @layer components {
   .m3-pill-btn {
     display: inline-flex;
@@ -1874,6 +1786,16 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 .m3-pill-btn--primary:hover {
   background-color: var(--btn-primary-bg);
   opacity: 0.92;
+}
+
+.m3-pill-btn--sage {
+  background-color: var(--m3-sage);
+  color: #1F2421;
+  border-color: color-mix(in srgb, var(--m3-sage) 80%, #1F2421);
+}
+
+.m3-pill-btn--sage:hover {
+  background-color: color-mix(in srgb, var(--m3-sage) 88%, #FAF8F2);
 }
 
 .m3-pill-arrow {
