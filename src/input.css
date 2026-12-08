@@ -60,20 +60,20 @@
 .dark,
 .dark-theme {
   color-scheme: dark;
-  --canvas: #141715;
-  --surface: #1C201D;
-  --surface-subtle: #242926;
-  --surface-hover: #2C322E;
-  --ink: #F5F3EC;
-  --ink-secondary: #C4C9C5;
-  --ink-muted: #8E9690;
-  --hairline: rgba(245, 243, 236, 0.12);
-  --hairline-strong: rgba(245, 243, 236, 0.24);
+  --canvas: #161B18;
+  --surface: #202723;
+  --surface-subtle: #28312C;
+  --surface-hover: #313C36;
+  --ink: #F7F4EB;
+  --ink-secondary: #CBD2CC;
+  --ink-muted: #98A39B;
+  --hairline: rgba(247, 244, 235, 0.13);
+  --hairline-strong: rgba(247, 244, 235, 0.26);
 
-  --m3-sage: #73A942;
-  --m3-amber: #DFB13B;
-  --m3-coral: #E85B46;
-  --m3-sky: #4799CC;
+  --m3-sage: #7CB342;
+  --m3-amber: #F0BE3D;
+  --m3-coral: #F25C46;
+  --m3-sky: #4CA3D9;
 
   --milk: #FAF8F2;
   --milk-ink: #1F2421;
@@ -1525,26 +1525,26 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 
 .dark .m3-tonal-sage,
 .dark-theme .m3-tonal-sage {
-  background-color: #1C2618;
-  border-color: rgba(140, 196, 82, 0.28);
+  background-color: #212F1B;
+  border: 1.5px solid rgba(124, 179, 66, 0.45);
 }
 
 .dark .m3-tonal-amber,
 .dark-theme .m3-tonal-amber {
-  background-color: #272215;
-  border-color: rgba(245, 202, 84, 0.3);
+  background-color: #2F2816;
+  border: 1.5px solid rgba(240, 190, 61, 0.45);
 }
 
 .dark .m3-tonal-coral,
 .dark-theme .m3-tonal-coral {
-  background-color: #2A1B19;
-  border-color: rgba(255, 107, 86, 0.28);
+  background-color: #331E1B;
+  border: 1.5px solid rgba(242, 92, 70, 0.45);
 }
 
 .dark .m3-tonal-sky,
 .dark-theme .m3-tonal-sky {
-  background-color: #17232B;
-  border-color: rgba(94, 180, 232, 0.28);
+  background-color: #1B2A36;
+  border: 1.5px solid rgba(76, 163, 217, 0.45);
 }
 
 @layer components {
@@ -1687,12 +1687,15 @@ html.theme-toggle-active::view-transition-new(root) { z-index: 9999; }
 }
 
 .dark .m3-hero-wave,
-.dark-theme .m3-hero-wave,
+.dark-theme .m3-hero-wave {
+  opacity: 0.72;
+}
+
 .dark .m3-blob-sky,
 .dark-theme .m3-blob-sky,
 .dark .m3-blob-coral,
 .dark-theme .m3-blob-coral {
-  opacity: 0.22;
+  opacity: 0.78;
 }
 
 @keyframes m3BlobMorph {
