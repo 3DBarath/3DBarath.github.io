@@ -173,7 +173,7 @@ body {
     border-radius: 1.8rem;
     background-color: #1F2421;
     border: 2px solid #3E4541;
-    box-shadow: 0 28px 54px -16px rgba(31, 36, 33, 0.34);
+    box-shadow: 0 14px 30px -14px rgba(31, 36, 33, 0.16);
     transform-origin: center center;
     will-change: transform, opacity;
 }
@@ -225,7 +225,7 @@ body {
     border-radius: 9999px;
     background-color: var(--canvas);
     border: 1px solid var(--hairline);
-    box-shadow: 0 10px 24px -8px rgba(31, 36, 33, 0.14);
+    box-shadow: 0 6px 16px -6px rgba(31, 36, 33, 0.08);
 }
 
 .carousel-pill {
@@ -686,7 +686,7 @@ body {
     background-color: var(--canvas);
     border: none;
     border-left: 5px solid var(--sage);
-    box-shadow: 0 14px 32px -18px rgba(31, 36, 33, 0.22);
+    box-shadow: 0 8px 20px -14px rgba(31, 36, 33, 0.10);
     text-align: left;
 }
 
@@ -721,7 +721,7 @@ body {
     padding: 1.35rem;
     border-radius: 28px 10px 28px 28px;
     background-color: var(--canvas);
-    box-shadow: 0 28px 60px -18px rgba(31, 36, 33, 0.28);
+    box-shadow: 0 14px 32px -16px rgba(31, 36, 33, 0.14);
 }
 
 .chess-board-grid {
@@ -796,7 +796,7 @@ body {
     border-radius: 26px 10px 26px 26px;
     background-color: #1F2421;
     color: #FAF8F2;
-    box-shadow: 0 28px 60px -18px rgba(31, 36, 33, 0.36);
+    box-shadow: 0 16px 34px -16px rgba(31, 36, 33, 0.18);
     font-family: var(--font-mono);
     font-size: 0.78rem;
     line-height: 1.65;
@@ -835,7 +835,7 @@ body {
     padding: 1.4rem 1.55rem;
     border-radius: 26px 10px 26px 26px;
     background-color: var(--canvas);
-    box-shadow: 0 28px 60px -18px rgba(31, 36, 33, 0.25);
+    box-shadow: 0 14px 32px -16px rgba(31, 36, 33, 0.13);
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
