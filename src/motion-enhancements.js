@@ -11,6 +11,8 @@ export async function initMotionEnhancements() {
     return;
   }
 
+  initParallaxController();
+
   const [motionRes, animeRes, olaRes] = await Promise.allSettled([
     import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm'),
     import('https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.es.js'),
@@ -393,4 +395,167 @@ function initScrollChoreography({ animate, inView, scroll }) {
       );
     }
   }
+}
+
+function initParallaxController() {
+  const root = document.documentElement;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
+
+  const heroSection = document.querySelector('#hero');
+  const cinemaStage = document.querySelector('#cinema-stage');
+  const cards = Array.from(document.querySelectorAll('.m3-card'));
+
+  const resetProperties = () => {
+    root.style.setProperty('--px-x', '0');
+    root.style.setProperty('--px-y', '0');
+    root.style.setProperty('--hero-scroll-y', '0px');
+    root.style.setProperty('--card-scroll-y', '0px');
+    root.style.setProperty('--stage-depth-y', '0px');
+    cards.forEach((card) => {
+      card.style.setProperty('--card-scroll-y', '0px');
+    });
+  };
+
+  if (reducedMotionQuery.matches) {
+    resetProperties();
+    return () => {};
+  }
+
+  const state = {
+    targetPxX: 0,
+    targetPxY: 0,
+    pxX: 0,
+    pxY: 0,
+    heroScrollY: 0,
+    stageDepthY: 0,
+    scrollDirty: true,
+    rafId: null,
+  };
+
+  const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
+  const updateScrollTargets = () => {
+    const vh = window.innerHeight || 1;
+
+    if (heroSection) {
+      const rect = heroSection.getBoundingClientRect();
+      const progress = clamp(-rect.top / Math.max(rect.height, 1), 0, 1);
+      state.heroScrollY = progress * 48;
+    }
+
+    if (cinemaStage) {
+      const rect = cinemaStage.getBoundingClientRect();
+      const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      state.stageDepthY = clamp(centerOffset, -1, 1) * 28;
+    }
+
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      const offsetPx = clamp(centerOffset, -1, 1) * 18;
+      card.style.setProperty('--card-scroll-y', `${offsetPx.toFixed(2)}px`);
+    });
+  };
+
+  const render = () => {
+    state.rafId = null;
+
+    if (reducedMotionQuery.matches) {
+      resetProperties();
+      return;
+    }
+
+    const pointerEnabled = !coarsePointerQuery.matches;
+    const targetX = pointerEnabled ? state.targetPxX : 0;
+    const targetY = pointerEnabled ? state.targetPxY : 0;
+
+    state.pxX += (targetX - state.pxX) * 0.14;
+    state.pxY += (targetY - state.pxY) * 0.14;
+
+    if (Math.abs(targetX - state.pxX) < 0.001) state.pxX = targetX;
+    if (Math.abs(targetY - state.pxY) < 0.001) state.pxY = targetY;
+
+    root.style.setProperty('--px-x', state.pxX.toFixed(4));
+    root.style.setProperty('--px-y', state.pxY.toFixed(4));
+
+    if (state.scrollDirty) {
+      updateScrollTargets();
+      root.style.setProperty('--hero-scroll-y', `${state.heroScrollY.toFixed(2)}px`);
+      root.style.setProperty('--stage-depth-y', `${state.stageDepthY.toFixed(2)}px`);
+      state.scrollDirty = false;
+    }
+
+    const pointerSettled =
+      Math.abs(targetX - state.pxX) < 0.001 && Math.abs(targetY - state.pxY) < 0.001;
+
+    if (!pointerSettled || state.scrollDirty) {
+      state.rafId = requestAnimationFrame(render);
+    }
+  };
+
+  const scheduleRender = () => {
+    if (!state.rafId) {
+      state.rafId = requestAnimationFrame(render);
+    }
+  };
+
+  const onScroll = () => {
+    state.scrollDirty = true;
+    scheduleRender();
+  };
+
+  const onResize = () => {
+    state.scrollDirty = true;
+    scheduleRender();
+  };
+
+  const onPointerMove = (e) => {
+    if (coarsePointerQuery.matches || reducedMotionQuery.matches) return;
+    const vw = window.innerWidth || 1;
+    const vh = window.innerHeight || 1;
+    state.targetPxX = clamp((e.clientX / vw - 0.5) * 2, -1, 1);
+    state.targetPxY = clamp((e.clientY / vh - 0.5) * 2, -1, 1);
+    scheduleRender();
+  };
+
+  const onPointerLeave = () => {
+    state.targetPxX = 0;
+    state.targetPxY = 0;
+    scheduleRender();
+  };
+
+  const onReducedMotionChange = () => {
+    if (reducedMotionQuery.matches) {
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      resetProperties();
+    } else {
+      state.scrollDirty = true;
+      scheduleRender();
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  document.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  reducedMotionQuery.addEventListener('change', onReducedMotionChange);
+
+  scheduleRender();
+
+  return () => {
+    if (state.rafId) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = null;
+    }
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('pointermove', onPointerMove);
+    document.removeEventListener('pointerleave', onPointerLeave);
+    reducedMotionQuery.removeEventListener('change', onReducedMotionChange);
+    resetProperties();
+  };
 }
