@@ -577,43 +577,41 @@ body {
     text-align: center;
 }
 
-.beat-finale {
-    top: 44%;
-    max-width: min(68rem, 90vw);
-    width: min(68rem, 90vw);
-    text-align: left;
+.beat-stack-stage {
+    top: 42%;
+    max-width: min(56rem, 90vw);
+    width: min(56rem, 90vw);
+    text-align: center;
 }
 
-.finale-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: clamp(2rem, 4.5vw, 4.5rem);
-    align-items: center;
+.stack-index--wide {
+    width: min(52rem, 100%);
+    gap: 1.25rem 2.5rem;
+    margin: 1rem auto 0;
+    padding-top: 1.25rem;
+}
+
+.beat-finale {
+    top: 44%;
+    max-width: min(46rem, 88vw);
+    text-align: center;
 }
 
 .beat-finale .beat-actions {
-    justify-content: flex-start;
-}
-
-.beat-finale .stack-index {
-    margin: 0 0 1.25rem;
-    padding-top: 0;
-    border-top: none;
-    gap: 1.15rem 1.75rem;
-    width: 100%;
+    justify-content: center;
 }
 
 .finale-contact-strip {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.75rem 1.5rem;
-    margin: 0;
-    padding: 0.9rem 0 0;
+    justify-content: center;
+    gap: 0.75rem 1.75rem;
+    margin: 0.75rem auto 1.35rem;
+    padding: 0.85rem 0;
     border-top: 1px solid var(--hairline-strong);
-    border-bottom: none;
+    border-bottom: 1px solid var(--hairline-strong);
     font-family: var(--font-mono);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     color: var(--ink-secondary);
 }
 

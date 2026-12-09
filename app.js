@@ -34,6 +34,7 @@ const beats = {
     b6: document.getElementById('beat-6'),
     b7a: document.getElementById('beat-7a'),
     b7b: document.getElementById('beat-7b'),
+    bStack: document.getElementById('beat-stack'),
     b8: document.getElementById('beat-8')
 };
 
@@ -115,9 +116,9 @@ function updateBeatMorph(beatEl, p, start, end, isFinal = false) {
     beatEl.classList.add('is-active');
     beatEl.style.opacity = op.toFixed(3);
     const isCentered = beatEl.classList.contains('beat-center-top') && window.innerWidth >= 768;
-    const isFinale = beatEl.classList.contains('beat-finale') && window.innerWidth >= 768;
+    const isCenteredV = (beatEl.classList.contains('beat-finale') || beatEl.classList.contains('beat-stack-stage')) && window.innerWidth >= 768;
     const baseTx = isCentered ? '-50%' : '0px';
-    const baseTy = isFinale ? `calc(-52% + ${tyPx.toFixed(1)}px)` : `${tyPx.toFixed(1)}px`;
+    const baseTy = isCenteredV ? `calc(-50% + ${tyPx.toFixed(1)}px)` : `${tyPx.toFixed(1)}px`;
     beatEl.style.transform = `translate3d(${baseTx}, ${baseTy}, 0) scale(${sc.toFixed(4)})`;
 }
 
@@ -371,24 +372,24 @@ function renderAt(p) {
     }
     updateBeatMorph(beats.b6, currentP, 0.73, 0.795);
 
-    // Stages 12 & 13: Thinkster Math QA & XSum Research (0.785 - 0.945)
-    const m7 = sceneMorphWindow(currentP, 0.785, 0.945, 5, 2, -5, -2);
+    // Stages 12 & 13: Thinkster Math QA & XSum Research (0.785 - 0.91)
+    const m7 = sceneMorphWindow(currentP, 0.785, 0.91, 5, 2, -5, -2);
     setSceneMorph(scenes.s7, m7.active, m7.op, m7.tx, m7.ty, m7.sc);
     if (m7.active) {
-        renderScenePlanes(scenes.s7, norm(currentP, 0.79, 0.93), {
+        renderScenePlanes(scenes.s7, norm(currentP, 0.79, 0.90), {
             sceneDriftX: -1.8,
             midDriftX: 4.0,
             nearDriftX: 8.2
         });
     }
-    updateBeatMorph(beats.b7a, currentP, 0.795, 0.86);
-    updateBeatMorph(beats.b7b, currentP, 0.86, 0.93);
+    updateBeatMorph(beats.b7a, currentP, 0.79, 0.845);
+    updateBeatMorph(beats.b7b, currentP, 0.845, 0.90);
 
-    // Stage 14: Finale, Stack & Education (0.925 - 1.00)
-    const m8 = sceneMorphWindow(currentP, 0.925, 1.00, 0, 5, 0, 0, false, true);
+    // Stages 14 & 15: Stack & Education -> Contact & Finale (0.895 - 1.00)
+    const m8 = sceneMorphWindow(currentP, 0.895, 1.00, 0, 5, 0, 0, false, true);
     setSceneMorph(scenes.s8, m8.active, m8.op, m8.tx, m8.ty, m8.sc);
     if (m8.active) {
-        renderScenePlanes(scenes.s8, norm(currentP, 0.94, 1.00), {
+        renderScenePlanes(scenes.s8, norm(currentP, 0.90, 1.00), {
             sceneDriftX: 0,
             sceneDriftY: -1.2,
             midDriftX: 0,
@@ -397,7 +398,8 @@ function renderAt(p) {
             nearDriftY: 5.5
         });
     }
-    updateBeatMorph(beats.b8, currentP, 0.93, 1.00, true);
+    updateBeatMorph(beats.bStack, currentP, 0.90, 0.955);
+    updateBeatMorph(beats.b8, currentP, 0.955, 1.00, true);
 }
 
 function getScrollProgress() {
