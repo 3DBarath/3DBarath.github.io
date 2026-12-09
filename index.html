@@ -97,7 +97,27 @@
 
             <!-- Scene 1: Opening Cover -->
             <section id="scene-1" class="scene-group is-active" aria-label="Opening Cover">
-                <img class="layer-img z-scene" src="assets/layers/s1-scene-3840.webp" alt="Material 3 Expressive sage, sky, and coral waves" fetchpriority="high">
+                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="s1-sky-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2F8FD8"/>
+                            <stop offset="100%" stop-color="#59B6F2"/>
+                        </linearGradient>
+                        <linearGradient id="s1-sage-br" x1="100%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" stop-color="#6EA838"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="3840" height="2160" fill="#FAF8F2"/>
+                    <path d="M 0 0 L 1180 0 C 1020 380 620 760 0 920 Z" fill="url(#s1-sky-tl)"/>
+                    <path d="M 0 0 L 820 0 C 700 260 420 520 0 640 Z" fill="#A6DCFA" opacity="0.72"/>
+                    <path d="M 360.0 160.0 A 140.0 140.0 0 0 0 500.0 300.0 A 140.0 140.0 0 0 0 360.0 440.0 A 140.0 140.0 0 0 0 220.0 300.0 A 140.0 140.0 0 0 0 360.0 160.0 Z" fill="#FAF8F2"/>
+                    <path d="M 3583.7 190.1 L 3602.7 269.1 L 3646.3 320.0 L 3602.7 370.9 L 3583.7 449.9 L 3510.9 415.7 L 3480.0 448.0 L 3449.1 415.7 L 3376.3 449.9 L 3357.3 370.9 L 3313.7 320.0 L 3357.3 269.1 L 3376.3 190.1 L 3449.1 224.3 L 3480.0 192.0 L 3510.9 224.3 Z" fill="#E8A618"/>
+                    <circle cx="3480" cy="320" r="62" fill="#FCE38A"/>
+                    <path d="M 3840 2160 L 2520 2160 C 2700 1700 3180 1320 3840 1160 Z" fill="url(#s1-sage-br)"/>
+                    <path d="M 3840 2160 L 2960 2160 C 3100 1840 3420 1560 3840 1440 Z" fill="#C5E6A0" opacity="0.72"/>
+                    <rect x="3300" y="1700" width="240" height="240" rx="64" fill="#F7CE46" transform="rotate(45 3420 1820)"/>
+                </svg>
                 <img class="layer-img z-mid" src="assets/layers/s1-mid-3840.webp" alt="">
                 <div id="cover-title-layer" class="cover-title-layer">
                     <h1 class="cover-title">BARATH B</h1>
@@ -119,13 +139,58 @@
 
             <!-- Scene Highlights: Production Load Overview -->
             <section id="scene-highlights" class="scene-group" aria-label="Production Highlights">
-                <img class="layer-img z-scene" src="assets/layers/s-highlights-scene-3840.webp" alt="Material 3 Expressive botanical highlights backdrop">
+                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="sh-sage-arch" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#C5E6A0"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                        <linearGradient id="sh-amber-field" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#E8A618"/>
+                            <stop offset="100%" stop-color="#FCE38A"/>
+                        </linearGradient>
+                        <linearGradient id="sh-sage-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#6EA838"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                        <linearGradient id="sh-sky-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2F8FD8"/>
+                            <stop offset="100%" stop-color="#59B6F2"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="3840" height="2160" fill="#FAF8F2"/>
+                    <path d="M 0 220 L 220 220 C 360 220 420 340 420 520 L 420 1620 C 420 1760 320 1860 180 1860 L 0 1860 Z" fill="url(#sh-sage-arch)"/>
+                    <circle cx="220" cy="520" r="120" fill="#6EA838"/>
+                    <path d="M 3840 0 L 3120 0 C 3180 380 3460 660 3840 720 Z" fill="url(#sh-amber-field)"/>
+                    <path d="M 3520.0 190.0 A 130.0 130.0 0 0 0 3650.0 320.0 A 130.0 130.0 0 0 0 3520.0 450.0 A 130.0 130.0 0 0 0 3390.0 320.0 A 130.0 130.0 0 0 0 3520.0 190.0 Z" fill="#2F8FD8"/>
+                    <path d="M 0 1860 C 960 1780 1680 1940 2640 1840 C 3200 1780 3560 1840 3840 1880 L 3840 2160 L 0 2160 Z" fill="url(#sh-sage-wave)"/>
+                    <path d="M 0 1980 C 960 1920 1720 2050 2680 1970 C 3240 1920 3580 1970 3840 2000 L 3840 2160 L 0 2160 Z" fill="url(#sh-sky-wave)" opacity="0.88"/>
+                    <rect x="630" y="1952" width="180" height="56" rx="28" fill="#FAF8F2"/>
+                </svg>
                 <img class="layer-img z-near" src="assets/layers/s1-near-3840.webp" alt="">
             </section>
 
             <!-- Scene 2: GCES Hostel -->
             <section id="scene-2" class="scene-group" aria-label="GCES Hostel">
-                <img class="layer-img z-scene" src="assets/layers/s2-scene-3840.webp" alt="Material 3 Expressive botanical sage and amber studio">
+                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="s2-sage-arch" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#C5E6A0"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                        <linearGradient id="s2-amber-wave" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E8A618"/>
+                            <stop offset="100%" stop-color="#F7CE46"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="3840" height="2160" fill="#FAF8F2"/>
+                    <path d="M 2120 2160 L 2120 760 C 2120 420 2400 220 2780 220 L 3840 220 L 3840 2160 Z" fill="url(#s2-sage-arch)"/>
+                    <path d="M 3840 2160 L 2600 2160 C 2760 1760 3220 1440 3840 1320 Z" fill="url(#s2-amber-wave)"/>
+                    <circle cx="3440" cy="1780" r="130" fill="#FAF8F2"/>
+                    <rect x="3420" y="320" width="200" height="200" rx="52" fill="#2F8FD8" transform="rotate(45 3520 420)"/>
+                    <path d="M 0 2160 L 0 1720 C 280 1740 500 1920 560 2160 Z" fill="#FCE38A"/>
+                    <rect x="165" y="1954" width="150" height="52" rx="26" fill="#6EA838"/>
+                </svg>
                 <div class="z-mid-stage z-mid">
                     <div class="phone-carousel phone-carousel--right phone-frame-swap" data-carousel="hostel">
                         <div class="parallax-phone parallax-phone--single">
@@ -146,7 +211,25 @@
 
             <!-- Scene 3: ConnectLnx -->
             <section id="scene-3" class="scene-group" aria-label="ConnectLnx">
-                <img class="layer-img z-scene" src="assets/layers/s3-scene-3840.webp" alt="Material 3 Expressive sky-blue and aluminum network rings">
+                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="s3-sky-radial" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#A6DCFA"/>
+                            <stop offset="100%" stop-color="#59B6F2" stop-opacity="0.35"/>
+                        </radialGradient>
+                        <linearGradient id="s3-sand-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E8E0CE"/>
+                            <stop offset="100%" stop-color="#FAF8F2"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="3840" height="2160" fill="#FAF8F2"/>
+                    <circle cx="2940" cy="1080" r="660" fill="url(#s3-sky-radial)"/>
+                    <circle cx="2940" cy="1080" r="520" fill="none" stroke="#6EA838" stroke-width="52"/>
+                    <circle cx="2940" cy="1080" r="370" fill="none" stroke="#2F8FD8" stroke-width="40"/>
+                    <circle cx="2572" cy="712" r="28" fill="#E8A618"/>
+                    <path d="M 0 2160 L 0 1720 C 280 1740 500 1920 560 2160 Z" fill="url(#s3-sand-accent)"/>
+                    <rect x="165" y="1954" width="150" height="52" rx="26" fill="#2F8FD8"/>
+                </svg>
                 <div class="z-mid-stage z-mid">
                     <div class="phone-carousel phone-carousel--right" data-carousel="connectlnx">
                         <div class="parallax-phone" data-phone-slot="0"><img src="assets/connectlnx/connectlnx_send.jpg" alt="ConnectLnx send files screen"></div>
@@ -168,7 +251,34 @@
 
             <!-- Scene 4: Smart Expense Tracker -->
             <section id="scene-4" class="scene-group" aria-label="Smart Expense Tracker">
-                <img class="layer-img z-scene" src="assets/layers/s4-scene-3840.webp" alt="Material 3 Expressive coral and amber waves">
+                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="s4-sky-arch" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#A6DCFA"/>
+                            <stop offset="100%" stop-color="#59B6F2"/>
+                        </linearGradient>
+                        <linearGradient id="s4-sky-wave" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2F8FD8"/>
+                            <stop offset="100%" stop-color="#59B6F2"/>
+                        </linearGradient>
+                        <linearGradient id="s4-sage-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#6EA838"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                        <linearGradient id="s4-amber-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#E8A618"/>
+                            <stop offset="100%" stop-color="#F7CE46"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="3840" height="2160" fill="#FAF8F2"/>
+                    <path d="M 0 220 L 1080 220 C 1440 220 1700 440 1700 780 L 1700 2160 L 0 2160 Z" fill="url(#s4-sky-arch)"/>
+                    <path d="M 0 2160 L 0 1320 C 580 1440 1040 1760 1200 2160 Z" fill="url(#s4-sky-wave)"/>
+                    <circle cx="380" cy="1800" r="130" fill="#E8A618"/>
+                    <path d="M 340.0 220.0 A 120.0 120.0 0 0 0 460.0 340.0 A 120.0 120.0 0 0 0 340.0 460.0 A 120.0 120.0 0 0 0 220.0 340.0 A 120.0 120.0 0 0 0 340.0 220.0 Z" fill="#2F8FD8"/>
+                    <path d="M 3840 2160 L 2680 2160 C 2860 1840 3300 1660 3840 1640 Z" fill="url(#s4-sage-wave)"/>
+                    <path d="M 3840 2160 L 3080 2160 C 3220 1940 3500 1820 3840 1800 Z" fill="url(#s4-amber-wave)" opacity="0.88"/>
+                    <rect x="3380" y="1840" width="160" height="160" rx="44" fill="#FAF8F2" transform="rotate(45 3460 1920)"/>
+                </svg>
                 <div class="z-mid-stage z-mid">
                     <div class="phone-carousel phone-carousel--left" data-carousel="expense">
                         <div class="parallax-phone" data-phone-slot="0"><img src="assets/smartexpense/expense_1.jpg" alt="Smart Expense Tracker ledger"></div>
@@ -181,7 +291,29 @@
 
             <!-- Scene 5: Aztrox Release CLI -->
             <section id="scene-5" class="scene-group" aria-label="Aztrox Release CLI">
-                <img class="layer-img z-scene" src="assets/layers/s7-scene-3840.webp" alt="Material 3 Expressive coral and amber release backdrop">
+                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="s7-amber-stadium" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FCE38A"/>
+                            <stop offset="100%" stop-color="#F7CE46"/>
+                        </linearGradient>
+                        <linearGradient id="s7-sky-corner" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#2F8FD8"/>
+                            <stop offset="100%" stop-color="#59B6F2"/>
+                        </linearGradient>
+                        <linearGradient id="s7-sage-corner" x1="100%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" stop-color="#6EA838"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="3840" height="2160" fill="#FAF8F2"/>
+                    <rect x="2160" y="340" width="1460" height="1480" rx="220" fill="url(#s7-amber-stadium)"/>
+                    <path d="M 3840 0 L 3260 0 C 3300 320 3540 540 3840 580 Z" fill="url(#s7-sky-corner)"/>
+                    <path d="M 3840 2160 L 2640 2160 C 2840 1860 3300 1680 3840 1680 Z" fill="url(#s7-sage-corner)"/>
+                    <path d="M 3480.0 1785.0 A 115.0 115.0 0 0 0 3595.0 1900.0 A 115.0 115.0 0 0 0 3480.0 2015.0 A 115.0 115.0 0 0 0 3365.0 1900.0 A 115.0 115.0 0 0 0 3480.0 1785.0 Z" fill="#FAF8F2"/>
+                    <path d="M 0 2160 L 0 1720 C 280 1740 500 1920 560 2160 Z" fill="#E8E0CE"/>
+                    <rect x="165" y="1954" width="150" height="52" rx="26" fill="#E8A618"/>
+                </svg>
                 <div class="z-mid-stage z-mid">
                     <div class="aztrox-stage" aria-hidden="true">
                         <div class="aztrox-term-head">
@@ -204,7 +336,32 @@
 
             <!-- Scene 6: Two-Player Games & Stockfish -->
             <section id="scene-6" class="scene-group" aria-label="Two-Player Games and Stockfish Interop">
-                <img class="layer-img z-scene" src="assets/layers/s8-scene-3840.webp" alt="Material 3 Expressive sky and sage backdrop">
+                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="s8-sky-stadium" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#A6DCFA"/>
+                            <stop offset="100%" stop-color="#59B6F2"/>
+                        </linearGradient>
+                        <linearGradient id="s8-sage-corner" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6EA838"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                        <linearGradient id="s8-amber-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#E8A618"/>
+                            <stop offset="100%" stop-color="#F7CE46"/>
+                        </linearGradient>
+                        <linearGradient id="s8-sky-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2F8FD8"/>
+                            <stop offset="100%" stop-color="#59B6F2"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="3840" height="2160" fill="#FAF8F2"/>
+                    <rect x="220" y="340" width="1480" height="1480" rx="220" fill="url(#s8-sky-stadium)"/>
+                    <path d="M 0 0 L 620 0 C 560 340 320 560 0 620 Z" fill="url(#s8-sage-corner)"/>
+                    <circle cx="280" cy="280" r="100" fill="#FAF8F2"/>
+                    <path d="M 3840 2160 L 2680 2160 C 2860 1860 3300 1700 3840 1700 Z" fill="url(#s8-amber-wave)"/>
+                    <path d="M 3840 2160 L 3100 2160 C 3240 1960 3520 1860 3840 1860 Z" fill="url(#s8-sky-wave)" opacity="0.88"/>
+                </svg>
                 <div class="z-mid-stage z-mid">
                     <div class="chess-stage" aria-hidden="true">
                         <div class="chess-board-grid">
@@ -232,7 +389,28 @@
 
             <!-- Scene 7: Thinkster Math QA & XSum Research -->
             <section id="scene-7" class="scene-group" aria-label="Thinkster Math QA and XSum Research">
-                <img class="layer-img z-scene" src="assets/layers/s5-scene-3840.webp" alt="Material 3 Expressive amber, sage, and sky waves">
+                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="s5-sage-stadium" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#C5E6A0"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                        <linearGradient id="s5-sage-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#6EA838"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                        <linearGradient id="s5-amber-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#E8A618"/>
+                            <stop offset="100%" stop-color="#F7CE46"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="3840" height="2160" fill="#FAF8F2"/>
+                    <rect x="2160" y="340" width="1460" height="1420" rx="220" fill="url(#s5-sage-stadium)"/>
+                    <circle cx="3520" cy="320" r="120" fill="#2F8FD8"/>
+                    <path d="M 0 1840 C 960 1760 1720 1920 2680 1820 C 3240 1760 3580 1820 3840 1860 L 3840 2160 L 0 2160 Z" fill="url(#s5-sage-wave)"/>
+                    <path d="M 0 1970 C 960 1910 1740 2040 2700 1960 C 3260 1910 3580 1960 3840 1990 L 3840 2160 L 0 2160 Z" fill="url(#s5-amber-wave)" opacity="0.88"/>
+                    <rect x="550" y="1952" width="180" height="56" rx="28" fill="#FAF8F2"/>
+                </svg>
                 <div class="z-mid-stage z-mid">
                     <div class="research-stage" aria-hidden="true">
                         <div class="research-stage-head">
@@ -260,7 +438,30 @@
 
             <!-- Scene 8: Finale & Stack -->
             <section id="scene-8" class="scene-group" aria-label="Finale and Full Stack">
-                <img class="layer-img z-scene" src="assets/layers/s6-scene-3840.webp" alt="Four-color Material 3 Expressive wave horizon">
+                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="s6-sage-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#6EA838"/>
+                            <stop offset="100%" stop-color="#8FC659"/>
+                        </linearGradient>
+                        <linearGradient id="s6-amber-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#E8A618"/>
+                            <stop offset="100%" stop-color="#F7CE46"/>
+                        </linearGradient>
+                        <linearGradient id="s6-sky-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2F8FD8"/>
+                            <stop offset="100%" stop-color="#59B6F2"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="3840" height="2160" fill="#FAF8F2"/>
+                    <circle cx="340" cy="320" r="145" fill="#2F8FD8"/>
+                    <circle cx="340" cy="320" r="58" fill="#A6DCFA"/>
+                    <path d="M 3500.0 150.0 A 170.0 170.0 0 0 0 3670.0 320.0 A 170.0 170.0 0 0 0 3500.0 490.0 A 170.0 170.0 0 0 0 3330.0 320.0 A 170.0 170.0 0 0 0 3500.0 150.0 Z" fill="#E8A618"/>
+                    <path d="M 0 1740 C 880 1660 1680 1820 2640 1720 C 3200 1660 3560 1720 3840 1760 L 3840 2160 L 0 2160 Z" fill="url(#s6-sage-wave)"/>
+                    <path d="M 0 1850 C 900 1770 1700 1930 2660 1830 C 3220 1770 3560 1830 3840 1870 L 3840 2160 L 0 2160 Z" fill="url(#s6-amber-wave)" opacity="0.88"/>
+                    <path d="M 0 1960 C 920 1880 1720 2040 2680 1940 C 3240 1880 3580 1940 3840 1980 L 3840 2160 L 0 2160 Z" fill="#E8E0CE"/>
+                    <path d="M 0 2060 C 940 1990 1740 2120 2700 2040 C 3260 1990 3580 2040 3840 2070 L 3840 2160 L 0 2160 Z" fill="url(#s6-sky-wave)"/>
+                </svg>
                 <img class="layer-img z-near" src="assets/layers/s6-near-3840.webp" alt="">
             </section>
 
