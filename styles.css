@@ -162,6 +162,7 @@ body {
 
 .cover-subtitle {
     margin: clamp(0.6rem, 1.5dvh, 1.2rem) 0 0;
+    padding: 0.35rem 0.75rem;
     font-family: var(--font-mono);
     font-weight: 600;
     font-size: clamp(0.75rem, min(1.1vw, 1.8dvh), 0.95rem);
@@ -376,11 +377,12 @@ body {
 }
 
 .beat-body {
-    margin: 0 0 clamp(1rem, 2dvh, 1.4rem);
+    margin: 0 0 clamp(0.85rem, 1.7dvh, 1.25rem);
+    padding: 0.35rem 0.25rem;
     font-family: var(--font-body);
     font-weight: 400;
     font-size: clamp(0.95rem, min(1.12vw, 2.05dvh), 1.1rem);
-    line-height: 1.56;
+    line-height: 1.68;
     color: var(--ink-secondary);
 }
 
