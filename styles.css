@@ -158,18 +158,18 @@ body {
 }
 
 .phone-carousel--right {
-    right: clamp(2rem, 6vw, 7rem);
+    right: clamp(4.5rem, 8.5vw, 10.5rem);
 }
 
 .phone-carousel--left {
-    left: clamp(2rem, 6vw, 7rem);
+    left: clamp(4.5rem, 8.5vw, 10.5rem);
 }
 
 .parallax-phone {
     position: absolute;
-    width: clamp(9.5rem, min(14vw, 24dvh), 14.5rem);
-    aspect-ratio: 9 / 19.2;
-    padding: 0.45rem;
+    width: clamp(12rem, min(17.5vw, 30dvh), 17.5rem);
+    aspect-ratio: 9 / 19.6;
+    padding: 0.35rem;
     border-radius: 1.8rem;
     background-color: #1F2421;
     border: 2px solid #3E4541;
@@ -181,28 +181,37 @@ body {
 .parallax-phone img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    border-radius: 1.35rem;
+    object-fit: contain;
+    background-color: #0B1116;
+    border-radius: 1.4rem;
     display: block;
 }
 
 .parallax-phone--single {
     position: relative;
     overflow: hidden;
-    width: clamp(10.5rem, min(15.5vw, 26dvh), 15.8rem);
+    width: clamp(13.5rem, min(20vw, 34dvh), 19.5rem);
 }
 
 .parallax-phone--single .swap-screen {
     position: absolute;
-    inset: 0.45rem;
-    width: calc(100% - 0.9rem);
-    height: calc(100% - 0.9rem);
+    inset: 0.35rem;
+    width: calc(100% - 0.7rem);
+    height: calc(100% - 0.7rem);
     opacity: 0;
     transition: opacity 0.28s var(--ease-settle);
 }
 
 .parallax-phone--single .swap-screen.is-active {
     opacity: 1;
+}
+
+.phone-frame-swap {
+    top: 46%;
+}
+
+.phone-frame-swap .carousel-pills {
+    bottom: -2.85rem;
 }
 
 .carousel-pills {

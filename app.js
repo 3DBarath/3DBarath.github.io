@@ -191,8 +191,8 @@ function renderScenePlanes(sceneEl, localP, config) {
                         const ty = (1 - depth) * 14;
                         const rotZ = Math.sin(angle) * 9.5;
                         const sc = 0.89 + depth * 0.11;
-                        const bright = 0.82 + ((depth + 1) / 2) * 0.18;
-                        const blurPx = prefersReducedMotion ? 0 : clamp((0.55 - depth) / 1.05, 0, 1) * 2.4;
+                        const bright = 0.88 + ((depth + 1) / 2) * 0.12;
+                        const blurPx = prefersReducedMotion ? 0 : clamp((0.55 - depth) / 1.05, 0, 1) * 1.6;
                         phone.style.zIndex = String(Math.round((depth + 1) * 10));
                         phone.style.opacity = '1';
                         phone.style.filter = depth < 0.92
@@ -206,8 +206,8 @@ function renderScenePlanes(sceneEl, localP, config) {
                         const ty = absRel * 16;
                         const rotZ = rel * 8.5;
                         const sc = 1 - Math.min(1, absRel) * 0.13;
-                        const bright = 1 - Math.min(1, absRel) * 0.18;
-                        const blurPx = prefersReducedMotion ? 0 : clamp((absRel - 0.35) / 0.65, 0, 1) * 2.4;
+                        const bright = 1 - Math.min(1, absRel) * 0.12;
+                        const blurPx = prefersReducedMotion ? 0 : clamp((absRel - 0.35) / 0.65, 0, 1) * 1.6;
                         phone.style.zIndex = String(10 - Math.round(absRel * 3));
                         phone.style.opacity = '1';
                         phone.style.filter = absRel > 0.05
