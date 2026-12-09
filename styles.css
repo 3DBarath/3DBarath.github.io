@@ -210,10 +210,6 @@ body {
     top: 46%;
 }
 
-.phone-frame-swap .carousel-pills {
-    bottom: -2.85rem;
-}
-
 .carousel-pills {
     position: absolute;
     bottom: -1.4rem;

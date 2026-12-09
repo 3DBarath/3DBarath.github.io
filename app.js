@@ -162,12 +162,10 @@ function renderScenePlanes(sceneEl, localP, config) {
         const swapBox = zMid.querySelector('.phone-frame-swap');
         if (swapBox) {
             const screens = Array.from(swapBox.querySelectorAll('.swap-screen'));
-            const pills = Array.from(swapBox.querySelectorAll('.carousel-pill'));
             const sCount = screens.length;
             if (sCount >= 2) {
                 const activeIdx = Math.min(sCount - 1, Math.floor(clamp(localP, 0, 0.9999) * sCount));
                 screens.forEach((img, i) => img.classList.toggle('is-active', i === activeIdx));
-                pills.forEach((pill, i) => pill.classList.toggle('is-active', i === activeIdx));
             }
         }
 
