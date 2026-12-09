@@ -10,6 +10,10 @@
     --amber: #F4C444;
     --coral: #FF5A43;
     --sky: #4FA8E0;
+    --sky-glow: #7FE3FF;
+    --sage-glow: #A8F070;
+    --amber-glow: #FFE07A;
+    --energy-gradient: linear-gradient(135deg, rgba(127, 227, 255, 0.24), rgba(168, 240, 112, 0.16) 55%, transparent 100%);
     --hairline: rgba(31, 36, 33, 0.14);
     --hairline-strong: rgba(31, 36, 33, 0.26);
 
@@ -70,12 +74,30 @@ body {
 .loader-pulse {
     width: 2.5rem;
     height: 2.5rem;
-    animation: loader-breathe 1.6s ease-in-out infinite;
+    animation: loader-breathe 2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
 }
 
 @keyframes loader-breathe {
-    0%, 100% { transform: scale(0.94); opacity: 0.82; }
-    50% { transform: scale(1.06); opacity: 1; }
+    0%, 100% {
+        transform: scale(0.94);
+        opacity: 0.78;
+        filter: drop-shadow(0 0 0 rgba(127, 227, 255, 0));
+    }
+    24% {
+        transform: scale(0.90);
+        opacity: 0.88;
+        filter: drop-shadow(0 0 6px rgba(127, 227, 255, 0.28));
+    }
+    55% {
+        transform: scale(1.08);
+        opacity: 1;
+        filter: drop-shadow(0 0 14px rgba(168, 240, 112, 0.42));
+    }
+    82% {
+        transform: scale(0.98);
+        opacity: 0.90;
+        filter: drop-shadow(0 0 4px rgba(127, 227, 255, 0.18));
+    }
 }
 
 /* Scroll Spacer */
@@ -470,7 +492,7 @@ body {
     flex-shrink: 0;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: transform 0.25s var(--ease-settle), background-color 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.25s var(--ease-settle), background-color 0.2s ease, background-image 0.25s ease, border-color 0.2s ease, box-shadow 0.25s var(--ease-settle);
 }
 
 .m3-pill-btn > span:first-child {
@@ -479,6 +501,19 @@ body {
 
 .m3-pill-btn:hover {
     transform: translateY(-1px);
+    background-image: linear-gradient(110deg, rgba(127, 227, 255, 0.22) 0%, rgba(168, 240, 112, 0.14) 45%, transparent 100%);
+    box-shadow: 0 4px 14px rgba(31, 36, 33, 0.08);
+}
+
+.m3-pill-btn--primary {
+    background-color: var(--sage);
+    background-image: linear-gradient(115deg, rgba(168, 240, 112, 0.45) 0%, rgba(127, 227, 255, 0.18) 38%, transparent 100%);
+    color: var(--ink);
+    border-color: rgba(31, 36, 33, 0.16);
+}
+
+.m3-pill-btn--primary:hover {
+    background-image: linear-gradient(115deg, rgba(127, 227, 255, 0.42) 0%, rgba(168, 240, 112, 0.34) 42%, transparent 100%);
 }
 
 .m3-pill-btn:focus-visible,
@@ -765,7 +800,11 @@ body {
     width: clamp(24rem, 44vw, 48rem);
     height: clamp(20rem, 52dvh, 36rem);
     border-radius: 48% 52% 0 0 / 60% 40% 0 0;
-    background: radial-gradient(circle at 35% 35%, rgba(130, 183, 75, 0.34), rgba(244, 196, 68, 0.24) 70%, transparent 100%);
+    background:
+        radial-gradient(circle at 30% 35%, rgba(168, 240, 112, 0.42) 0%, rgba(168, 240, 112, 0.18) 42%, transparent 74%),
+        radial-gradient(circle at 68% 55%, rgba(255, 224, 122, 0.36) 0%, rgba(244, 196, 68, 0.14) 48%, transparent 80%);
+    filter: blur(28px);
+    opacity: 0.88;
 }
 
 .m3-scene-shape--connectlnx {
@@ -774,7 +813,11 @@ body {
     width: clamp(24rem, 42vw, 46rem);
     height: clamp(22rem, 56dvh, 38rem);
     border-radius: 42% 58% 46% 54% / 54% 42% 58% 46%;
-    background: radial-gradient(circle at 45% 45%, rgba(79, 168, 224, 0.30), rgba(130, 183, 75, 0.22) 72%, transparent 100%);
+    background:
+        radial-gradient(circle at 38% 40%, rgba(127, 227, 255, 0.38) 0%, rgba(79, 168, 224, 0.16) 44%, transparent 76%),
+        radial-gradient(circle at 62% 62%, rgba(168, 240, 112, 0.32) 0%, rgba(130, 183, 75, 0.12) 50%, transparent 82%);
+    filter: blur(30px);
+    opacity: 0.86;
 }
 
 /* Aztrox CLI Terminal Stage inside z-mid (Scene 5) */
