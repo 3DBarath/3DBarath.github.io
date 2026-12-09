@@ -250,73 +250,7 @@ function initResearchChartAnimation(anime) {
 }
 
 function initHeroSpecimenTilt(Ola) {
-  const stage = document.querySelector('#hero .lg\\:col-span-5');
-  const device = document.querySelector('#hero .hardware-phone');
-  const plate = document.querySelector('#hero .m3-hero-live-badge');
-  if (!stage || !device) return;
-
-  // Skip on touch-primary devices
-  if (window.matchMedia('(hover: none)').matches) return;
-
-  const pos = Ola({ rx: 0, ry: 0, px: 0, py: 0 }, 240);
-  let rafId = null;
-  let active = false;
-
-  const render = () => {
-    const rx = pos.rx;
-    const ry = pos.ry;
-    const px = pos.px;
-    const py = pos.py;
-
-    device.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    if (plate) {
-      plate.style.transform = `rotate(-4deg) translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
-    }
-
-    const settled =
-      !active &&
-      Math.abs(rx) < 0.03 &&
-      Math.abs(ry) < 0.03 &&
-      Math.abs(px) < 0.03 &&
-      Math.abs(py) < 0.03;
-
-    if (settled) {
-      device.style.transform = '';
-      if (plate) plate.style.transform = '';
-      rafId = null;
-      return;
-    }
-
-    rafId = requestAnimationFrame(render);
-  };
-
-  const ensureLoop = () => {
-    if (!rafId) {
-      rafId = requestAnimationFrame(render);
-    }
-  };
-
-  stage.addEventListener('pointermove', (e) => {
-    const rect = stage.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    active = true;
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    pos.rx = -ny * 7.5;
-    pos.ry = nx * 9.0;
-    pos.px = nx * -10;
-    pos.py = ny * -8;
-    ensureLoop();
-  });
-
-  stage.addEventListener('pointerleave', () => {
-    active = false;
-    pos.rx = 0;
-    pos.ry = 0;
-    pos.px = 0;
-    pos.py = 0;
-    ensureLoop();
-  });
+  // Handled via CSS custom properties in src/parallax-m3.css and initParallaxController.
 }
 
 function initScrollChoreography({ animate, inView, scroll }) {
@@ -332,15 +266,6 @@ function initScrollChoreography({ animate, inView, scroll }) {
         { duration: 0.48, delay: idx * 0.06, easing: easeSettle }
       );
     });
-  }
-
-  const heroSection = document.querySelector('#hero');
-  const heroWave = document.querySelector('#hero .m3-hero-wave');
-  if (heroSection && heroWave && typeof scroll === 'function') {
-    scroll(
-      animate(heroWave, { transform: ['translateY(0px)', 'translateY(42px)'] }, { easing: 'linear' }),
-      { target: heroSection, offset: ['start start', 'end start'] }
-    );
   }
 
   if (typeof inView === 'function') {
@@ -404,7 +329,7 @@ function initParallaxController() {
 
   const heroSection = document.querySelector('#hero');
   const cinemaStage = document.querySelector('#cinema-stage');
-  const cards = Array.from(document.querySelectorAll('.m3-card'));
+  const cards = Array.from(document.querySelectorAll('.m3-card, .m3-wave-divider'));
 
   const resetProperties = () => {
     root.style.setProperty('--px-x', '0');
@@ -412,6 +337,10 @@ function initParallaxController() {
     root.style.setProperty('--hero-scroll-y', '0px');
     root.style.setProperty('--card-scroll-y', '0px');
     root.style.setProperty('--stage-depth-y', '0px');
+    if (heroSection) {
+      heroSection.style.setProperty('--tilt-x', '0deg');
+      heroSection.style.setProperty('--tilt-y', '0deg');
+    }
     cards.forEach((card) => {
       card.style.setProperty('--card-scroll-y', '0px');
     });
@@ -441,19 +370,19 @@ function initParallaxController() {
     if (heroSection) {
       const rect = heroSection.getBoundingClientRect();
       const progress = clamp(-rect.top / Math.max(rect.height, 1), 0, 1);
-      state.heroScrollY = progress * 48;
+      state.heroScrollY = progress * 180;
     }
 
     if (cinemaStage) {
       const rect = cinemaStage.getBoundingClientRect();
       const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-      state.stageDepthY = clamp(centerOffset, -1, 1) * 28;
+      state.stageDepthY = clamp(centerOffset, -1, 1) * 80;
     }
 
     cards.forEach((card) => {
       const rect = card.getBoundingClientRect();
       const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-      const offsetPx = clamp(centerOffset, -1, 1) * 18;
+      const offsetPx = clamp(centerOffset, -1, 1) * 45;
       card.style.setProperty('--card-scroll-y', `${offsetPx.toFixed(2)}px`);
     });
   };
@@ -478,6 +407,13 @@ function initParallaxController() {
 
     root.style.setProperty('--px-x', state.pxX.toFixed(4));
     root.style.setProperty('--px-y', state.pxY.toFixed(4));
+
+    if (heroSection) {
+      const tiltX = (-state.pxY * 4).toFixed(2);
+      const tiltY = (state.pxX * 4).toFixed(2);
+      heroSection.style.setProperty('--tilt-x', `${tiltX}deg`);
+      heroSection.style.setProperty('--tilt-y', `${tiltY}deg`);
+    }
 
     if (state.scrollDirty) {
       updateScrollTargets();
