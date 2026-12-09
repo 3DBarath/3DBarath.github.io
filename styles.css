@@ -313,7 +313,7 @@ body {
 .cover-stat span {
     font-family: var(--font-mono);
     font-weight: 500;
-    font-size: clamp(0.66rem, min(0.8vw, 1.35dvh), 0.76rem);
+    font-size: clamp(0.74rem, min(0.85vw, 1.4dvh), 0.8rem);
     line-height: 1.4;
     color: var(--ink-secondary);
 }
@@ -322,8 +322,8 @@ body {
     display: grid;
     gap: 0;
     margin: 0 0 clamp(0.95rem, 1.8dvh, 1.3rem);
-    padding-left: 0.95rem;
-    border-left: 3px solid var(--sage);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
 }
 
 .beat-spec-row {
@@ -660,10 +660,9 @@ body {
     display: inline-block;
     margin-bottom: 0.45rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.03em;
     color: #355918;
 }
 
@@ -683,7 +682,6 @@ body {
     border-radius: 26px 8px 26px 26px;
     background-color: var(--canvas);
     border: none;
-    border-left: 5px solid var(--sage);
     box-shadow: 0 8px 20px -14px rgba(31, 36, 33, 0.10);
     text-align: left;
 }
@@ -701,10 +699,10 @@ body {
     color: var(--ink-secondary);
 }
 
-.highlight-card--sage { border-left-color: var(--sage); background-color: #F3F8EC; }
-.highlight-card--sky { border-left-color: var(--sky); background-color: #EFF7FC; }
-.highlight-card--amber { border-left-color: var(--amber); background-color: #FDF8E8; }
-.highlight-card--coral { border-left-color: var(--coral); background-color: #FFF1EE; }
+.highlight-card--sage { background-color: #F3F8EC; }
+.highlight-card--sky { background-color: #EFF7FC; }
+.highlight-card--amber { background-color: #FDF8E8; }
+.highlight-card--coral { background-color: #FFF1EE; }
 
 /* Chess & Arcade Stage inside z-mid (Scene 6) */
 .chess-stage {
