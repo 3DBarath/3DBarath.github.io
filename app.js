@@ -15,7 +15,9 @@ const scenes = {
     s3: document.getElementById('scene-3'),
     s4: document.getElementById('scene-4'),
     s5: document.getElementById('scene-5'),
-    s6: document.getElementById('scene-6')
+    s6: document.getElementById('scene-6'),
+    s7: document.getElementById('scene-7'),
+    s8: document.getElementById('scene-8')
 };
 
 const beats = {
@@ -23,7 +25,9 @@ const beats = {
     b3: document.getElementById('beat-3'),
     b4: document.getElementById('beat-4'),
     b5: document.getElementById('beat-5'),
-    b6: document.getElementById('beat-6')
+    b6: document.getElementById('beat-6'),
+    b7: document.getElementById('beat-7'),
+    b8: document.getElementById('beat-8')
 };
 
 const transitions = {
@@ -43,7 +47,6 @@ let pointerX = 0;
 let pointerY = 0;
 let targetPointerX = 0;
 let targetPointerY = 0;
-let currentP = 0;
 
 if (!isCoarsePointer && !prefersReducedMotion && !isScreenshotMode) {
     window.addEventListener('pointermove', (e) => {
@@ -99,6 +102,15 @@ function updateBeatVisibility(beatEl, opacity, tyPx = 0) {
     }
 }
 
+function beatOpacityCurve(p, start, end) {
+    if (p < start || p > end) return 0;
+    const fadeInEnd = start + 0.022;
+    const fadeOutStart = end - 0.022;
+    if (p < fadeInEnd) return easeInOut(norm(p, start, fadeInEnd));
+    if (p > fadeOutStart) return 1 - easeInOut(norm(p, fadeOutStart, end));
+    return 1;
+}
+
 function renderScenePlanes(sceneEl, localP, config) {
     if (!sceneEl) return;
     const zScene = sceneEl.querySelector('.z-scene');
@@ -127,60 +139,53 @@ function renderScenePlanes(sceneEl, localP, config) {
         zNear.style.willChange = 'transform';
         const nx = motion * (config.nearDriftX || -9.5) + px * 1.9;
         const ny = motion * (config.nearDriftY || 4.8) + py * 1.2;
-        const blur = config.nearBlur ? config.nearBlur(localP) : 0;
-        setLayerTransform(zNear, nx, ny, config.nearScale || 1.05, blur);
+        setLayerTransform(zNear, nx, ny, config.nearScale || 1.05);
     }
 }
 
 function renderAt(p) {
-    currentP = clamp(p, 0, 1);
+    const currentP = clamp(p, 0, 1);
 
-    // Corner Header hidden at p = 0, revealed once scrolling starts
-    const showHeader = currentP > 0.025;
+    const showHeader = currentP > 0.02;
     header.classList.toggle('is-visible', showHeader);
     header.inert = !showHeader;
 
-    // Scene 1: Cover (0.00 - 0.18, fully culled after 0.18)
-    const s1Active = currentP <= 0.18;
+    // Scene 1: Cover (0.00 - 0.13)
+    const s1Active = currentP <= 0.13;
     setSceneVisibility(scenes.s1, s1Active);
     if (s1Active) {
-        const s1Local = norm(currentP, 0.00, 0.14);
-        renderScenePlanes(scenes.s1, s1Local, {
+        renderScenePlanes(scenes.s1, norm(currentP, 0.00, 0.10), {
             sceneDriftX: -1.5,
             midDriftX: -4.0,
-            nearDriftX: 11.0,
+            nearDriftX: 10.0,
             nearDriftY: 4.5
         });
         if (coverTitleLayer) {
-            const titleFade = 1 - easeInOut(norm(currentP, 0.065, 0.12));
-            const titleTy = prefersReducedMotion ? 0 : norm(currentP, 0.00, 0.12) * -18;
+            const titleFade = 1 - easeInOut(norm(currentP, 0.055, 0.10));
+            const titleTy = prefersReducedMotion ? 0 : norm(currentP, 0.00, 0.10) * -18;
             coverTitleLayer.style.opacity = titleFade.toFixed(3);
             coverTitleLayer.style.transform = `translate3d(0, ${titleTy.toFixed(1)}px, 0)`;
         }
     }
 
-    // Transition 1->2: Vertical Column Wipe (0.12 - 0.18)
-    const t1Active = currentP > 0.12 && currentP < 0.18;
-    const t1Norm = norm(currentP, 0.12, 0.18);
+    // Transition 1: Sage Column Wipe (0.09 - 0.13)
+    const t1Active = currentP > 0.09 && currentP < 0.13;
     if (transitions.t1) {
         transitions.t1.classList.toggle('is-active', t1Active);
         if (t1Active) {
-            const colTx = (0.5 - easeInOut(t1Norm)) * 115;
+            const colTx = (0.5 - easeInOut(norm(currentP, 0.09, 0.13))) * 115;
             setLayerTransform(transitions.t1.querySelector('img'), colTx, 0, 1.06);
         }
     }
 
-    // Scene 2: GCES Hostel (0.15 - 0.38, strictly masked inside T1 column spine during 0.15 - 0.18)
-    const s2Active = currentP >= 0.15 && currentP <= 0.38;
+    // Scene 2: GCES Hostel (0.11 - 0.26)
+    const s2Active = currentP >= 0.11 && currentP <= 0.26;
     if (s2Active) {
-        let s2Clip = 'none';
-        if (currentP < 0.18) {
-            const wipeReveal = easeInOut(norm(currentP, 0.15, 0.18)) * 100;
-            s2Clip = `inset(0 0 0 ${(100 - wipeReveal).toFixed(2)}%)`;
-        }
+        const s2Clip = currentP < 0.13
+            ? `inset(0 0 0 ${(100 - easeInOut(norm(currentP, 0.11, 0.13)) * 100).toFixed(2)}%)`
+            : 'none';
         setSceneVisibility(scenes.s2, true, s2Clip);
-        renderScenePlanes(scenes.s2, norm(currentP, 0.18, 0.32), {
-            scenePanX: 1.5,
+        renderScenePlanes(scenes.s2, norm(currentP, 0.13, 0.23), {
             sceneDriftX: -2.0,
             midDriftX: 4.2,
             nearDriftX: 8.5
@@ -188,33 +193,27 @@ function renderAt(p) {
     } else {
         setSceneVisibility(scenes.s2, false);
     }
+    const b2Op = beatOpacityCurve(currentP, 0.13, 0.24);
+    updateBeatVisibility(beats.b2, b2Op, prefersReducedMotion ? 0 : (1 - b2Op) * 14);
 
-    const b2Opacity = currentP < 0.18 ? 0 :
-        currentP <= 0.21 ? easeInOut(norm(currentP, 0.18, 0.21)) :
-        currentP <= 0.30 ? 1 :
-        1 - easeInOut(norm(currentP, 0.30, 0.33));
-    updateBeatVisibility(beats.b2, b2Opacity, prefersReducedMotion ? 0 : (1 - b2Opacity) * 14);
-
-    // Transition 2->3: Horizontal Timber Beam Tilt (0.32 - 0.38)
-    const t2Active = currentP > 0.32 && currentP < 0.38;
+    // Transition 2: Amber Horizontal Band (0.23 - 0.27)
+    const t2Active = currentP > 0.23 && currentP < 0.27;
     if (transitions.t2) {
         transitions.t2.classList.toggle('is-active', t2Active);
         if (t2Active) {
-            const beamTy = (0.5 - easeInOut(norm(currentP, 0.32, 0.38))) * 125;
+            const beamTy = (0.5 - easeInOut(norm(currentP, 0.23, 0.27))) * 125;
             setLayerTransform(transitions.t2.querySelector('img'), 0, beamTy, 1.06);
         }
     }
 
-    // Scene 3: ConnectLnx (0.35 - 0.58)
-    const s3Active = currentP >= 0.35 && currentP <= 0.58;
+    // Scene 3: ConnectLnx (0.25 - 0.39)
+    const s3Active = currentP >= 0.25 && currentP <= 0.39;
     if (s3Active) {
-        let s3Clip = 'none';
-        if (currentP < 0.38) {
-            const wipeReveal = easeInOut(norm(currentP, 0.35, 0.38)) * 100;
-            s3Clip = `inset(${(100 - wipeReveal).toFixed(2)}% 0 0 0)`;
-        }
+        const s3Clip = currentP < 0.27
+            ? `inset(${(100 - easeInOut(norm(currentP, 0.25, 0.27)) * 100).toFixed(2)}% 0 0 0)`
+            : 'none';
         setSceneVisibility(scenes.s3, true, s3Clip);
-        renderScenePlanes(scenes.s3, norm(currentP, 0.38, 0.52), {
+        renderScenePlanes(scenes.s3, norm(currentP, 0.27, 0.36), {
             sceneDriftX: -2.2,
             midDriftX: 4.5,
             nearDriftX: 9.0
@@ -222,33 +221,27 @@ function renderAt(p) {
     } else {
         setSceneVisibility(scenes.s3, false);
     }
+    const b3Op = beatOpacityCurve(currentP, 0.27, 0.37);
+    updateBeatVisibility(beats.b3, b3Op, prefersReducedMotion ? 0 : (1 - b3Op) * 14);
 
-    const b3Opacity = currentP < 0.38 ? 0 :
-        currentP <= 0.41 ? easeInOut(norm(currentP, 0.38, 0.41)) :
-        currentP <= 0.50 ? 1 :
-        1 - easeInOut(norm(currentP, 0.50, 0.53));
-    updateBeatVisibility(beats.b3, b3Opacity, prefersReducedMotion ? 0 : (1 - b3Opacity) * 14);
-
-    // Transition 3->4: Symmetrical Parting Studio Doors (0.52 - 0.58)
-    const t3Active = currentP > 0.52 && currentP < 0.58;
+    // Transition 3: Symmetrical Parting Doors (0.36 - 0.40)
+    const t3Active = currentP > 0.36 && currentP < 0.40;
     if (transitions.t3) {
         transitions.t3.classList.toggle('is-active', t3Active);
         if (t3Active) {
-            const t3Norm = norm(currentP, 0.52, 0.58);
+            const t3Norm = norm(currentP, 0.36, 0.40);
             const closedness = t3Norm < 0.5 ? easeInOut(t3Norm * 2) : easeInOut((1 - t3Norm) * 2);
             const openOffset = (1 - closedness) * 56;
-            const leftDoor = transitions.t3.querySelector('.door-left');
-            const rightDoor = transitions.t3.querySelector('.door-right');
-            setLayerTransform(leftDoor, -openOffset, 0, 1.04);
-            setLayerTransform(rightDoor, openOffset, 0, 1.04);
+            setLayerTransform(transitions.t3.querySelector('.door-left'), -openOffset, 0, 1.04);
+            setLayerTransform(transitions.t3.querySelector('.door-right'), openOffset, 0, 1.04);
         }
     }
 
-    // Scene 4: Aztrox CLI & Smart Expense Tracker (0.55 - 0.78, swaps cleanly at closed seam 0.55)
-    const s4Active = currentP >= 0.55 && currentP <= 0.78;
+    // Scene 4: Smart Expense Tracker (0.38 - 0.52)
+    const s4Active = currentP >= 0.38 && currentP <= 0.52;
     if (s4Active) {
         setSceneVisibility(scenes.s4, true);
-        renderScenePlanes(scenes.s4, norm(currentP, 0.58, 0.72), {
+        renderScenePlanes(scenes.s4, norm(currentP, 0.40, 0.49), {
             sceneDriftX: 2.0,
             midDriftX: -4.2,
             nearDriftX: -8.8
@@ -256,53 +249,81 @@ function renderAt(p) {
     } else {
         setSceneVisibility(scenes.s4, false);
     }
+    const b4Op = beatOpacityCurve(currentP, 0.40, 0.50);
+    updateBeatVisibility(beats.b4, b4Op, prefersReducedMotion ? 0 : (1 - b4Op) * 14);
 
-    const b4Opacity = currentP < 0.58 ? 0 :
-        currentP <= 0.61 ? easeInOut(norm(currentP, 0.58, 0.61)) :
-        currentP <= 0.70 ? 1 :
-        1 - easeInOut(norm(currentP, 0.70, 0.73));
-    updateBeatVisibility(beats.b4, b4Opacity, prefersReducedMotion ? 0 : (1 - b4Opacity) * 14);
+    // Scene 5: Aztrox Release CLI (0.49 - 0.65, clean upward pan)
+    const s5Active = currentP >= 0.49 && currentP <= 0.65;
+    if (s5Active) {
+        const s5Clip = currentP < 0.52
+            ? `inset(${(100 - easeInOut(norm(currentP, 0.49, 0.52)) * 100).toFixed(2)}% 0 0 0)`
+            : 'none';
+        setSceneVisibility(scenes.s5, true, s5Clip);
+        renderScenePlanes(scenes.s5, norm(currentP, 0.52, 0.62), {
+            sceneDriftX: -2.0,
+            midDriftX: 4.0,
+            nearDriftX: 8.5
+        });
+    } else {
+        setSceneVisibility(scenes.s5, false);
+    }
+    const b5Op = beatOpacityCurve(currentP, 0.52, 0.63);
+    updateBeatVisibility(beats.b5, b5Op, prefersReducedMotion ? 0 : (1 - b5Op) * 14);
 
-    // Transition 4->5: Glass Aperture Zoom (0.72 - 0.78)
-    const t4Active = currentP > 0.72 && currentP < 0.78;
+    // Transition 4: M3 Rounded Aperture Zoom (0.62 - 0.66)
+    const t4Active = currentP > 0.62 && currentP < 0.66;
     if (transitions.t4) {
         transitions.t4.classList.toggle('is-active', t4Active);
         if (t4Active) {
-            const t4Norm = easeInOut(norm(currentP, 0.72, 0.78));
+            const t4Norm = easeInOut(norm(currentP, 0.62, 0.66));
             const apScale = 1.0 + t4Norm * 1.45;
             const apBlur = t4Norm > 0.45 ? (t4Norm - 0.45) * 8 : 0;
             setLayerTransform(transitions.t4.querySelector('img'), 0, 0, apScale, apBlur);
         }
     }
 
-    // Scene 5: Thinkster Math QA & XSum Research (0.75 - 0.95)
-    const s5Active = currentP >= 0.75 && currentP <= 0.95;
-    if (s5Active) {
-        const s5Reveal = currentP < 0.78 ? easeInOut(norm(currentP, 0.75, 0.78)) : 1;
-        scenes.s5.style.opacity = s5Reveal.toFixed(3);
-        setSceneVisibility(scenes.s5, true);
-        renderScenePlanes(scenes.s5, norm(currentP, 0.78, 0.90), {
+    // Scene 6: Two-Player Games & Stockfish (0.64 - 0.78)
+    const s6Active = currentP >= 0.64 && currentP <= 0.78;
+    if (s6Active) {
+        scenes.s6.style.opacity = (currentP < 0.66 ? easeInOut(norm(currentP, 0.64, 0.66)) : 1).toFixed(3);
+        setSceneVisibility(scenes.s6, true);
+        renderScenePlanes(scenes.s6, norm(currentP, 0.66, 0.75), {
+            sceneDriftX: 2.0,
+            midDriftX: -4.0,
+            nearDriftX: -8.5
+        });
+    } else {
+        setSceneVisibility(scenes.s6, false);
+    }
+    const b6Op = beatOpacityCurve(currentP, 0.66, 0.76);
+    updateBeatVisibility(beats.b6, b6Op, prefersReducedMotion ? 0 : (1 - b6Op) * 14);
+
+    // Scene 7: Thinkster Math QA & XSum Research (0.75 - 0.91)
+    const s7Active = currentP >= 0.75 && currentP <= 0.91;
+    if (s7Active) {
+        const s7Clip = currentP < 0.78
+            ? `inset(0 ${(100 - easeInOut(norm(currentP, 0.75, 0.78)) * 100).toFixed(2)}% 0 0)`
+            : 'none';
+        setSceneVisibility(scenes.s7, true, s7Clip);
+        renderScenePlanes(scenes.s7, norm(currentP, 0.78, 0.89), {
             sceneDriftX: -1.8,
             midDriftX: 4.0,
             nearDriftX: 8.2
         });
     } else {
-        setSceneVisibility(scenes.s5, false);
+        setSceneVisibility(scenes.s7, false);
     }
+    const b7Op = beatOpacityCurve(currentP, 0.78, 0.89);
+    updateBeatVisibility(beats.b7, b7Op, prefersReducedMotion ? 0 : (1 - b7Op) * 14);
 
-    const b5Opacity = currentP < 0.78 ? 0 :
-        currentP <= 0.805 ? easeInOut(norm(currentP, 0.78, 0.805)) :
-        currentP <= 0.885 ? 1 :
-        1 - easeInOut(norm(currentP, 0.885, 0.91));
-    updateBeatVisibility(beats.b5, b5Opacity, prefersReducedMotion ? 0 : (1 - b5Opacity) * 14);
-
-    // Scene 6: Finale (0.90 - 1.00, pure sunlit pan)
-    const s6Active = currentP >= 0.90;
-    if (s6Active) {
-        const s6Pan = currentP < 0.95 ? easeInOut(norm(currentP, 0.90, 0.95)) : 1;
-        const s6Clip = currentP < 0.95 ? `inset(${((1 - s6Pan) * 100).toFixed(2)}% 0 0 0)` : 'none';
-        setSceneVisibility(scenes.s6, true, s6Clip);
-        renderScenePlanes(scenes.s6, norm(currentP, 0.95, 1.00), {
+    // Scene 8: Finale & Stack (0.89 - 1.00)
+    const s8Active = currentP >= 0.89;
+    if (s8Active) {
+        const s8Clip = currentP < 0.93
+            ? `inset(${((1 - easeInOut(norm(currentP, 0.89, 0.93))) * 100).toFixed(2)}% 0 0 0)`
+            : 'none';
+        setSceneVisibility(scenes.s8, true, s8Clip);
+        renderScenePlanes(scenes.s8, norm(currentP, 0.93, 1.00), {
             sceneDriftX: 0,
             sceneDriftY: -1.2,
             midDriftX: 0,
@@ -311,11 +332,10 @@ function renderAt(p) {
             nearDriftY: 5.5
         });
     } else {
-        setSceneVisibility(scenes.s6, false);
+        setSceneVisibility(scenes.s8, false);
     }
-
-    const b6Opacity = currentP < 0.94 ? 0 : easeInOut(norm(currentP, 0.94, 0.965));
-    updateBeatVisibility(beats.b6, b6Opacity, prefersReducedMotion ? 0 : (1 - b6Opacity) * 12);
+    const b8Op = currentP < 0.925 ? 0 : easeInOut(norm(currentP, 0.925, 0.95));
+    updateBeatVisibility(beats.b8, b8Op, prefersReducedMotion ? 0 : (1 - b8Op) * 12);
 }
 
 function getScrollProgress() {
@@ -328,10 +348,13 @@ function collectQATextBoxes() {
     const selectors = [
         '#scene-1.is-active #cover-title-layer .cover-title',
         '#scene-1.is-active #cover-title-layer .cover-subtitle',
+        '#scene-1.is-active #cover-title-layer .cover-chip',
         '#site-header.is-visible .brand-anchor span',
         '#site-header.is-visible .m3-pill-btn > span:first-child',
         '.story-beat.is-active .beat-headline',
         '.story-beat.is-active .beat-body',
+        '.story-beat.is-active .beat-spec-row',
+        '.story-beat.is-active .stack-pill',
         '.story-beat.is-active .m3-pill-btn > span:first-child'
     ];
     document.querySelectorAll(selectors.join(', ')).forEach((el) => {
