@@ -1,0 +1,115 @@
+:root {
+    --px-x: 0px;
+    --px-y: 0px;
+    --hero-scroll-y: 0px;
+    --card-scroll-y: 0px;
+    --stage-depth-y: 0px;
+}
+
+#hero {
+    perspective: 1200px;
+}
+
+#cinema-stage .cinema-viewport {
+    perspective: 1200px;
+}
+
+/* z-far: background atmospheric wave and corner blobs */
+.m3-hero-wave {
+    transform: translate3d(
+        calc(var(--px-x) * -0.45),
+        calc(var(--px-y) * -0.45 + var(--hero-scroll-y) * 0.28),
+        -90px
+    );
+    will-change: transform;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m3-blob-sky {
+    transform: translate3d(
+        calc(var(--px-x) * -0.6),
+        calc(var(--px-y) * -0.6 + var(--hero-scroll-y) * 0.35),
+        -120px
+    );
+    will-change: transform;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m3-blob-coral {
+    transform: translate3d(
+        calc(var(--px-x) * -0.5),
+        calc(var(--px-y) * -0.5 + var(--hero-scroll-y) * 0.3),
+        -110px
+    );
+    will-change: transform;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* z-mid: focal hardware devices and tonal cards */
+#hero .hardware-phone {
+    transform: translate3d(
+        calc(var(--px-x) * 0.35),
+        calc(var(--px-y) * 0.35 + var(--hero-scroll-y) * -0.14),
+        24px
+    );
+    will-change: transform;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#cinema-stage .hardware-phone {
+    transform: translate3d(
+        calc(var(--px-x) * 0.3),
+        calc(var(--px-y) * 0.3 + var(--stage-depth-y) * -0.16),
+        20px
+    );
+    will-change: transform;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m3-card {
+    transform: translate3d(
+        calc(var(--px-x) * 0.18),
+        calc(var(--px-y) * 0.18 + var(--card-scroll-y) * -0.1),
+        12px
+    );
+    will-change: transform;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* z-near: foreground floating badge and hero segmented switcher */
+.m3-hero-live-badge,
+#hero [data-hero-badge] {
+    transform: translate3d(
+        calc(var(--px-x) * 0.75),
+        calc(var(--px-y) * 0.75 + var(--hero-scroll-y) * -0.22),
+        48px
+    );
+    will-change: transform;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#hero .segmented-track {
+    transform: translate3d(
+        calc(var(--px-x) * 0.65),
+        calc(var(--px-y) * 0.65 + var(--hero-scroll-y) * -0.18),
+        42px
+    );
+    will-change: transform;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .m3-hero-wave,
+    .m3-blob-sky,
+    .m3-blob-coral,
+    #hero .hardware-phone,
+    #cinema-stage .hardware-phone,
+    .m3-card,
+    .m3-hero-live-badge,
+    #hero [data-hero-badge],
+    #hero .segmented-track {
+        transform: none !important;
+        transition: none !important;
+        will-change: auto;
+    }
+}
