@@ -1,6 +1,8 @@
 :root {
-    --px-x: 0px;
-    --px-y: 0px;
+    --px-x: 0;
+    --px-y: 0;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
     --hero-scroll-y: 0px;
     --card-scroll-y: 0px;
     --stage-depth-y: 0px;
@@ -14,12 +16,22 @@
     perspective: 1200px;
 }
 
-/* z-far: background atmospheric wave and corner blobs */
+/* z-far: background atmospheric wave, divider, and corner blobs */
 .m3-hero-wave {
     transform: translate3d(
-        calc(var(--px-x) * -0.45),
-        calc(var(--px-y) * -0.45 + var(--hero-scroll-y) * 0.28),
+        calc(var(--px-x) * -24px),
+        calc(var(--px-y) * -20px + var(--hero-scroll-y) * 0.45),
         -90px
+    );
+    will-change: transform;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m3-wave-divider {
+    transform: translate3d(
+        calc(var(--px-x) * -24px),
+        calc(var(--px-y) * -20px + var(--hero-scroll-y) * 0.45),
+        -80px
     );
     will-change: transform;
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -27,8 +39,8 @@
 
 .m3-blob-sky {
     transform: translate3d(
-        calc(var(--px-x) * -0.6),
-        calc(var(--px-y) * -0.6 + var(--hero-scroll-y) * 0.35),
+        calc(var(--px-x) * -24px),
+        calc(var(--px-y) * -20px + var(--hero-scroll-y) * 0.45),
         -120px
     );
     will-change: transform;
@@ -37,8 +49,8 @@
 
 .m3-blob-coral {
     transform: translate3d(
-        calc(var(--px-x) * -0.5),
-        calc(var(--px-y) * -0.5 + var(--hero-scroll-y) * 0.3),
+        calc(var(--px-x) * -24px),
+        calc(var(--px-y) * -20px + var(--hero-scroll-y) * 0.45),
         -110px
     );
     will-change: transform;
@@ -48,30 +60,30 @@
 /* z-mid: focal hardware devices and tonal cards */
 #hero .hardware-phone {
     transform: translate3d(
-        calc(var(--px-x) * 0.35),
-        calc(var(--px-y) * 0.35 + var(--hero-scroll-y) * -0.14),
+        calc(var(--px-x) * 16px),
+        calc(var(--px-y) * 12px + var(--hero-scroll-y) * -0.22),
         24px
-    );
+    ) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
     will-change: transform;
     transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #cinema-stage .hardware-phone {
     transform: translate3d(
-        calc(var(--px-x) * 0.3),
-        calc(var(--px-y) * 0.3 + var(--stage-depth-y) * -0.16),
+        calc(var(--px-x) * 16px),
+        calc(var(--px-y) * 12px + var(--stage-depth-y) * -0.28),
         20px
-    );
+    ) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
     will-change: transform;
     transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .m3-card {
     transform: translate3d(
-        calc(var(--px-x) * 0.18),
-        calc(var(--px-y) * 0.18 + var(--card-scroll-y) * -0.1),
+        calc(var(--px-x) * 16px),
+        calc(var(--px-y) * 12px + var(--card-scroll-y) * -0.18),
         12px
-    );
+    ) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
     will-change: transform;
     transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -80,8 +92,8 @@
 .m3-hero-live-badge,
 #hero [data-hero-badge] {
     transform: translate3d(
-        calc(var(--px-x) * 0.75),
-        calc(var(--px-y) * 0.75 + var(--hero-scroll-y) * -0.22),
+        calc(var(--px-x) * 34px),
+        calc(var(--px-y) * 26px + var(--hero-scroll-y) * -0.38),
         48px
     );
     will-change: transform;
@@ -90,8 +102,8 @@
 
 #hero .segmented-track {
     transform: translate3d(
-        calc(var(--px-x) * 0.65),
-        calc(var(--px-y) * 0.65 + var(--hero-scroll-y) * -0.18),
+        calc(var(--px-x) * 34px),
+        calc(var(--px-y) * 26px + var(--hero-scroll-y) * -0.38),
         42px
     );
     will-change: transform;
@@ -100,6 +112,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .m3-hero-wave,
+    .m3-wave-divider,
     .m3-blob-sky,
     .m3-blob-coral,
     #hero .hardware-phone,
