@@ -48,7 +48,9 @@ function initSpringInteractions({ animate, inView }) {
       heroWave,
       { transform: ['translateX(24px) scale(0.97)', 'translateX(0px) scale(1)'] },
       { duration: 0.75, easing: easeSettle }
-    );
+    ).finished.then(() => {
+      heroWave.style.transform = '';
+    });
   }
 
   const heroPhone = document.querySelector('#hero .hardware-phone');
@@ -57,7 +59,9 @@ function initSpringInteractions({ animate, inView }) {
       heroPhone,
       { transform: ['translateY(14px) scale(0.975)', 'translateY(0px) scale(1)'] },
       { duration: 0.65, easing: easeSettle }
-    );
+    ).finished.then(() => {
+      heroPhone.style.transform = '';
+    });
   }
 
   const heroBadge = document.querySelector('#hero .m3-hero-live-badge');
@@ -100,15 +104,10 @@ function initSpringInteractions({ animate, inView }) {
   });
 
   document.querySelectorAll('.m3-blob').forEach((blob, idx) => {
-    const offset = idx % 2 === 0 ? 1 : -1;
     animate(
       blob,
       {
-        transform: [
-          'translate3d(0px, 0px, 0px) scale(1)',
-          `translate3d(${offset * 8}px, -10px, 0px) scale(1.03)`,
-          'translate3d(0px, 0px, 0px) scale(1)',
-        ],
+        opacity: [0.85, 1, 0.85],
       },
       {
         duration: 7 + idx * 1.4,
