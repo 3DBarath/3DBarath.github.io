@@ -135,6 +135,7 @@ button:disabled{opacity:.55;cursor:default}
   .buddy svg{animation:breathe 4s ease-in-out infinite}
   .buddy:is(:hover,:focus-visible) svg{animation:wobble .65s ease-in-out}
   .flower .peek{animation:peek 12s ease-in-out infinite}
+  .showcase:has(.phone:hover) .peek,
   .flower:is(:hover,:focus-visible) .peek{animation:none}
   .eyes{transform-origin:center;transform-box:fill-box;animation:blink 9s infinite}
   .gaze{transition:translate .14s ease-out}
