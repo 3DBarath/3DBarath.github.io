@@ -4,18 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barath B - Android and Systems Engineer</title>
+    <title>Barath B - Android Developer</title>
     <meta name="description"
-        content="Barath B - Android and Systems Engineer. Creator of GCES Hostel (1,200+ DAU), ConnectLnx (KMP multi-socket transfer), Smart Expense Tracker, and Aztrox Release CLI.">
-    <meta property="og:title" content="Barath B - Android and Systems Engineer">
+        content="Barath B - Android Developer. Creator of GCES Hostel (1,200+ DAU), ConnectLnx (KMP multi-socket transfer), Smart Expense Tracker, and Aztrox Release CLI.">
+    <meta property="og:title" content="Barath B - Android Developer">
     <meta property="og:description"
-        content="Android apps, multi-socket Kotlin Multiplatform utilities, distributed PostgreSQL backends, and AI research.">
+        content="Android apps built with Kotlin and Jetpack Compose, used by over 1,200 students daily.">
     <meta property="og:url" content="https://3dbarath.github.io/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://3dbarath.github.io/">
 
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="./styles.css">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
@@ -31,7 +31,7 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Barath B",
-      "jobTitle": "Android and Systems Engineer",
+      "jobTitle": "Android Developer",
       "url": "https://3dbarath.github.io/",
       "sameAs": [
         "https://github.com/3DBarath",
@@ -46,870 +46,72 @@
         "addressLocality": "Trichy",
         "addressCountry": "India"
       },
-      "description": "Android and Systems Engineer building production mobile apps, cross-platform Kotlin engines, distributed backends, and AI research."
+      "description": "Android Developer building production mobile apps, cross-platform Kotlin engines, distributed backends, and AI research."
     }
     </script>
 </head>
 
-<body>
-
-    <div id="stage-loader" aria-hidden="true">
-        <div class="loader-mark">
-            <svg class="loader-pulse" viewBox="0 0 32 32" fill="none">
-                <path d="M16.8 3.2C22.9 3.2 28.4 7.7 28.8 14.1C29.2 20.6 24.4 27.6 17.6 28.6C10.9 29.6 4.1 24.8 3.3 18.1C2.5 11.4 8.7 3.2 16.8 3.2Z" fill="#82B74B" />
-                <circle cx="19.5" cy="12.5" r="2.2" fill="#FAF8F2" />
-            </svg>
-            <span>Barath B</span>
-        </div>
-    </div>
-
-    <header id="site-header" inert>
-        <a id="brand-home" href="#top" class="brand-anchor" aria-label="Return to top">
-            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <path d="M16.8 3.2C22.9 3.2 28.4 7.7 28.8 14.1C29.2 20.6 24.4 27.6 17.6 28.6C10.9 29.6 4.1 24.8 3.3 18.1C2.5 11.4 8.7 3.2 16.8 3.2Z" fill="#82B74B" />
-                <circle cx="19.5" cy="12.5" r="2.2" fill="#FAF8F2" />
-            </svg>
-            <span>Barath B</span>
-        </a>
-
-        <div class="header-actions">
-            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="m3-pill-btn m3-pill-outline">
-                <span>Resume</span>
-                <span class="m3-pill-arrow" aria-hidden="true">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-                    </svg>
-                </span>
-            </a>
-            <button type="button" data-dialog="contact-dialog" class="m3-pill-btn m3-pill-sage">
-                <span>Contact</span>
-                <span class="m3-pill-arrow" aria-hidden="true">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                    </svg>
-                </span>
-            </button>
-        </div>
-    </header>
-
-    <main id="parallax-stage" aria-label="Barath B Interactive Portfolio">
-        <div class="stage-frame">
-
-            <!-- Scene 1: Opening Cover -->
-            <section id="scene-1" class="scene-group is-active" aria-label="Opening Cover">
-                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="s1-sky-tl" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#2F8FD8"/>
-                            <stop offset="100%" stop-color="#59B6F2"/>
-                        </linearGradient>
-                        <linearGradient id="s1-sage-br" x1="100%" y1="100%" x2="0%" y2="0%">
-                            <stop offset="0%" stop-color="#6EA838"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="3840" height="2160" fill="#FAF8F2"/>
-                    <path d="M 0 0 L 1180 0 C 1020 380 620 760 0 920 Z" fill="url(#s1-sky-tl)"/>
-                    <path d="M 0 0 L 820 0 C 700 260 420 520 0 640 Z" fill="#A6DCFA" opacity="0.72"/>
-                    <path d="M 360.0 160.0 A 140.0 140.0 0 0 0 500.0 300.0 A 140.0 140.0 0 0 0 360.0 440.0 A 140.0 140.0 0 0 0 220.0 300.0 A 140.0 140.0 0 0 0 360.0 160.0 Z" fill="#FAF8F2"/>
-                    <path d="M 3583.7 190.1 L 3602.7 269.1 L 3646.3 320.0 L 3602.7 370.9 L 3583.7 449.9 L 3510.9 415.7 L 3480.0 448.0 L 3449.1 415.7 L 3376.3 449.9 L 3357.3 370.9 L 3313.7 320.0 L 3357.3 269.1 L 3376.3 190.1 L 3449.1 224.3 L 3480.0 192.0 L 3510.9 224.3 Z" fill="#E8A618"/>
-                    <circle cx="3480" cy="320" r="62" fill="#FCE38A"/>
-                    <path d="M 3840 2160 L 2520 2160 C 2700 1700 3180 1320 3840 1160 Z" fill="url(#s1-sage-br)"/>
-                    <path d="M 3840 2160 L 2960 2160 C 3100 1840 3420 1560 3840 1440 Z" fill="#C5E6A0" opacity="0.72"/>
-                    <rect x="3300" y="1700" width="240" height="240" rx="64" fill="#F7CE46" transform="rotate(45 3420 1820)"/>
-                </svg>
-                <img class="layer-img z-mid" src="assets/layers/s1-mid-3840.webp" alt="">
-                <div id="cover-title-layer" class="cover-title-layer">
-                    <h1 class="cover-title">BARATH B</h1>
-                    <p class="cover-subtitle">Android and Systems Engineer</p>
-                    <div class="cover-metrics" aria-label="Production highlights">
-                        <div class="cover-stat"><strong>1,200+</strong><span>DAU Hostel App</span></div>
-                        <div class="cover-stat"><strong>5× TCP</strong><span>Java NIO Engine</span></div>
-                        <div class="cover-stat"><strong>9 Apps</strong><span>aztrox-release</span></div>
-                        <div class="cover-stat"><strong>37.7%</strong><span>XSum Oracle</span></div>
-                    </div>
-                </div>
-                <img class="layer-img z-near" src="assets/layers/s1-near-3840.webp" alt="">
-            </section>
-
-            <!-- Transition 1: Sage Column Wipe -->
-            <div id="transition-1" class="transition-layer" aria-hidden="true">
-                <img class="layer-img" src="assets/layers/t1-column-3840.webp" alt="">
-            </div>
-
-            <!-- Scene Highlights: Production Load Overview -->
-            <section id="scene-highlights" class="scene-group" aria-label="Production Highlights">
-                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="sh-sage-arch" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#C5E6A0"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                        <linearGradient id="sh-amber-field" x1="100%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#E8A618"/>
-                            <stop offset="100%" stop-color="#FCE38A"/>
-                        </linearGradient>
-                        <linearGradient id="sh-sage-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#6EA838"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                        <linearGradient id="sh-sky-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#2F8FD8"/>
-                            <stop offset="100%" stop-color="#59B6F2"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="3840" height="2160" fill="#FAF8F2"/>
-                    <path d="M 0 220 L 220 220 C 360 220 420 340 420 520 L 420 1620 C 420 1760 320 1860 180 1860 L 0 1860 Z" fill="url(#sh-sage-arch)"/>
-                    <circle cx="220" cy="520" r="120" fill="#6EA838"/>
-                    <path d="M 3840 0 L 3120 0 C 3180 380 3460 660 3840 720 Z" fill="url(#sh-amber-field)"/>
-                    <path d="M 3520.0 190.0 A 130.0 130.0 0 0 0 3650.0 320.0 A 130.0 130.0 0 0 0 3520.0 450.0 A 130.0 130.0 0 0 0 3390.0 320.0 A 130.0 130.0 0 0 0 3520.0 190.0 Z" fill="#2F8FD8"/>
-                    <path d="M 0 1860 C 960 1780 1680 1940 2640 1840 C 3200 1780 3560 1840 3840 1880 L 3840 2160 L 0 2160 Z" fill="url(#sh-sage-wave)"/>
-                    <path d="M 0 1980 C 960 1920 1720 2050 2680 1970 C 3240 1920 3580 1970 3840 2000 L 3840 2160 L 0 2160 Z" fill="url(#sh-sky-wave)" opacity="0.88"/>
-                    <rect x="630" y="1952" width="180" height="56" rx="28" fill="#FAF8F2"/>
-                </svg>
-                <img class="layer-img z-near" src="assets/layers/s1-near-3840.webp" alt="">
-            </section>
-
-            <!-- Scene 2: GCES Hostel -->
-            <section id="scene-2" class="scene-group" aria-label="GCES Hostel">
-                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="s2-sage-arch" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#C5E6A0"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                        <linearGradient id="s2-amber-wave" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#E8A618"/>
-                            <stop offset="100%" stop-color="#F7CE46"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="3840" height="2160" fill="#FAF8F2"/>
-                    <path d="M 2120 2160 L 2120 760 C 2120 420 2400 220 2780 220 L 3840 220 L 3840 2160 Z" fill="url(#s2-sage-arch)"/>
-                    <path d="M 3840 2160 L 2600 2160 C 2760 1760 3220 1440 3840 1320 Z" fill="url(#s2-amber-wave)"/>
-                    <circle cx="3440" cy="1780" r="130" fill="#FAF8F2"/>
-                    <rect x="3420" y="320" width="200" height="200" rx="52" fill="#2F8FD8" transform="rotate(45 3520 420)"/>
-                    <path d="M 0 2160 L 0 1720 C 280 1740 500 1920 560 2160 Z" fill="#FCE38A"/>
-                    <rect x="165" y="1954" width="150" height="52" rx="26" fill="#6EA838"/>
-                </svg>
-                <div class="z-mid-stage z-mid">
-                    <div class="phone-carousel phone-carousel--right phone-frame-swap" data-carousel="hostel">
-                        <div class="parallax-phone parallax-phone--single">
-                            <img class="swap-screen is-active" src="assets/hostelapp/hostel_1.jpg" alt="GCES Hostel home dashboard">
-                            <img class="swap-screen" src="assets/hostelapp/hostel_3.jpg" alt="GCES Hostel attendance and meal planner">
-                            <img class="swap-screen" src="assets/hostelapp/hostel_4.jpg" alt="GCES Hostel weekly mess menu">
-                            <img class="swap-screen" src="assets/hostelapp/hostel_6.jpg" alt="GCES Hostel kitchen demand stats">
-                        </div>
-                    </div>
-                </div>
-                <img class="layer-img z-near" src="assets/layers/s2-near-3840.webp" alt="">
-            </section>
-
-            <!-- Transition 2: Amber Horizontal Band -->
-            <div id="transition-2" class="transition-layer" aria-hidden="true">
-                <img class="layer-img" src="assets/layers/t2-beam-3840.webp" alt="">
-            </div>
-
-            <!-- Scene 3: ConnectLnx -->
-            <section id="scene-3" class="scene-group" aria-label="ConnectLnx">
-                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <defs>
-                        <radialGradient id="s3-sky-radial" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#A6DCFA"/>
-                            <stop offset="100%" stop-color="#59B6F2" stop-opacity="0.35"/>
-                        </radialGradient>
-                        <linearGradient id="s3-sand-accent" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#E8E0CE"/>
-                            <stop offset="100%" stop-color="#FAF8F2"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="3840" height="2160" fill="#FAF8F2"/>
-                    <circle cx="2940" cy="1080" r="660" fill="url(#s3-sky-radial)"/>
-                    <circle cx="2940" cy="1080" r="520" fill="none" stroke="#6EA838" stroke-width="52"/>
-                    <circle cx="2940" cy="1080" r="370" fill="none" stroke="#2F8FD8" stroke-width="40"/>
-                    <circle cx="2572" cy="712" r="28" fill="#E8A618"/>
-                    <path d="M 0 2160 L 0 1720 C 280 1740 500 1920 560 2160 Z" fill="url(#s3-sand-accent)"/>
-                    <rect x="165" y="1954" width="150" height="52" rx="26" fill="#2F8FD8"/>
-                </svg>
-                <div class="z-mid-stage z-mid">
-                    <div class="phone-carousel phone-carousel--right" data-carousel="connectlnx">
-                        <div class="parallax-phone" data-phone-slot="0"><img src="assets/connectlnx/connectlnx_send.jpg" alt="ConnectLnx send files screen"></div>
-                        <div class="parallax-phone" data-phone-slot="1"><img src="assets/connectlnx/connectlnx_receive.jpg" alt="ConnectLnx receive files screen"></div>
-                        <div class="carousel-pills" aria-hidden="true">
-                            <span class="carousel-pill is-active">Send</span>
-                            <span class="carousel-pill">Receive</span>
-                        </div>
-                    </div>
-                </div>
-                <img class="layer-img z-near" src="assets/layers/s3-near-3840.webp" alt="">
-            </section>
-
-            <!-- Transition 3: Parting Ivory/Sage Panels -->
-            <div id="transition-3" class="transition-layer" aria-hidden="true">
-                <img class="layer-img door-left" src="assets/layers/t3-doors-left-3840.webp" alt="">
-                <img class="layer-img door-right" src="assets/layers/t3-doors-right-3840.webp" alt="">
-            </div>
-
-            <!-- Scene 4: Smart Expense Tracker -->
-            <section id="scene-4" class="scene-group" aria-label="Smart Expense Tracker">
-                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="s4-sky-arch" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#A6DCFA"/>
-                            <stop offset="100%" stop-color="#59B6F2"/>
-                        </linearGradient>
-                        <linearGradient id="s4-sky-wave" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#2F8FD8"/>
-                            <stop offset="100%" stop-color="#59B6F2"/>
-                        </linearGradient>
-                        <linearGradient id="s4-sage-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#6EA838"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                        <linearGradient id="s4-amber-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#E8A618"/>
-                            <stop offset="100%" stop-color="#F7CE46"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="3840" height="2160" fill="#FAF8F2"/>
-                    <path d="M 0 220 L 1080 220 C 1440 220 1700 440 1700 780 L 1700 2160 L 0 2160 Z" fill="url(#s4-sky-arch)"/>
-                    <path d="M 0 2160 L 0 1320 C 580 1440 1040 1760 1200 2160 Z" fill="url(#s4-sky-wave)"/>
-                    <circle cx="380" cy="1800" r="130" fill="#E8A618"/>
-                    <path d="M 340.0 220.0 A 120.0 120.0 0 0 0 460.0 340.0 A 120.0 120.0 0 0 0 340.0 460.0 A 120.0 120.0 0 0 0 220.0 340.0 A 120.0 120.0 0 0 0 340.0 220.0 Z" fill="#2F8FD8"/>
-                    <path d="M 3840 2160 L 2680 2160 C 2860 1840 3300 1660 3840 1640 Z" fill="url(#s4-sage-wave)"/>
-                    <path d="M 3840 2160 L 3080 2160 C 3220 1940 3500 1820 3840 1800 Z" fill="url(#s4-amber-wave)" opacity="0.88"/>
-                    <rect x="3380" y="1840" width="160" height="160" rx="44" fill="#FAF8F2" transform="rotate(45 3460 1920)"/>
-                </svg>
-                <div class="z-mid-stage z-mid">
-                    <div class="phone-carousel phone-carousel--left" data-carousel="expense">
-                        <div class="parallax-phone" data-phone-slot="0"><img src="assets/smartexpense/expense_1.jpg" alt="Smart Expense Tracker ledger"></div>
-                        <div class="parallax-phone" data-phone-slot="1"><img src="assets/smartexpense/expense_3.jpg" alt="Smart Expense Tracker Compose Canvas charts"></div>
-                        <div class="parallax-phone" data-phone-slot="2"><img src="assets/smartexpense/expense_4.jpg" alt="Smart Expense Tracker category rings"></div>
-                    </div>
-                </div>
-                <img class="layer-img z-near" src="assets/layers/s4-near-3840.webp" alt="">
-            </section>
-
-            <!-- Scene 5: Aztrox Release CLI -->
-            <section id="scene-5" class="scene-group" aria-label="Aztrox Release CLI">
-                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="s7-amber-stadium" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FCE38A"/>
-                            <stop offset="100%" stop-color="#F7CE46"/>
-                        </linearGradient>
-                        <linearGradient id="s7-sky-corner" x1="100%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#2F8FD8"/>
-                            <stop offset="100%" stop-color="#59B6F2"/>
-                        </linearGradient>
-                        <linearGradient id="s7-sage-corner" x1="100%" y1="100%" x2="0%" y2="0%">
-                            <stop offset="0%" stop-color="#6EA838"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="3840" height="2160" fill="#FAF8F2"/>
-                    <rect x="2160" y="340" width="1460" height="1480" rx="220" fill="url(#s7-amber-stadium)"/>
-                    <path d="M 3840 0 L 3260 0 C 3300 320 3540 540 3840 580 Z" fill="url(#s7-sky-corner)"/>
-                    <path d="M 3840 2160 L 2640 2160 C 2840 1860 3300 1680 3840 1680 Z" fill="url(#s7-sage-corner)"/>
-                    <path d="M 3480.0 1785.0 A 115.0 115.0 0 0 0 3595.0 1900.0 A 115.0 115.0 0 0 0 3480.0 2015.0 A 115.0 115.0 0 0 0 3365.0 1900.0 A 115.0 115.0 0 0 0 3480.0 1785.0 Z" fill="#FAF8F2"/>
-                    <path d="M 0 2160 L 0 1720 C 280 1740 500 1920 560 2160 Z" fill="#E8E0CE"/>
-                    <rect x="165" y="1954" width="150" height="52" rx="26" fill="#E8A618"/>
-                </svg>
-                <div class="z-mid-stage z-mid">
-                    <div class="aztrox-stage" aria-hidden="true">
-                        <div class="aztrox-term-head">
-                            <span>aztrox-release v5.3</span>
-                            <span>SQLite · LIFO Trap</span>
-                        </div>
-                        <div class="aztrox-term-line"><span>[1/4] Keystore &amp; versionCode</span><strong>OK</strong></div>
-                        <div class="aztrox-term-line"><span>[2/4] Fastlane Play Store</span><strong>SHIPPED</strong></div>
-                        <div class="aztrox-term-line"><span>[3/4] Arch AUR + Firebase</span><strong>SYNCED</strong></div>
-                        <div class="aztrox-term-line"><span>[4/4] Telegram R8 APK QA</span><strong>SENT</strong></div>
-                    </div>
-                </div>
-                <img class="layer-img z-near" src="assets/layers/s7-near-3840.webp" alt="">
-            </section>
-
-            <!-- Transition 4: M3 Rounded Aperture -->
-            <div id="transition-4" class="transition-layer" aria-hidden="true">
-                <img class="layer-img" src="assets/layers/t4-aperture-3840.webp" alt="">
-            </div>
-
-            <!-- Scene 6: Two-Player Games & Stockfish -->
-            <section id="scene-6" class="scene-group" aria-label="Two-Player Games and Stockfish Interop">
-                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="s8-sky-stadium" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#A6DCFA"/>
-                            <stop offset="100%" stop-color="#59B6F2"/>
-                        </linearGradient>
-                        <linearGradient id="s8-sage-corner" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#6EA838"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                        <linearGradient id="s8-amber-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#E8A618"/>
-                            <stop offset="100%" stop-color="#F7CE46"/>
-                        </linearGradient>
-                        <linearGradient id="s8-sky-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#2F8FD8"/>
-                            <stop offset="100%" stop-color="#59B6F2"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="3840" height="2160" fill="#FAF8F2"/>
-                    <rect x="220" y="340" width="1480" height="1480" rx="220" fill="url(#s8-sky-stadium)"/>
-                    <path d="M 0 0 L 620 0 C 560 340 320 560 0 620 Z" fill="url(#s8-sage-corner)"/>
-                    <circle cx="280" cy="280" r="100" fill="#FAF8F2"/>
-                    <path d="M 3840 2160 L 2680 2160 C 2860 1860 3300 1700 3840 1700 Z" fill="url(#s8-amber-wave)"/>
-                    <path d="M 3840 2160 L 3100 2160 C 3240 1960 3520 1860 3840 1860 Z" fill="url(#s8-sky-wave)" opacity="0.88"/>
-                </svg>
-                <div class="z-mid-stage z-mid">
-                    <div class="chess-stage" aria-hidden="true">
-                        <div class="chess-board-grid">
-                            <div class="chess-sq chess-sq--light">R</div>
-                            <div class="chess-sq chess-sq--dark">N</div>
-                            <div class="chess-sq chess-sq--light">B</div>
-                            <div class="chess-sq chess-sq--dark">Q</div>
-                            <div class="chess-sq chess-sq--dark">P</div>
-                            <div class="chess-sq chess-sq--active">K</div>
-                            <div class="chess-sq chess-sq--dark">P</div>
-                            <div class="chess-sq chess-sq--light">R</div>
-                            <div class="chess-sq chess-sq--light"></div>
-                            <div class="chess-sq chess-sq--dark"></div>
-                            <div class="chess-sq chess-sq--light">N</div>
-                            <div class="chess-sq chess-sq--dark"></div>
-                        </div>
-                        <div class="chess-telemetry">
-                            <span>UCI Worker · Depth 18</span>
-                            <strong>60fps Lock</strong>
-                        </div>
-                    </div>
-                </div>
-                <img class="layer-img z-near" src="assets/layers/s8-near-3840.webp" alt="">
-            </section>
-
-            <!-- Scene 7: Thinkster Math QA & XSum Research -->
-            <section id="scene-7" class="scene-group" aria-label="Thinkster Math QA and XSum Research">
-                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="s5-sage-stadium" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#C5E6A0"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                        <linearGradient id="s5-sage-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#6EA838"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                        <linearGradient id="s5-amber-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#E8A618"/>
-                            <stop offset="100%" stop-color="#F7CE46"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="3840" height="2160" fill="#FAF8F2"/>
-                    <rect x="2160" y="340" width="1460" height="1420" rx="220" fill="url(#s5-sage-stadium)"/>
-                    <circle cx="3520" cy="320" r="120" fill="#2F8FD8"/>
-                    <path d="M 0 1840 C 960 1760 1720 1920 2680 1820 C 3240 1760 3580 1820 3840 1860 L 3840 2160 L 0 2160 Z" fill="url(#s5-sage-wave)"/>
-                    <path d="M 0 1970 C 960 1910 1740 2040 2700 1960 C 3260 1910 3580 1960 3840 1990 L 3840 2160 L 0 2160 Z" fill="url(#s5-amber-wave)" opacity="0.88"/>
-                    <rect x="550" y="1952" width="180" height="56" rx="28" fill="#FAF8F2"/>
-                </svg>
-                <div class="z-mid-stage z-mid">
-                    <div class="research-stage" aria-hidden="true">
-                        <div class="research-stage-head">
-                            <span>XSum Layer Saturation (L1 - L16)</span>
-                            <strong>37.7% Oracle</strong>
-                        </div>
-                        <div class="research-bars">
-                            <div class="research-bar" style="height: 92%"></div>
-                            <div class="research-bar" style="height: 84%"></div>
-                            <div class="research-bar" style="height: 76%"></div>
-                            <div class="research-bar" style="height: 68%"></div>
-                            <div class="research-bar" style="height: 58%"></div>
-                            <div class="research-bar research-bar--pruned" style="height: 44%"></div>
-                            <div class="research-bar research-bar--pruned" style="height: 36%"></div>
-                            <div class="research-bar research-bar--pruned" style="height: 30%"></div>
-                        </div>
-                        <div class="research-stage-foot">
-                            <span>Vision LLM Visual QA</span>
-                            <span>0.20 ROUGE-L Delta</span>
-                        </div>
-                    </div>
-                </div>
-                <img class="layer-img z-near" src="assets/layers/s5-near-3840.webp" alt="">
-            </section>
-
-            <!-- Scene 8: Finale & Stack -->
-            <section id="scene-8" class="scene-group" aria-label="Finale and Full Stack">
-                <svg class="layer-img z-scene" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="s6-sage-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#6EA838"/>
-                            <stop offset="100%" stop-color="#8FC659"/>
-                        </linearGradient>
-                        <linearGradient id="s6-amber-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#E8A618"/>
-                            <stop offset="100%" stop-color="#F7CE46"/>
-                        </linearGradient>
-                        <linearGradient id="s6-sky-wave" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#2F8FD8"/>
-                            <stop offset="100%" stop-color="#59B6F2"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="3840" height="2160" fill="#FAF8F2"/>
-                    <circle cx="340" cy="320" r="145" fill="#2F8FD8"/>
-                    <circle cx="340" cy="320" r="58" fill="#A6DCFA"/>
-                    <path d="M 3500.0 150.0 A 170.0 170.0 0 0 0 3670.0 320.0 A 170.0 170.0 0 0 0 3500.0 490.0 A 170.0 170.0 0 0 0 3330.0 320.0 A 170.0 170.0 0 0 0 3500.0 150.0 Z" fill="#E8A618"/>
-                    <path d="M 0 1740 C 880 1660 1680 1820 2640 1720 C 3200 1660 3560 1720 3840 1760 L 3840 2160 L 0 2160 Z" fill="url(#s6-sage-wave)"/>
-                    <path d="M 0 1850 C 900 1770 1700 1930 2660 1830 C 3220 1770 3560 1830 3840 1870 L 3840 2160 L 0 2160 Z" fill="url(#s6-amber-wave)" opacity="0.88"/>
-                    <path d="M 0 1960 C 920 1880 1720 2040 2680 1940 C 3240 1880 3580 1940 3840 1980 L 3840 2160 L 0 2160 Z" fill="#E8E0CE"/>
-                    <path d="M 0 2060 C 940 1990 1740 2120 2700 2040 C 3260 1990 3580 2040 3840 2070 L 3840 2160 L 0 2160 Z" fill="url(#s6-sky-wave)"/>
-                </svg>
-                <img class="layer-img z-near" src="assets/layers/s6-near-3840.webp" alt="">
-            </section>
-
-        </div>
-
-        <!-- Copy Beats Overlay -->
-        <div id="copy-layer">
-
-            <article id="beat-highlights" class="story-beat beat-center-top">
-                <span class="beat-kicker">2024 - 2026 · Production Systems</span>
-                <h2 class="beat-headline">Built for daily production load.</h2>
-                <p class="beat-body">
-                    Multi-module Kotlin apps, NIO networking, release automation, and AI research shipped for real users.
-                </p>
-                <div class="highlights-grid">
-                    <div class="highlight-card highlight-card--sage">
-                        <strong>GCES Hostel · 1,200+ DAU</strong>
-                        <span>Live on Google Play with Spring Boot &amp; PostgreSQL attendance and mess forecasting.</span>
-                    </div>
-                    <div class="highlight-card highlight-card--sky">
-                        <strong>5× TCP NIO · ConnectLnx</strong>
-                        <span>Parallel LAN transfer engine across Android, Linux, and Windows with SHA-256 framing.</span>
-                    </div>
-                    <div class="highlight-card highlight-card--amber">
-                        <strong>37.7% Depth · XSum Research</strong>
-                        <span>Oracle layerwise redundancy ceiling measured on XSum with entity-saturation early exit.</span>
-                    </div>
-                    <div class="highlight-card highlight-card--coral">
-                        <strong>9 Products · aztrox-release CLI</strong>
-                        <span>Bash 5.3 pipeline shipping across Fastlane, AUR, Firebase, and Render with LIFO rollbacks.</span>
-                    </div>
-                </div>
-            </article>
-
-            <article id="beat-2a" class="story-beat beat-left-top">
-                <span class="beat-kicker">01 · GCES Hostel · Google Play</span>
-                <h2 class="beat-headline">1,200 daily users off paper mess registers.</h2>
-                <p class="beat-body">
-                    Kotlin Android client and Spring Boot backend for attendance, daily menus, outpasses, and kitchen demand forecasts.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Modules</span><strong>:app, :common, :server</strong></div>
-                    <div class="beat-spec-row"><span>Adoption</span><strong>1,200+ DAU live on Google Play</strong></div>
-                </div>
-                <div class="beat-actions">
-                    <a href="gceshostel/" class="m3-pill-btn m3-pill-sage">
-                        <span>Open Case Study</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.barath.gceshostel" target="_blank" rel="noopener noreferrer" class="m3-pill-btn m3-pill-outline">
-                        <span>Play Store</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-            </article>
-
-            <article id="beat-2b" class="story-beat beat-left-top">
-                <span class="beat-kicker">01.2 · Concurrency &amp; Live Menu Sync</span>
-                <h2 class="beat-headline">Atomic midnight rollovers under meal rush.</h2>
-                <p class="beat-body">
-                    00:00 IST resets lock via ShedLock JDBC while Bucket4j absorbs meal-window spikes, and warden menu edits sync via offline Room cache with zero app updates.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Concurrency</span><strong>ShedLock 00:00 IST · Bucket4j &lt;100ms</strong></div>
-                    <div class="beat-spec-row"><span>Forecasting</span><strong>PostgreSQL Views · Offline Room Cache</strong></div>
-                </div>
-                <div class="beat-actions">
-                    <a href="gceshostel/" class="m3-pill-btn m3-pill-sage">
-                        <span>Read System Design</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-            </article>
-
-            <article id="beat-3a" class="story-beat beat-left-top">
-                <span class="beat-kicker">02 · ConnectLnx · Kotlin Multiplatform</span>
-                <h2 class="beat-headline">Zero-cloud LAN transfer over 5 NIO sockets.</h2>
-                <p class="beat-body">
-                    Multi-gigabyte transfers across Arch Linux, Windows, and Android at full Wi-Fi speed with mDNS discovery and ML Kit QR fallback.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Pairing</span><strong>mDNS Discovery + ML Kit QR</strong></div>
-                    <div class="beat-spec-row"><span>Targets</span><strong>Shared KMP Core: Android, Linux, Windows</strong></div>
-                </div>
-                <div class="beat-actions">
-                    <a href="connectlnx/" class="m3-pill-btn m3-pill-sage">
-                        <span>Inspect Architecture</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-            </article>
-
-            <article id="beat-3b" class="story-beat beat-left-top">
-                <span class="beat-kicker">02.2 · Binary Framing &amp; 5× NIO</span>
-                <h2 class="beat-headline">32-byte SHA-256 framing &amp; parallel TCP striping.</h2>
-                <p class="beat-body">
-                    Compact binary control frames negotiate filenames, byte offsets, and SHA-256 checksums before striping chunks across 5 non-blocking Java NIO channels.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Wire Format</span><strong>Fixed 32-Byte Header · SHA-256</strong></div>
-                    <div class="beat-spec-row"><span>Transport</span><strong>5 Concurrent Java NIO Channels</strong></div>
-                </div>
-                <div class="beat-actions">
-                    <a href="connectlnx/" class="m3-pill-btn m3-pill-sage">
-                        <span>View Protocol Spec</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-            </article>
-
-            <article id="beat-4a" class="story-beat beat-right-top">
-                <span class="beat-kicker">04 · Smart Expense Tracker · Room</span>
-                <h2 class="beat-headline">Local-first finance, zero servers.</h2>
-                <p class="beat-body">
-                    SQLite + Room Flow ledger with biometric lock, multi-currency history, and zero cloud dependency for complete on-device privacy.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Storage</span><strong>100% On-Device Room + Kotlin Flow</strong></div>
-                    <div class="beat-spec-row"><span>Security</span><strong>Biometric Prompt · Local Backup</strong></div>
-                </div>
-                <div class="beat-actions">
-                    <a href="smart-expense-tracker/" class="m3-pill-btn m3-pill-sage">
-                        <span>11-Screen Walkthrough</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-            </article>
-
-            <article id="beat-4b" class="story-beat beat-right-top">
-                <span class="beat-kicker">04.2 · Compose Canvas &amp; Guardrails</span>
-                <h2 class="beat-headline">60fps Compose Canvas analytics &amp; budget caps.</h2>
-                <p class="beat-body">
-                    Bar graphs, net-worth curves, and category rings drawn natively on Compose Canvas with scrub touch, paired with deterministic WorkManager budget alerts.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Rendering</span><strong>60fps Custom Compose Canvas</strong></div>
-                    <div class="beat-spec-row"><span>Alerts</span><strong>WorkManager Category Thresholds</strong></div>
-                </div>
-                <div class="beat-actions">
-                    <a href="smart-expense-tracker/" class="m3-pill-btn m3-pill-sage">
-                        <span>Explore Canvas Charts</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-            </article>
-
-            <article id="beat-5a" class="story-beat beat-left-top">
-                <span class="beat-kicker">03 · aztrox-release · Bash 5.3</span>
-                <h2 class="beat-headline">One Bash 5.3 CLI shipping 9 products.</h2>
-                <p class="beat-body">
-                    Unifies 9 app release pipelines behind shared lib/ drivers (android.sh, playstore.sh), SQLite state tracking, and an interactive terminal TUI.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Core</span><strong>Shared lib/ Drivers · Bash 5.3</strong></div>
-                    <div class="beat-spec-row"><span>Products</span><strong>GCESHostel, ConnectLnx, FreshOla, SMET</strong></div>
-                </div>
-                <div class="beat-actions">
-                    <button type="button" data-dialog="projects-dialog" class="m3-pill-btn m3-pill-sage">
-                        <span>Browse Products</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </button>
-                </div>
-            </article>
-
-            <article id="beat-5b" class="story-beat beat-left-top">
-                <span class="beat-kicker">03.2 · 4-Surface Fan-Out &amp; LIFO Safety</span>
-                <h2 class="beat-headline">LIFO rollbacks &amp; Telegram remote QA.</h2>
-                <p class="beat-body">
-                    Preflight checks verify keystores and versionCode limits before fanning out to Fastlane, AUR, Firebase, and Render—with LIFO exit traps and R8-shrunk Telegram APK drops.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Surfaces</span><strong>Fastlane · AUR · Firebase · Render</strong></div>
-                    <div class="beat-spec-row"><span>Safety</span><strong>LIFO Exit Trap · SQLite Checkpoints</strong></div>
-                </div>
-            </article>
-
-            <article id="beat-6" class="story-beat beat-right-top">
-                <span class="beat-kicker">05 · Godot &amp; C++ · Arcade Suite</span>
-                <h2 class="beat-headline">Non-blocking Stockfish search at 60fps.</h2>
-                <p class="beat-body">
-                    C++17 GDExtension binding Stockfish UCI natively into Godot on dedicated worker threads so deep search never stalls frame pacing, alongside local multiplayer arcade games.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Bindings</span><strong>C++17 GDExtension · UCI Protocol</strong></div>
-                    <div class="beat-spec-row"><span>Suite</span><strong>Chess Engine + Two-Player Games</strong></div>
-                </div>
-                <div class="beat-actions">
-                    <a href="two-player-games/" class="m3-pill-btn m3-pill-sage">
-                        <span>Open Arcade Suite</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </a>
-                    <a href="chessgame/" class="m3-pill-btn m3-pill-outline">
-                        <span>Chess Engine</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-            </article>
-
-            <article id="beat-7a" class="story-beat beat-left-top">
-                <span class="beat-kicker">Experience · Thinkster Math · May - Jun 2026</span>
-                <h2 class="beat-headline">Automated Visual QA Pipeline in Vision LLMs.</h2>
-                <p class="beat-body">
-                    AI Systems &amp; Automation Intern (Remote USA). Replaced manual curriculum QA with an unattended Selenium WebDriver, Multimodal Vision LLM, Flask, and MongoDB pipeline.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Capture</span><strong>Selenium WebDriver Curriculum Harness</strong></div>
-                    <div class="beat-spec-row"><span>Backend</span><strong>Thread-Safe Flask + MongoDB Queue</strong></div>
-                </div>
-            </article>
-
-            <article id="beat-7b" class="story-beat beat-left-top">
-                <span class="beat-kicker">Research · PyTorch · XSum Model Efficiency</span>
-                <h2 class="beat-headline">How deep does a next-concept model need to run?</h2>
-                <p class="beat-body">
-                    Measured 37.7% wasted upper-layer transformer depth on XSum and built an entity-saturation early-exit rule skipping 1 in 8 forward passes within 0.20 ROUGE-L delta.
-                </p>
-                <div class="beat-specs">
-                    <div class="beat-spec-row"><span>Oracle</span><strong>37.7% Redundant Upper-Layer Depth</strong></div>
-                    <div class="beat-spec-row"><span>Exit Gain</span><strong>1 in 8 Passes Skipped · 0.20 ROUGE-L</strong></div>
-                </div>
-                <div class="beat-actions">
-                    <a href="research/" class="m3-pill-btn m3-pill-outline">
-                        <span>Read Research Notes</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-            </article>
-
-            <article id="beat-stack" class="story-beat beat-center-top beat-stack-stage">
-                <span class="beat-kicker">Stack &amp; Education · B.E. CSE 2023-2027 · CGPA 7.6</span>
-                <h2 class="beat-headline">Core production tooling across mobile, backend, and AI.</h2>
-                <p class="beat-body">
-                    Government College of Engineering, Srirangam · Building multi-module Android apps, NIO utilities, Spring Boot services, and automated QA pipelines.
-                </p>
-                <div class="stack-index stack-index--wide" aria-label="Core technology stack">
-                    <div class="stack-group">
-                        <span>Mobile &amp; KMP</span>
-                        <strong>Kotlin · Jetpack Compose · KMP · Coroutines · Hilt · Room</strong>
-                    </div>
-                    <div class="stack-group">
-                        <span>Backend &amp; Net</span>
-                        <strong>Spring Boot · PostgreSQL · Docker · ShedLock · Bucket4j · Java NIO</strong>
-                    </div>
-                    <div class="stack-group">
-                        <span>AI &amp; Automation</span>
-                        <strong>Python · Selenium · Flask · MongoDB · PyTorch · Vision LLMs</strong>
-                    </div>
-                    <div class="stack-group">
-                        <span>Release &amp; Native</span>
-                        <strong>Bash 5.3 · SQLite · Fastlane · Arch AUR · C++17 GDExtension</strong>
-                    </div>
-                </div>
-            </article>
-
-            <article id="beat-8" class="story-beat beat-center-top beat-finale">
-                <span class="beat-kicker">Contact · Open to Engineering Roles</span>
-                <h2 class="beat-headline">Let's build systems that hold up under daily load.</h2>
-                <div class="finale-contact-strip" aria-label="Direct contact links">
-                    <a href="mailto:barathjack77@gmail.com">barathjack77@gmail.com</a>
-                    <span>+91 80159 31576</span>
-                    <a href="https://github.com/3dbarath" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://linkedin.com/in/barath-b-a1a7a828b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                </div>
-                <div class="beat-actions">
-                    <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="m3-pill-btn m3-pill-sage">
-                        <span>View Resume</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-                            </svg>
-                        </span>
-                    </a>
-                    <button type="button" data-dialog="projects-dialog" class="m3-pill-btn m3-pill-outline">
-                        <span>All Case Studies</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </button>
-                    <button type="button" data-dialog="contact-dialog" class="m3-pill-btn m3-pill-outline">
-                        <span>Get in Touch</span>
-                        <span class="m3-pill-arrow" aria-hidden="true">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </span>
-                    </button>
-                </div>
-            </article>
-
-        </div>
-    </main>
-
-    <div id="scroll-spacer" aria-hidden="true"></div>
-
-    <!-- Contact Dialog -->
-    <dialog id="contact-dialog" class="m3-dialog" aria-labelledby="contact-dialog-title">
-        <div class="dialog-header">
-            <h2 id="contact-dialog-title" class="dialog-title">Contact Barath B</h2>
-            <button type="button" class="dialog-close" aria-label="Close dialog">&times;</button>
-        </div>
-        <div class="dialog-body">
-            <p>Available for Android, Kotlin Multiplatform, and Systems Engineering roles. Reach out directly or inspect my repositories.</p>
-            <ul class="dialog-list">
-                <li>
-                    <a href="mailto:barathbalaji3@gmail.com" class="dialog-link-card">
-                        <div>
-                            <strong>Email</strong>
-                            <span class="dialog-link-meta">barathbalaji3@gmail.com</span>
-                        </div>
-                        <span>Open</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/3DBarath" target="_blank" rel="noopener noreferrer" class="dialog-link-card">
-                        <div>
-                            <strong>GitHub</strong>
-                            <span class="dialog-link-meta">github.com/3DBarath</span>
-                        </div>
-                        <span>Open</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.linkedin.com/in/3dbarath/" target="_blank" rel="noopener noreferrer" class="dialog-link-card">
-                        <div>
-                            <strong>LinkedIn</strong>
-                            <span class="dialog-link-meta">linkedin.com/in/3dbarath</span>
-                        </div>
-                        <span>Open</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="dialog-link-card">
-                        <div>
-                            <strong>Resume PDF</strong>
-                            <span class="dialog-link-meta">resume.pdf</span>
-                        </div>
-                        <span>Open</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </dialog>
-
-    <!-- All Case Studies Dialog -->
-    <dialog id="projects-dialog" class="m3-dialog" aria-labelledby="projects-dialog-title">
-        <div class="dialog-header">
-            <h2 id="projects-dialog-title" class="dialog-title">Case Studies and Research</h2>
-            <button type="button" class="dialog-close" aria-label="Close dialog">&times;</button>
-        </div>
-        <div class="dialog-body">
-            <p>Deep-dive engineering notes, architecture diagrams, and source repositories.</p>
-            <ul class="dialog-list">
-                <li>
-                    <a href="gceshostel/" class="dialog-link-card">
-                        <div>
-                            <strong>GCES Hostel</strong>
-                            <span class="dialog-link-meta">1,200+ DAU Android + Spring Boot / PostgreSQL</span>
-                        </div>
-                        <span>View</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="connectlnx/" class="dialog-link-card">
-                        <div>
-                            <strong>ConnectLnx</strong>
-                            <span class="dialog-link-meta">Kotlin Multiplatform 5-socket Java NIO LAN engine</span>
-                        </div>
-                        <span>View</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="smart-expense-tracker/" class="dialog-link-card">
-                        <div>
-                            <strong>Smart Expense Tracker</strong>
-                            <span class="dialog-link-meta">Room / Flow + 60fps Jetpack Compose Canvas</span>
-                        </div>
-                        <span>View</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="two-player-games/" class="dialog-link-card">
-                        <div>
-                            <strong>Two-Player Games and Stockfish Interop</strong>
-                            <span class="dialog-link-meta">C++ GDExtension bindings with 60fps non-blocking search</span>
-                        </div>
-                        <span>View</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="research/" class="dialog-link-card">
-                        <div>
-                            <strong>XSum Depth-Routing Research</strong>
-                            <span class="dialog-link-meta">Next-Concept LLM depth-routing (37.7% oracle ceiling)</span>
-                        </div>
-                        <span>View</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </dialog>
-
-    <script type="module" src="app.js?v=2"></script>
-</body>
-
-</html>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="bloom" d="M50 6 C53.202 -0.899 72.676 4.319 72.000 11.895 C78.223 7.521 92.479 21.777 88.105 28.000 C95.681 27.324 100.899 46.798 94.000 50.000 C100.899 53.202 95.681 72.676 88.105 72.000 C92.479 78.223 78.223 92.479 72.000 88.105 C72.676 95.681 53.202 100.899 50.000 94.000 C46.798 100.899 27.324 95.681 28.000 88.105 C21.777 92.479 7.521 78.223 11.895 72.000 C4.319 72.676 -0.899 53.202 6.000 50.000 C-0.899 46.798 4.319 27.324 11.895 28.000 C7.521 21.777 21.777 7.521 28.000 11.895 C27.324 4.319 46.798 -0.899 50.000 6.000Z"/>
+<path id="star" d="M50 0Q54 46 100 50Q54 54 50 100Q46 54 0 50Q46 46 50 0"/>
+</defs></svg>
+<header><nav>
+<a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom"/><circle cx="50" cy="50" r="15" fill="white"/></svg>Barath B</a>
+<a href="#apps">Apps</a><a href="#engineering">Engineering</a><a href="#about">About</a><a href="resume.pdf">Résumé ↗</a><a class="pill" href="#contact">Contact ↗</a>
+</nav></header>
+<main>
+<section class="hero">
+<div class="intro">
+<span class="available">Open to Android roles</span>
+<h1>Barath B<span>.</span></h1>
+<h2>Android Developer</h2>
+<p>I build Android apps people use every day, from a campus hostel app serving <strong>1,200+ daily users</strong> to a cross-platform file transfer tool.</p>
+<div class="actions"><a class="pill" href="#apps">Explore apps ↓</a><a class="outline" href="https://github.com/3dbarath">GitHub ↗</a></div>
+</div>
+<div class="showcase">
+<svg class="flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom"/></svg>
+<svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+<svg class="spark small" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+<div class="phone"><img id="preview" src="assets/hostelapp/hostel_1.jpg" alt="GCES Hostel dashboard"></div>
+<div class="dock" aria-label="Choose app preview" role="group">
+<button aria-pressed="true" aria-label="GCES Hostel"><svg viewBox="0 0 24 24"><path d="M3 21V8L12 2L21 8V21H15V14H9V21Z"/></svg></button>
+<button aria-pressed="false" aria-label="ConnectLnx"><svg viewBox="0 0 24 24"><path d="M2 6H15V2L22 8L15 13V10H2ZM22 18H9V22L2 16L9 11V14H22Z"/></svg></button>
+<button aria-pressed="false" aria-label="Smart Expense Tracker"><svg viewBox="0 0 24 24"><path d="M2 11H7V21H2ZM10 3H15V21H10ZM18 8H23V21H18Z"/></svg></button>
+</div>
+</div>
+</section>
+<div class="stats"><div><b>1,200+</b>daily hostel users</div><div><b>3 platforms</b>Android, Linux &amp; Windows</div><div><b>6 targets</b>in one release tool</div></div>
+<section id="apps" class="project">
+<article><small>01 / GCES Hostel</small><h2>From paper registers to 1,200 daily users.</h2>
+<p>Students can check the menu and confirm meals from their phones. The kitchen gets a headcount before it starts cooking.</p>
+<details><summary>How it handles midnight</summary><p>The Kotlin app talks to a Spring Boot backend. PostgreSQL transactions keep daily attendance changes together, so requests during rollover see a consistent record.</p></details>
+<div class="actions"><a class="pill" href="gceshostel/">Case study ↗</a><a href="https://play.google.com/store/apps/details?id=com.barath.gceshostel">Google Play ↗</a></div></article>
+<div class="stage hostel"><div class="phone"><img id="hostel" loading="lazy" src="assets/hostelapp/hostel_1.jpg" alt="Hostel dashboard"></div>
+<div class="tabs"><button aria-pressed="true">Home</button><button aria-pressed="false">Menu</button><button aria-pressed="false">Attendance</button></div></div>
+</section>
+<section id="transfer" class="project">
+<article><small>02 / ConnectLnx</small><h2>Share files without the cloud.</h2><p>Send files directly between Android, Linux and Windows devices on the same network. Nearby devices appear automatically, with QR pairing as a fallback.</p>
+<details><summary>Inside the transfer engine</summary><p>A shared Kotlin Multiplatform core divides files into chunks and streams them over up to five TCP connections. SHA-256 checks help catch corrupted data.</p></details>
+<div class="actions"><a class="pill" href="connectlnx/">Case study ↗</a><a href="https://github.com/3dbarath/ConnectLnx">Source ↗</a></div></article>
+<div class="stage blue"><div class="devices"><div class="phone"><img loading="lazy" src="assets/connectlnx/connectlnx_send.jpg" alt="ConnectLnx sender"></div><div class="lan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="desktop">Receiving file<progress aria-label="Transfer progress" max="100" value="0"></progress><output>0%</output></div></div><button id="replay">Replay transfer demo ↻</button></div>
+</section>
+<section id="expense" class="project">
+<article><small>03 / Smart Expense Tracker</small><h2>Your finances stay on your phone.</h2><p>Track spending, set monthly limits and see where the money goes. Try adding a sample expense to the budget.</p>
+<details><summary>Drawing charts in Compose</summary><p>Compose Canvas draws spending breakdowns from local records. The app can calculate totals and display trends offline.</p></details>
+<a class="pill" href="smart-expense-tracker/">Case study ↗</a></article>
+<div class="stage mint"><div class="budget"><button id="theme" aria-pressed="false">Dark mode</button><small>Sample budget</small><div class="ring"><output aria-live="polite"></output></div><progress aria-label="Budget used" max="5000"></progress><p></p><div class="categories"><button>Food</button><button>Travel</button><button>Other</button></div><button id="add">Add ₹100</button><button id="reset">Reset</button></div><img class="expenseShot" loading="lazy" src="assets/smartexpense/expense_4.jpg" alt="Smart Expense Tracker spending chart"></div>
+</section>
+<section id="engineering"><article><small>04 / Aztrox Release</small><h2>One CLI, six release targets.</h2><p>I built a Bash tool to ship three projects across Google Play, GitHub Releases, AUR, Render, Hugging Face Spaces and Firebase.</p><details><summary>What happens if a release fails?</summary><p>The CLI unwinds version changes and Git tags in reverse order. SQLite logs and HTML reports preserve the release history.</p></details></article>
+<div class="terminal"><small>Release pipeline / demo</small><ol><li>Check dependencies</li><li>Build Android bundle</li><li>Sign release</li><li>Distribute via Fastlane</li></ol><button id="run">Replay pipeline ↻</button></div></section>
+<section class="more"><h2>Games &amp; research</h2>
+<div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Games</button><button aria-pressed="false">Research</button></div>
+<div class="links"><a href="two-player-games/">Two-Player Games ↗<p>Local multiplayer on one phone</p></a><a href="chessgame/">Chess ↗<p>Stockfish search off the UI thread</p></a><a href="research/">XSum research ↗<p>Exploring depth in next-concept prediction</p></a></div></section>
+<section id="about"><article><small>About me / Trichy, India</small><h2>Hi, I’m Barath.</h2><p>I study computer science at Government College of Engineering, Srirangam. Building an app for my own campus took me from designing Android screens to running the services behind them.</p><p>At Thinkster Math, I automated worksheet checks with Selenium and language models. These days I’m exploring how much code Android and desktop apps can share with Kotlin.</p></article>
+<div class="skills"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom"/><path d="M33 36V46M60 36V46M31 58Q46 78 65 57" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+<h3>Android</h3>Kotlin · Jetpack Compose · Room · Hilt
+<h3>Architecture</h3>MVVM · Coroutines · Flow · Kotlin Multiplatform
+<h3>Backend &amp; releases</h3>Spring Boot · PostgreSQL · Bash · GitHub Actions</div></section>
+</main>
+<footer id="contact"><h2>Let’s build Android apps.</h2><a href="mailto:barathjack77@gmail.com">barathjack77@gmail.com ↗</a><div class="actions"><a href="resume.pdf">Résumé ↗</a><a href="https://github.com/3dbarath">GitHub ↗</a><a href="https://www.linkedin.com/in/3dbarath/">LinkedIn ↗</a><a href="#top">Top ↑</a></div></footer>
+<script type="module" src="./app.js"></script></body></html>
