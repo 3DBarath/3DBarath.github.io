@@ -46,22 +46,23 @@ function initSpringInteractions({ animate, inView }) {
   if (heroWave) {
     animate(
       heroWave,
-      { transform: ['translateX(24px) scale(0.97)', 'translateX(0px) scale(1)'] },
+      { opacity: [0, 1] },
       { duration: 0.75, easing: easeSettle }
-    ).finished.then(() => {
-      heroWave.style.transform = '';
-    });
+    );
   }
 
   const heroPhone = document.querySelector('#hero .hardware-phone');
   if (heroPhone) {
-    animate(
+    const phoneAnim = animate(
       heroPhone,
       { transform: ['translateY(14px) scale(0.975)', 'translateY(0px) scale(1)'] },
       { duration: 0.65, easing: easeSettle }
-    ).finished.then(() => {
-      heroPhone.style.transform = '';
-    });
+    );
+    if (phoneAnim && phoneAnim.finished && typeof phoneAnim.finished.then === 'function') {
+      phoneAnim.finished.then(() => {
+        heroPhone.style.transform = '';
+      });
+    }
   }
 
   const heroBadge = document.querySelector('#hero .m3-hero-live-badge');
