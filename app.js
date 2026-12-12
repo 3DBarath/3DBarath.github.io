@@ -15,7 +15,8 @@ function screen(image, path, label) {
 const showcase = $('.showcase')
 choices('.dock', (index, button) => {
   screen($('#preview'), ['hostelapp/hostel_1','connectlnx/connectlnx_send','smartexpense/expense_1'][index], button.getAttribute('aria-label'))
-  showcase.style.setProperty('--accent',['#b5ef81','#aed4ff','#d4bcff'][index])
+  showcase.style.setProperty('--accent',['#ffdc73','#aed4ff','#d4bcff'][index])
+  if (motion.matches) document.querySelector('.flower use').animate([{transform:'scale(1)'},{transform:'scale(.91,1.04) rotate(15deg)'},{transform:'scale(1) rotate(30deg)'}],{duration:560,easing:'ease-in-out'})
 })
 showcase.onpointermove = event => {
   if (!motion.matches || event.pointerType !== 'mouse') return
@@ -99,3 +100,29 @@ $('.intro .pill').onclick = event => {
     $('#apps').focus({preventScroll:true})
   }).finished.finally(() => { to.style.viewTransitionName = '' })
 }
+
+document.querySelectorAll('.buddy').forEach(buddy => {
+  const svg = buddy.querySelector('svg')
+  const gaze = buddy.querySelector('.gaze')
+  const area = buddy.closest('section')
+  area.addEventListener('pointermove', event => {
+    if (!motion.matches || event.pointerType !== 'mouse') return
+    const box = buddy.getBoundingClientRect()
+    const center = buddy.classList.contains('flower') ? .21 : .5
+    const dx = event.clientX - box.left - box.width * center
+    const dy = event.clientY - box.top - box.height * .42
+    const distance = Math.max(45, Math.hypot(dx, dy))
+    gaze.style.translate = 4*dx/distance+'px '+3*dy/distance+'px'
+  })
+  area.addEventListener('pointerleave', () => gaze.style.translate = '')
+  buddy.onclick = () => {
+    if (!motion.matches) return
+    svg.animate([
+      {transform:'none'},
+      {transform:'translateY(4%) scale(1.08,.86)',offset:.18},
+      {transform:'translateY(-7%) rotate(180deg)',offset:.53},
+      {transform:'translateY(2%) rotate(360deg) scale(1.04,.94)',offset:.89},
+      {transform:'rotate(360deg)'}
+    ], {duration:850,easing:'ease-in-out'})
+  }
+})

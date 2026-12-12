@@ -70,7 +70,20 @@
 <div class="actions"><a class="pill" href="#apps">Explore apps ↓</a><a class="outline" href="https://github.com/3dbarath">GitHub ↗</a></div>
 </div>
 <div class="showcase">
-<svg class="flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom"/></svg>
+<button class="buddy flower" aria-label="Make the flower dance">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <use href="#bloom"/>
+    <g class="peek">
+      <g class="face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5">
+        <g class="gaze">
+          <path class="eyes" d="M33 36V46M60 36V46"/>
+          <path class="squint" d="M27 43Q33 33 39 43M54 43Q60 33 66 43"/>
+        </g>
+        <path d="M31 58Q46 78 65 57"/>
+      </g>
+    </g>
+  </svg>
+</button>
 <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
 <svg class="spark small" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
 <div class="phone"><img id="preview" src="assets/hostelapp/hostel_1.jpg" alt="GCES Hostel dashboard"></div>
@@ -108,7 +121,20 @@
 <div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Games</button><button aria-pressed="false">Research</button></div>
 <div class="links"><a href="two-player-games/">Two-Player Games ↗<p>Local multiplayer on one phone</p></a><a href="chessgame/">Chess ↗<p>Stockfish search off the UI thread</p></a><a href="research/">XSum research ↗<p>Exploring depth in next-concept prediction</p></a></div></section>
 <section id="about"><article><small>About me / Trichy, India</small><h2>Hi, I’m Barath.</h2><p>I study computer science at Government College of Engineering, Srirangam. Building an app for my own campus took me from designing Android screens to running the services behind them.</p><p>At Thinkster Math, I automated worksheet checks with Selenium and language models. These days I’m exploring how much code Android and desktop apps can share with Kotlin.</p></article>
-<div class="skills"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom"/><path d="M33 36V46M60 36V46M31 58Q46 78 65 57" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+<div class="skills"><button class="buddy friend" aria-label="Make the flower dance">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <use href="#bloom"/>
+    <g class="peek">
+      <g class="face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5">
+        <g class="gaze">
+          <path class="eyes" d="M33 36V46M60 36V46"/>
+          <path class="squint" d="M27 43Q33 33 39 43M54 43Q60 33 66 43"/>
+        </g>
+        <path d="M31 58Q46 78 65 57"/>
+      </g>
+    </g>
+  </svg>
+</button>
 <h3>Android</h3>Kotlin · Jetpack Compose · Room · Hilt
 <h3>Architecture</h3>MVVM · Coroutines · Flow · Kotlin Multiplatform
 <h3>Backend &amp; releases</h3>Spring Boot · PostgreSQL · Bash · GitHub Actions</div></section>

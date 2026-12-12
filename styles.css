@@ -26,7 +26,7 @@ h2{font-size:clamp(40px,4.5vw,66px)}
 p{max-width:46ch;font-size:18px;line-height:1.7;color:#526056;margin:0 0 28px}
 strong{color:var(--ink)}
 .showcase,.stage{position:relative;display:grid;place-items:center;isolation:isolate}
-.showcase{height:clamp(510px,69svh,670px);--accent:var(--green)}
+.showcase{height:clamp(510px,69svh,670px);--accent:#ffdc73}
 .spark{width:14%;pointer-events:none;position:absolute;right:6%;top:10%;fill:#ffc336;rotate:12deg}
 .small{width:10%;left:4%;top:67%;fill:#557cef}
 .phone{aspect-ratio: .465;height:79%;background:#141614;border:3px solid #474b46;box-shadow:0 0 0 1px black,0 24px 35px -12px #132a254d;overflow:hidden;border-radius:15% / 7%;padding:5px}
@@ -94,7 +94,7 @@ footer>a{font-size:clamp(19px,3vw,32px)}
 footer .actions{margin-top:36px;flex-wrap:wrap}
 @media(min-width:801px) and (prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
-.flower{animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+.flower:not(:focus-visible){animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
 @keyframes drift{to{transform:translateY(20%) rotate(30deg)}}
 }}
 @media(max-width:1000px){.expenseShot{display:none}.stage{padding:14px}.tabs button,.budget button{padding:9px}.budget{padding:16px}}
@@ -119,5 +119,30 @@ p{font-size:16px}.actions{gap:12px;font-size:14px}.actions a{font-size:14px;padd
 button:disabled{opacity:.55;cursor:default}
 ::view-transition-group(device){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
 
-.flower{width:98%;max-height:92%;position:absolute;fill:var(--accent);z-index:-1;transition:fill .4s}
-.skills svg{width:105px;fill:var(--green);rotate:-12deg}
+.buddy{display:block;padding:0;border:0;aspect-ratio:1;transform:none;touch-action:manipulation}
+.buddy svg{display:block;width:100%;fill:var(--accent);overflow:visible}
+.friend{width:105px;rotate:-12deg;--accent:var(--green)}
+.flower{position:absolute;width:min(98%,clamp(465px,60svh,610px));z-index:-1}
+.flower svg{transition:fill .45s}
+.flower .face{transform-origin:50px 50px;transform-box:view-box}
+/* Anchor the little face on the exposed left petals. */
+.flower .face{transform:translate(-29px,-7px) scale(.31) rotate(-12deg)}
+.squint{display:none}
+.buddy:is(:hover,:focus-visible) .squint{display:block}
+.buddy:is(:hover,:focus-visible) .eyes{display:none}
+.buddy:active svg{scale:.96}
+@media(prefers-reduced-motion:no-preference){
+  .buddy svg{animation:breathe 4s ease-in-out infinite}
+  .buddy:is(:hover,:focus-visible) svg{animation:wobble .65s ease-in-out}
+  .flower .peek{animation:peek 12s ease-in-out infinite}
+  .flower:is(:hover,:focus-visible) .peek{animation:none}
+  .eyes{transform-origin:center;transform-box:fill-box;animation:blink 9s infinite}
+  .gaze{transition:translate .14s ease-out}
+  @keyframes breathe{50%{translate:0 -1.5%;scale:1.018}}
+  @keyframes blink{0%,39%,42%,96%,99%,100%{scale:1}40.5%,97.5%{scale:1 .06}}
+  @keyframes wobble{25%{rotate:-7deg}65%{rotate:5deg}}
+  @keyframes peek{0%,7%,91%,100%{translate:29px 0}14%,80%{translate:0 0}18%{translate:-1px -1px}}
+}
+.flower use{transform-origin:50px 50px}
+@media(max-width:800px){.flower{width:min(98%,clamp(330px,89vw,438px))}}
+@media(min-width:801px){.showcase{height:min(44vw,clamp(510px,69svh,670px))}}
