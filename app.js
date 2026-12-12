@@ -152,43 +152,40 @@ schedulePeek()
 for (const disclosure of document.querySelectorAll('details')) {
   const summary = disclosure.querySelector('summary')
   const content = summary.nextElementSibling
-  content.style.height = '0px'
-  content.style.overflow = 'hidden'
+  let animation
 
   summary.addEventListener('click', event => {
+    if (!motion.matches) return
     event.preventDefault()
-    if (disclosure.dataset.animating) return
-    const opening = !disclosure.open
-    const start = content.getBoundingClientRect().height
-    disclosure.dataset.animating = 'true'
-    if (opening) {
-      disclosure.open = true
-      content.style.height = start + 'px'
-      content.style.overflow = 'hidden'
-    }
-    if (!motion.matches) {
-      disclosure.open = opening
-      content.style.height = opening ? 'auto' : '0px'
-      content.style.overflow = opening ? 'visible' : 'hidden'
-      delete disclosure.dataset.animating
+    disclosure.classList.toggle('closing', animation
+      ? animation.playbackRate > 0
+      : disclosure.open)
+
+    if (animation) {
+      animation.reverse()
       return
     }
-    const end = opening ? content.scrollHeight : 0
-    const animation = content.animate(
-      [{height: start + 'px', opacity: opening ? .65 : 1},
-       {height: end + 'px', opacity: opening ? 1 : .65}],
-      {duration: 520, easing: 'cubic-bezier(.22,.8,.25,1)'}
-    )
-    animation.onfinish = () => {
-      if (!opening) disclosure.open = false
-      content.style.height = opening ? 'auto' : '0px'
-      content.style.overflow = opening ? 'visible' : 'hidden'
-      delete disclosure.dataset.animating
+
+    const opening = !disclosure.open
+    disclosure.open = true
+    const height = content.getBoundingClientRect().height
+    animation = content.animate([
+      { height: '0px', opacity: 0 },
+      { height: height + 'px', opacity: 1 }
+    ], {
+      duration: 420,
+      easing: 'cubic-bezier(.4,0,.2,1)',
+      fill: 'both'
+    })
+    if (!opening) {
+      animation.currentTime = 420
+      animation.reverse()
     }
-    animation.oncancel = () => {
-      content.style.height = disclosure.open ? 'auto' : '0px'
-      content.style.overflow = disclosure.open ? 'visible' : 'hidden'
-      delete disclosure.dataset.animating
+    animation.onfinish = () => {
+      disclosure.open = animation.playbackRate > 0
+      disclosure.classList.remove('closing')
+      animation.cancel()
+      animation = null
     }
   })
 }

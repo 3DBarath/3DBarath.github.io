@@ -148,13 +148,11 @@ button:disabled{opacity:.55;cursor:default}
 
 
 .project{align-items:start}
-.project>.stage{position:sticky;top:calc(50svh - 295px)}
 .project article{align-self:start}
 details{transition:color .2s ease}
 details>summary{list-style:none}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:'▸';display:inline-block;margin-right:9px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-details[open]>summary::before{transform:rotate(90deg)}
-details>p{display:block;opacity:1;margin:0}
-@media(max-width:800px){.project>.stage{position:relative;top:auto}}
+details[open]:not(.closing)>summary::before{transform:rotate(90deg)}
+details>p{overflow:hidden;margin:0}
 @media(prefers-reduced-motion:reduce){details>summary::before{transition:none}}
