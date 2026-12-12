@@ -126,3 +126,69 @@ document.querySelectorAll('.buddy').forEach(buddy => {
     ], {duration:850,easing:'ease-in-out'})
   }
 })
+
+// Move between the phone and petals without interrupting the same peek.
+const flower = $('.flower')
+let peekTimer
+function schedulePeek(delay = 9000) {
+  clearTimeout(peekTimer)
+  flower.classList.remove('resting')
+  if (!motion.matches || showcase.querySelector('.phone:hover, .flower:hover, .flower:focus-visible')) return
+  peekTimer = setTimeout(() => {
+    flower.classList.add('resting')
+    peekTimer = setTimeout(() => schedulePeek(), 2350)
+  }, delay)
+}
+for (const element of [flower, $('.showcase .phone')]) {
+  element.addEventListener('pointerenter', () => schedulePeek())
+  element.addEventListener('pointerleave', () => schedulePeek(650))
+}
+flower.addEventListener('focus', () => schedulePeek())
+flower.addEventListener('blur', () => schedulePeek(650))
+motion.addEventListener('change', () => schedulePeek())
+schedulePeek()
+
+// Keep native disclosure semantics while animating both directions.
+for (const disclosure of document.querySelectorAll('details')) {
+  const summary = disclosure.querySelector('summary')
+  const content = summary.nextElementSibling
+  content.style.height = '0px'
+  content.style.overflow = 'hidden'
+
+  summary.addEventListener('click', event => {
+    event.preventDefault()
+    if (disclosure.dataset.animating) return
+    const opening = !disclosure.open
+    const start = content.getBoundingClientRect().height
+    disclosure.dataset.animating = 'true'
+    if (opening) {
+      disclosure.open = true
+      content.style.height = start + 'px'
+      content.style.overflow = 'hidden'
+    }
+    if (!motion.matches) {
+      disclosure.open = opening
+      content.style.height = opening ? 'auto' : '0px'
+      content.style.overflow = opening ? 'visible' : 'hidden'
+      delete disclosure.dataset.animating
+      return
+    }
+    const end = opening ? content.scrollHeight : 0
+    const animation = content.animate(
+      [{height: start + 'px', opacity: opening ? .65 : 1},
+       {height: end + 'px', opacity: opening ? 1 : .65}],
+      {duration: 520, easing: 'cubic-bezier(.22,.8,.25,1)'}
+    )
+    animation.onfinish = () => {
+      if (!opening) disclosure.open = false
+      content.style.height = opening ? 'auto' : '0px'
+      content.style.overflow = opening ? 'visible' : 'hidden'
+      delete disclosure.dataset.animating
+    }
+    animation.oncancel = () => {
+      content.style.height = disclosure.open ? 'auto' : '0px'
+      content.style.overflow = disclosure.open ? 'visible' : 'hidden'
+      delete disclosure.dataset.animating
+    }
+  })
+}

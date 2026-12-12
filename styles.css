@@ -127,23 +127,34 @@ button:disabled{opacity:.55;cursor:default}
 .flower .face{transform-origin:50px 50px;transform-box:view-box}
 /* Anchor the little face on the exposed left petals. */
 .flower .face{transform:translate(-29px,-7px) scale(.31) rotate(-12deg)}
-.squint{display:none}
-.buddy:is(:hover,:focus-visible) .squint{display:block}
-.buddy:is(:hover,:focus-visible) .eyes{display:none}
+.squint{opacity:0}
+.buddy:is(:hover,:focus-visible) .squint{opacity:1}
+.buddy:is(:hover,:focus-visible) .eyes{opacity:0}
 .buddy:active svg{scale:.96}
 @media(prefers-reduced-motion:no-preference){
-  .buddy svg{animation:breathe 4s ease-in-out infinite}
-  .buddy:is(:hover,:focus-visible) svg{animation:wobble .65s ease-in-out}
-  .flower .peek{animation:peek 12s ease-in-out infinite}
-  .showcase:has(.phone:hover) .peek,
-  .flower:is(:hover,:focus-visible) .peek{animation:none}
+  .buddy svg{animation:breathe 4s ease-in-out infinite;transition:fill .45s,rotate .6s ease-out}
+  .buddy:is(:hover,:focus-visible) svg{rotate:-5deg}
+  .eyes,.squint{transition:opacity .18s}
+  .flower .peek{transition:translate .95s cubic-bezier(.45,0,.25,1)}
+  .flower.resting .peek{translate:29px 0;transition-duration:1.35s}
   .eyes{transform-origin:center;transform-box:fill-box;animation:blink 9s infinite}
   .gaze{transition:translate .14s ease-out}
   @keyframes breathe{50%{translate:0 -1.5%;scale:1.018}}
   @keyframes blink{0%,39%,42%,96%,99%,100%{scale:1}40.5%,97.5%{scale:1 .06}}
-  @keyframes wobble{25%{rotate:-7deg}65%{rotate:5deg}}
-  @keyframes peek{0%,7%,91%,100%{translate:29px 0}14%,80%{translate:0 0}18%{translate:-1px -1px}}
 }
 .flower use{transform-origin:50px 50px}
 @media(max-width:800px){.flower{width:min(98%,clamp(330px,89vw,438px))}}
 @media(min-width:801px){.showcase{height:min(44vw,clamp(510px,69svh,670px))}}
+
+
+.project{align-items:start}
+.project>.stage{position:sticky;top:calc(50svh - 295px)}
+.project article{align-self:start}
+details{transition:color .2s ease}
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:'▸';display:inline-block;margin-right:9px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+details[open]>summary::before{transform:rotate(90deg)}
+details>p{display:block;opacity:1;margin:0}
+@media(max-width:800px){.project>.stage{position:relative;top:auto}}
+@media(prefers-reduced-motion:reduce){details>summary::before{transition:none}}
