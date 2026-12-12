@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T17:14:55Z",
+  "title": "Design System: Barath B — Material 3 Expressive Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Warm Ivory Canvas",
+        "canonical": "#FAF8F2",
+        "tonalRamp": [
+          "#FFFFFF",
+          "#FAF8F2",
+          "#F2EFE6",
+          "#EAE5D9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Forest Charcoal",
+        "canonical": "#1F2421",
+        "tonalRamp": [
+          "#1F2421",
+          "#434A46",
+          "#525955",
+          "#17291E",
+          "#14231C",
+          "#526056"
+        ]
+      },
+      "sage": {
+        "role": "primary",
+        "displayName": "Botanical Sage",
+        "canonical": "#82B74B",
+        "tonalRamp": [
+          "#EFF5E6",
+          "#82B74B",
+          "#639035",
+          "#B5EF81",
+          "#397438"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Warm Amber",
+        "canonical": "#F4C444",
+        "tonalRamp": [
+          "#FEF7E2",
+          "#F4C444",
+          "#C99B1D",
+          "#FFC336"
+        ]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Signal Coral",
+        "canonical": "#FF5A43",
+        "tonalRamp": [
+          "#FDECE8",
+          "#FF5A43",
+          "#C73A26"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky Blue",
+        "canonical": "#4FA8E0",
+        "tonalRamp": [
+          "#EAF4FB",
+          "#4FA8E0",
+          "#2A7EB5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Bricolage Grotesque Display",
+        "purpose": "Hero headline and major section headings."
+      },
+      "body": {
+        "displayName": "Plus Jakarta Sans Body",
+        "purpose": "Case study narratives and engineering summaries."
+      },
+      "label": {
+        "displayName": "JetBrains Mono Telemetry",
+        "purpose": "Metrics, stack tags, badges, and protocol steps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-shadow",
+        "value": "0 20px 44px -16px rgba(31, 36, 33, 0.10)",
+        "purpose": "Soft structural lift on tonal and monograph cards."
+      },
+      {
+        "name": "hardware-phone",
+        "value": "0 32px 64px -18px rgba(10, 12, 18, 0.45)",
+        "purpose": "Neutral elevation shadow under mobile device frames."
+      },
+      {
+        "name": "hero-live-badge",
+        "value": "0 12px 24px -6px rgba(31, 36, 33, 0.26)",
+        "purpose": "Floating callout shadow on the tilted LIVE 1,200 DAU pill."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-jelly",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Spring-like M3 Expressive micro-interactions on pills and cards."
+      },
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Smooth deceleration for color, border, and shadow transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Sage Pill CTA",
+      "kind": "button",
+      "refersTo": "pill-sage",
+      "description": "Primary hero action pill with embedded circular arrow badge.",
+      "html": "<a href=\"#work\" class=\"ds-pill-sage\"><span>EXPLORE WORK</span><span class=\"ds-pill-arrow\"><svg width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 5v14M5 12l7 7 7-7\"/></svg></span></a>",
+      "css": ".ds-pill-sage { display: inline-flex; align-items: center; gap: 0.75rem; border-radius: 9999px; padding: 0.5rem 0.5rem 0.5rem 1.5rem; background-color: var(--m3-sage, #82B74B); color: #1F2421; font-family: var(--font-sans); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); } .ds-pill-sage:hover { transform: translateY(-2px) scale(1.015); } .ds-pill-arrow { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 9999px; background-color: #1F2421; color: #FAF8F2; }"
+    },
+    {
+      "name": "Tonal Highlight Card",
+      "kind": "card",
+      "refersTo": "tonal-card",
+      "description": "Horizontal Wildroot-style metric card with circular icon badge and arrow.",
+      "html": "<a href=\"#work\" class=\"ds-tonal-card\"><span class=\"ds-icon-badge\"><svg width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z\"/></svg></span><div><div class=\"ds-metric\">1,200+ DAU</div><div class=\"ds-sub\">Live Google Play hostel app</div></div></a>",
+      "css": ".ds-tonal-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; border-radius: 1.5rem; background-color: #EFF5E6; border: 1px solid rgba(130, 183, 75, 0.34); color: #1F2421; text-decoration: none; transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); } .ds-tonal-card:hover { transform: translateY(-4px); } .ds-icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px; background-color: #82B74B; color: #1F2421; flex-shrink: 0; } .ds-metric { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; } .ds-sub { font-size: 0.75rem; color: #434A46; }"
+    },
+    {
+      "name": "Active Segmented Tab",
+      "kind": "chip",
+      "refersTo": "segmented-tab-active",
+      "description": "Amber-tinted active tab inside the hero hardware preview switcher.",
+      "html": "<button type=\"button\" class=\"ds-seg-tab\">Hostel</button>",
+      "css": ".ds-seg-tab { padding: 0.35rem 0.75rem; min-height: 1.75rem; border-radius: 9999px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; background-color: color-mix(in srgb, #F4C444 90%, #FFFFFF); color: #1F2421; border: 1px solid rgba(31, 36, 33, 0.14); cursor: pointer; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Botanical Field Monograph",
+    "overview": "An editorial engineering portfolio pairing warm ivory paper surfaces (#FAF8F2) and high-contrast forest charcoal ink (#1F2421) with expressive Material 3 color fields (#82B74B sage, #F4C444 amber, #FF5A43 coral, #4FA8E0 sky).",
+    "keyCharacteristics": [
+      "Warm ivory canvas (#FAF8F2) with high-contrast forest charcoal ink (#1F2421)",
+      "Hero-scoped organic SVG wave and corner blobs",
+      "Horizontal tonal metric cards with circular icon badges",
+      "Spring-like M3 Expressive motion with reduced-motion fallbacks"
+    ],
+    "rules": [
+      {
+        "name": "The Scoped Field Rule",
+        "body": "Saturated organic SVG waves and corner blobs anchor the hero first viewport only; lower reading sections stay on clean #FAF8F2 canvas.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep #FAF8F2 canvas and #1F2421 ink paired with #82B74B, #F4C444, #FF5A43, and #4FA8E0 tonal accents.",
+      "Do use tabular-nums on all metrics and telemetry rows."
+    ],
+    "donts": [
+      "Don't add zero-offset chromatic glow shadows or radial-gradient halos.",
+      "Don't pin organic hero blobs as position: fixed over lower reading sections."
+    ]
+  }
+}
