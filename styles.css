@@ -126,23 +126,7 @@ button:disabled{opacity:.55;cursor:default}
 .flower svg{transition:fill .45s}
 .flower .face{transform-origin:50px 50px;transform-box:view-box}
 /* Anchor the little face on the exposed left petals. */
-.flower .face{transform:translate(-29px,-7px) scale(.31) rotate(-12deg)}
-.squint{opacity:0}
-.buddy:is(:hover,:focus-visible) .squint{opacity:1}
-.buddy:is(:hover,:focus-visible) .eyes{opacity:0}
-.buddy:active svg{scale:.96}
-@media(prefers-reduced-motion:no-preference){
-  .buddy svg{animation:breathe 4s ease-in-out infinite;transition:fill .45s,rotate .6s ease-out}
-  .buddy:is(:hover,:focus-visible) svg{rotate:-5deg}
-  .eyes,.squint{transition:opacity .18s}
-  .flower .peek{transition:translate .95s cubic-bezier(.45,0,.25,1)}
-  .flower.resting .peek{translate:29px 0;transition-duration:1.35s}
-  .eyes{transform-origin:center;transform-box:fill-box;animation:blink 9s infinite}
-  .gaze{transition:translate .14s ease-out}
-  @keyframes breathe{50%{translate:0 -1.5%;scale:1.018}}
-  @keyframes blink{0%,39%,42%,96%,99%,100%{scale:1}40.5%,97.5%{scale:1 .06}}
-}
-.flower use{transform-origin:50px 50px}
+.flower .face{transform:translate(-32px,-7px) scale(.30) rotate(-12deg)}
 @media(max-width:800px){.flower{width:min(98%,clamp(330px,89vw,438px))}}
 @media(min-width:801px){.showcase{height:min(44vw,clamp(510px,69svh,670px))}}
 
@@ -156,3 +140,56 @@ details>summary::before{content:'▸';display:inline-block;margin-right:9px;tran
 details[open]:not(.closing)>summary::before{transform:rotate(90deg)}
 details>p{overflow:hidden;margin:0}
 @media(prefers-reduced-motion:reduce){details>summary::before{transition:none}}
+
+/* Bloom and the cycling title */
+body{overflow-x:clip}
+.buddy .core{transform-origin:50px 50px}
+.roles{display:flex;align-items:center;gap:10px;margin:6px 0 24px;min-height:clamp(40px,4vw,52px)}
+.roles h2{margin:0;white-space:nowrap;min-width:0}
+.roles h2 span{display:inline-block}
+@media(max-width:800px){.roles{justify-content:center;margin:6px 0 14px;gap:6px}}
+.buddy .petal,.buddy .pose,.buddy .eyes,.buddy .gear,.buddy .body{transform-origin:50px 50px;transform-box:view-box}
+.buddy .eyes{transform-origin:50px 42px}
+.buddy .pose{rotate:var(--tilt,0deg)}
+.buddy .face{stroke-linejoin:round}
+.buddy .squint{opacity:0}
+.buddy:active svg{scale:.94}
+.buddy .petal{scale:var(--spread,1)}
+.buddy .gear{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .buddy.awake svg{animation:breathe 4.8s ease-in-out infinite;transition:fill .45s,scale .25s}
+  .buddy.awake .eyes{animation:blink 7s infinite}
+  .buddy.awake .petal{transition:scale .38s cubic-bezier(.3,1.7,.55,1) var(--lag)}
+  .buddy.awake .pose,.buddy.awake .peek{transition:rotate .34s,translate .48s}
+  .buddy.awake .gaze{transition:translate .14s ease-out}
+  .buddy.awake:active svg{scale:.87 .8;transition:scale .6s}
+  @keyframes breathe{50%{translate:0 -1.5%;scale:1.015}}
+  @keyframes blink{0%,39%,43%,96%,100%{scale:1}41%,98%{scale:1 .05}}
+}
+.intro{min-width:0}
+.roles h2{flex:1}
+.roles{max-width:555px}
+@media(max-width:800px){.roles{margin-inline:auto;max-width:405px}}
+.project-bloom{display:inline-block;width:34px;flex:none;margin-left:9px;color:var(--ink);--accent:#ffdc73}
+.project-bloom svg{display:block;overflow:visible;fill:var(--accent)}
+.project-bloom .pose,.project-bloom .petal{transform-origin:50px 50px;rotate:var(--tilt,0deg)}
+.project-bloom .petal{rotate:none;scale:var(--spread,1)}
+.buddy .tip{display:none}
+.buddy[data-outfit="android"] .tip{display:block}
+
+@media(max-width:370px){.flower[data-outfit="android"] .face{translate:-2px 0}}
+
+/* The phone and role illustrations share the same pointer tilt. */
+.showcase .role-art[hidden],.showcase .phone[hidden]{display:none}
+.role-art{position:absolute;width:62%;max-height:75%;left:32%;top:45%;translate:0 -50%;rotate:5deg;overflow:visible;pointer-events:none;filter:drop-shadow(0 15px 11px #122b232b);font:700 16px 'JetBrains Mono',monospace}
+@media(prefers-reduced-motion:no-preference){
+  .showcase .phone,.role-art{transform:var(--tilt-preview,none);transition:transform .3s}
+  .role-art .trace{stroke-dasharray:600;animation:draw-path 1.5s ease-out both}
+  .role-art .worker{animation:lift-agent .75s ease-in-out 2 alternate}
+  .role-art .signal{animation:server-light .55s ease-in-out 4 alternate}
+  .role-art .step{animation:finish-step .28s ease-out calc(.3s + var(--delay)) both}
+  @keyframes draw-path{from{stroke-dashoffset:600}}
+  @keyframes lift-agent{to{translate:0 -9px}}
+  @keyframes server-light{to{opacity:.3}}
+  @keyframes finish-step{from{opacity:0;translate:0 6px}}
+}

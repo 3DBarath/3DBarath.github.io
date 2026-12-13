@@ -1,3 +1,4 @@
+import { initBloom } from "./src/bloom.js"
 const $ = selector => document.querySelector(selector)
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 function choices(selector, select) {
@@ -16,16 +17,16 @@ const showcase = $('.showcase')
 choices('.dock', (index, button) => {
   screen($('#preview'), ['hostelapp/hostel_1','connectlnx/connectlnx_send','smartexpense/expense_1'][index], button.getAttribute('aria-label'))
   showcase.style.setProperty('--accent',['#ffdc73','#aed4ff','#d4bcff'][index])
-  if (motion.matches) document.querySelector('.flower use').animate([{transform:'scale(1)'},{transform:'scale(.91,1.04) rotate(15deg)'},{transform:'scale(1) rotate(30deg)'}],{duration:560,easing:'ease-in-out'})
+  previewRole(index)
 })
 showcase.onpointermove = event => {
   if (!motion.matches || event.pointerType !== 'mouse') return
   const box = showcase.getBoundingClientRect()
   const x = (event.clientX-box.left)/box.width-.5
   const y = (event.clientY-box.top)/box.height-.5
-  $('.showcase .phone').style.transform = 'perspective(900px) rotateY('+x*20+'deg) rotateX('+(-y*16)+'deg)'
+  showcase.style.setProperty('--tilt-preview', 'perspective(900px) rotateY('+x*20+'deg) rotateX('+(-y*16)+'deg)')
 }
-showcase.onpointerleave = () => $('.showcase .phone').style.transform = ''
+showcase.onpointerleave = () => showcase.style.removeProperty('--tilt-preview')
 choices('.tabs', (index, button) => screen($('#hostel'),'hostelapp/hostel_'+[1,4,3][index],button.textContent))
 choices('.filters', index => {
   document.querySelectorAll('.links a').forEach((link,i) => link.hidden = index !== 0 && index !== (i===2 ? 2 : 1))
@@ -88,7 +89,7 @@ $('.intro .pill').onclick = event => {
   if (!document.startViewTransition || !motion.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   const from = $('.showcase .phone')
   const to = $('.hostel .phone')
-  if ($('#preview').src !== $('#hostel').src || from.getBoundingClientRect().bottom > innerHeight) return
+  if (from.hidden || $('#preview').src !== $('#hostel').src || from.getBoundingClientRect().bottom > innerHeight) return
   event.preventDefault()
   from.style.viewTransitionName = 'device'
   document.startViewTransition(() => {
@@ -100,53 +101,6 @@ $('.intro .pill').onclick = event => {
     $('#apps').focus({preventScroll:true})
   }).finished.finally(() => { to.style.viewTransitionName = '' })
 }
-
-document.querySelectorAll('.buddy').forEach(buddy => {
-  const svg = buddy.querySelector('svg')
-  const gaze = buddy.querySelector('.gaze')
-  const area = buddy.closest('section')
-  area.addEventListener('pointermove', event => {
-    if (!motion.matches || event.pointerType !== 'mouse') return
-    const box = buddy.getBoundingClientRect()
-    const center = buddy.classList.contains('flower') ? .21 : .5
-    const dx = event.clientX - box.left - box.width * center
-    const dy = event.clientY - box.top - box.height * .42
-    const distance = Math.max(45, Math.hypot(dx, dy))
-    gaze.style.translate = 4*dx/distance+'px '+3*dy/distance+'px'
-  })
-  area.addEventListener('pointerleave', () => gaze.style.translate = '')
-  buddy.onclick = () => {
-    if (!motion.matches) return
-    svg.animate([
-      {transform:'none'},
-      {transform:'translateY(4%) scale(1.08,.86)',offset:.18},
-      {transform:'translateY(-7%) rotate(180deg)',offset:.53},
-      {transform:'translateY(2%) rotate(360deg) scale(1.04,.94)',offset:.89},
-      {transform:'rotate(360deg)'}
-    ], {duration:850,easing:'ease-in-out'})
-  }
-})
-
-// Move between the phone and petals without interrupting the same peek.
-const flower = $('.flower')
-let peekTimer
-function schedulePeek(delay = 9000) {
-  clearTimeout(peekTimer)
-  flower.classList.remove('resting')
-  if (!motion.matches || showcase.querySelector('.phone:hover, .flower:hover, .flower:focus-visible')) return
-  peekTimer = setTimeout(() => {
-    flower.classList.add('resting')
-    peekTimer = setTimeout(() => schedulePeek(), 2350)
-  }, delay)
-}
-for (const element of [flower, $('.showcase .phone')]) {
-  element.addEventListener('pointerenter', () => schedulePeek())
-  element.addEventListener('pointerleave', () => schedulePeek(650))
-}
-flower.addEventListener('focus', () => schedulePeek())
-flower.addEventListener('blur', () => schedulePeek(650))
-motion.addEventListener('change', () => schedulePeek())
-schedulePeek()
 
 // Keep native disclosure semantics while animating both directions.
 for (const disclosure of document.querySelectorAll('details')) {
@@ -189,3 +143,5 @@ for (const disclosure of document.querySelectorAll('details')) {
     }
   })
 }
+
+const previewRole = initBloom(motion)
