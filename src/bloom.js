@@ -202,6 +202,7 @@ export function initBloom(motion) {
   }
   new ResizeObserver(fit).observe(select('.roles'))
   document.fonts.ready.then(fit)
+  document.fonts.addEventListener("loadingdone",fit)
 
   function showRole(next,app) {
     clearTimeout(swap)
