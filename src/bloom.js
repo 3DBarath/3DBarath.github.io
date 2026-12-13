@@ -21,9 +21,12 @@ const outfits = {
     <path stroke-width="4" d="m28 15 19-17 20 13M28 15l39-4"/>
     <g fill="#ff9956"><circle cx="28" cy="15" r="5"/><circle cx="47" cy="-2" r="5"/><circle cx="67" cy="11" r="5"/></g>`],
   systems: ['Systems Engineer', 'focused', `
-    <path fill="#8ac3eb" d="M7 23V7H93v16L69 28H31Z"/>
-    <g fill="#fff"><rect x="17" y="-3" width="28" height="30" rx="11"/><rect x="55" y="-3" width="28" height="30" rx="11"/></g>
-    <path stroke="#4784ab" d="m27 13 6-6m32 6 6-6"/>`],
+    <g stroke-linejoin="round">
+      <path fill="#ffb536" d="M10 16C12-26 88-26 90 16Z"/>
+      <path fill="#ffda69" d="M42 10 40-14Q50-19 60-14L58 10"/>
+      <path stroke="#fff2b0" d="M22 7Q24 0 30-3"/>
+      <path fill="#ffcd4b" d="M8 13Q50 8 92 13Q99 15 96 23Q50 19 4 23Q1 15 8 13Z"/>
+    </g>`],
   agents: ['Agentic Workflow Developer', 'curious', `
     <path d="M8 43C-2 -17 99 -17 91 43M92 52q0 19-19 19"/>
     <g fill="#bd9afa"><rect x="1" y="31" width="15" height="26" rx="7"/><rect x="84" y="31" width="15" height="26" rx="7"/><circle cx="72" cy="70" r="4"/></g>

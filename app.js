@@ -24,7 +24,6 @@ async function screen(image, path, label) {
 const showcase = $('.showcase')
 choices('.dock', (index, button) => {
   screen($('#preview'), ['hostel_1','connectlnx_send','expense_1'][index], button.getAttribute('aria-label'))
-  showcase.style.setProperty('--accent',['#ffdc73','#aed4ff','#d4bcff'][index])
   previewRole(index)
 })
 showcase.onpointermove = event => {

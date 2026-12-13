@@ -26,7 +26,7 @@ h2{font-size:clamp(40px,4.5vw,66px)}
 p{max-width:46ch;font-size:18px;line-height:1.7;color:#526056;margin:0 0 28px}
 strong{color:var(--ink)}
 .showcase,.stage{position:relative;display:grid;place-items:center;isolation:isolate}
-.showcase{height:clamp(510px,69svh,670px);--accent:#ffdc73}
+.showcase{height:clamp(510px,69svh,670px)}
 .spark{width:14%;pointer-events:none;position:absolute;right:6%;top:10%;fill:#ffc336;rotate:12deg}
 .small{width:10%;left:4%;top:67%;fill:#557cef}
 .phone{aspect-ratio: .465;height:79%;background:#141614;border:3px solid #474b46;box-shadow:0 0 0 1px black,0 24px 35px -12px #132a254d;overflow:hidden;border-radius:15% / 7%;padding:5px}
@@ -121,8 +121,15 @@ button:disabled{opacity:.55;cursor:default}
 ::view-transition-group(device){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
 
 .buddy{display:block;padding:0;border:0;aspect-ratio:1;transform:none;touch-action:manipulation}
+.buddy,.project-bloom{--accent:#ffdc73}
+[data-outfit="research"]{--accent:#cdb5ff}
+[data-outfit="optimization"]{--accent:#ffab80}
+[data-outfit="systems"]{--accent:#aed4ff}
+[data-outfit="agents"]{--accent:#ffafcc}
+[data-outfit="backend"]{--accent:#86e4cd}
+[data-outfit="tools"]{--accent:var(--green)}
 .buddy svg{display:block;width:100%;fill:var(--accent);overflow:visible}
-.friend{width:105px;rotate:-12deg;--accent:var(--green)}
+.friend{width:105px;rotate:-12deg}
 .flower{position:absolute;width:min(98%,clamp(465px,60svh,610px));z-index:-1}
 .flower svg{transition:fill .45s}
 .flower .face{transform-origin:50px 50px;transform-box:view-box}
@@ -171,7 +178,7 @@ body{overflow-x:clip}
 .roles h2{flex:1}
 .roles{max-width:555px}
 @media(max-width:800px){.roles{margin-inline:auto;max-width:405px}}
-.project-bloom{display:inline-block;width:34px;flex:none;margin-left:9px;color:var(--ink);--accent:#ffdc73}
+.project-bloom{display:inline-block;width:34px;flex:none;margin-left:9px;color:var(--ink)}
 .project-bloom svg{display:block;overflow:visible;fill:var(--accent)}
 .project-bloom .pose,.project-bloom .petal{transform-origin:50px 50px;rotate:var(--tilt,0deg)}
 .project-bloom .petal{rotate:none;scale:var(--spread,1)}
