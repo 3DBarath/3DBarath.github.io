@@ -91,7 +91,7 @@
 </button>
 <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
 <svg class="spark small" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
-<div class="phone"><img id="preview" src="assets/hostelapp/hostel_1.jpg" alt="GCES Hostel dashboard"></div>
+<div class="phone"><img id="preview" fetchpriority="high" src="assets/previews/hostel_1.webp" alt="GCES Hostel dashboard"></div>
 <svg class="role-art" viewBox="0 0 300 340" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden></svg>
 <div class="dock" aria-label="Choose app preview" role="group">
 <button aria-pressed="true" aria-label="GCES Hostel"><svg viewBox="0 0 24 24"><path d="M3 21V8L12 2L21 8V21H15V14H9V21Z"/></svg></button>
@@ -106,7 +106,7 @@
 <p>Students can check the menu and confirm meals from their phones. The kitchen gets a headcount before it starts cooking.</p>
 <details><summary>How it handles midnight</summary><p>The Kotlin app talks to a Spring Boot backend. PostgreSQL transactions keep daily attendance changes together, so requests during rollover see a consistent record.</p></details>
 <div class="actions"><a class="pill" href="gceshostel/">Case study ↗</a><a href="https://play.google.com/store/apps/details?id=com.barath.gceshostel">Google Play ↗</a></div></article>
-<div class="stage hostel"><div class="phone"><img id="hostel" loading="lazy" src="assets/hostelapp/hostel_1.jpg" alt="Hostel dashboard"></div>
+<div class="stage hostel"><div class="phone"><img id="hostel" loading="lazy" src="assets/previews/hostel_1.webp" alt="Hostel dashboard"></div>
 <div class="tabs"><button aria-pressed="true">Home</button><button aria-pressed="false">Menu</button><button aria-pressed="false">Attendance</button></div></div>
 </section>
 <section id="transfer" class="project">
@@ -119,7 +119,7 @@
 <article><small>03 / Smart Expense Tracker</small><h2>Your finances stay on your phone.</h2><p>Track spending, set monthly limits and see where the money goes. Try adding a sample expense to the budget.</p>
 <details><summary>Drawing charts in Compose</summary><p>Compose Canvas draws spending breakdowns from local records. The app can calculate totals and display trends offline.</p></details>
 <a class="pill" href="smart-expense-tracker/">Case study ↗</a></article>
-<div class="stage mint"><div class="budget"><button id="theme" aria-pressed="false">Dark mode</button><small>Sample budget</small><div class="ring"><output aria-live="polite"></output></div><progress aria-label="Budget used" max="5000"></progress><p></p><div class="categories"><button>Food</button><button>Travel</button><button>Other</button></div><button id="add">Add ₹100</button><button id="reset">Reset</button></div><img class="expenseShot" loading="lazy" src="assets/smartexpense/expense_4.jpg" alt="Smart Expense Tracker spending chart"></div>
+<div class="stage mint"><div class="budget"><button id="theme" aria-pressed="false">Dark mode</button><small>Sample budget</small><div class="ring"><output aria-live="polite"></output></div><progress aria-label="Budget used" max="5000"></progress><p></p><div class="categories"><button>Food</button><button>Travel</button><button>Other</button></div><button id="add">Add ₹100</button><button id="reset">Reset</button></div><img class="expenseShot" loading="lazy" src="assets/previews/expense_4.webp" alt="Smart Expense Tracker spending chart"></div>
 </section>
 <section id="engineering"><article><small>04 / Aztrox Release</small><h2>One CLI, six release targets.</h2><p>I built a Bash tool to ship three projects across Google Play, GitHub Releases, AUR, Render, Hugging Face Spaces and Firebase.</p><details><summary>What happens if a release fails?</summary><p>The CLI unwinds version changes and Git tags in reverse order. SQLite logs and HTML reports preserve the release history.</p></details></article>
 <div class="terminal"><small>Release pipeline / demo</small><ol><li>Check dependencies</li><li>Build Android bundle</li><li>Sign release</li><li>Distribute via Fastlane</li></ol><button id="run">Replay pipeline ↻</button></div></section>

@@ -9,14 +9,21 @@ function choices(selector, select) {
     select(index, button)
   })
 }
-function screen(image, path, label) {
-  image.src = 'assets/' + path + '.jpg'
+async function screen(image, path, label) {
+  const src = 'assets/previews/' + path + '.webp'
+  image.src = src
   image.alt = label
-  if (motion.matches) image.animate([{opacity:.3,transform:'translateY(12px)'},{}],350)
+  if (!motion.matches) return
+  try {
+    await image.decode()
+  } catch {
+    return // A newer selection can interrupt decoding.
+  }
+  if (image.getAttribute('src') === src) image.animate([{opacity:.3,transform:'translateY(12px)'},{}],350)
 }
 const showcase = $('.showcase')
 choices('.dock', (index, button) => {
-  screen($('#preview'), ['hostelapp/hostel_1','connectlnx/connectlnx_send','smartexpense/expense_1'][index], button.getAttribute('aria-label'))
+  screen($('#preview'), ['hostel_1','connectlnx_send','expense_1'][index], button.getAttribute('aria-label'))
   showcase.style.setProperty('--accent',['#ffdc73','#aed4ff','#d4bcff'][index])
   previewRole(index)
 })
@@ -28,7 +35,7 @@ showcase.onpointermove = event => {
   showcase.style.setProperty('--tilt-preview', 'perspective(900px) rotateY('+x*20+'deg) rotateX('+(-y*16)+'deg)')
 }
 showcase.onpointerleave = () => showcase.style.removeProperty('--tilt-preview')
-choices('.tabs', (index, button) => screen($('#hostel'),'hostelapp/hostel_'+[1,4,3][index],button.textContent))
+choices('.tabs', (index, button) => screen($('#hostel'),'hostel_'+[1,4,3][index],'GCES Hostel '+button.textContent))
 choices('.filters', index => {
   document.querySelectorAll('.links a').forEach((link,i) => link.hidden = index !== 0 && index !== (i===2 ? 2 : 1))
 })
