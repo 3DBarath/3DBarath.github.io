@@ -1,5 +1,6 @@
 import { initBloom } from "./src/bloom.js"
 const $ = selector => document.querySelector(selector)
+const lightweight = navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4 || navigator.connection?.saveData
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 function choices(selector, select) {
   const buttons = [...document.querySelectorAll(selector + ' button')]
@@ -33,32 +34,50 @@ choices('.filters', index => {
 })
 function replay(element) {
   element.classList.remove('play')
+  if (!motion.matches) return
   void element.offsetWidth
   element.classList.add('play')
 }
-let frame
+const progress = $('.desktop progress')
+const percentLabel = $('.desktop .percent')
+const transferStatus = $('.desktop span')
+let transferTimer
 function transfer() {
+  clearTimeout(transferTimer)
   replay($('.devices'))
-  cancelAnimationFrame(frame)
   const start = performance.now()
-  function update(now) {
-    const percent = motion.matches ? Math.min(100,Math.floor((now-start)/32)) : 100
-    $('.desktop progress').value = percent
-    $('.desktop output').value = percent+'%'
-    if (percent<100) frame=requestAnimationFrame(update)
+  function update() {
+    const percent = motion.matches ? Math.min(100, Math.floor((performance.now()-start)/32)) : 100
+    progress.value = percent
+    percentLabel.textContent = percent+'%'
+    if (percent < 100) transferTimer = setTimeout(update, lightweight ? 64 : 32)
+    else transferStatus.textContent = 'File received'
   }
-  update(start)
+  transferStatus.textContent = 'Receiving file'
+  update()
 }
 $('#replay').onclick = transfer
 $('#run').onclick = () => replay($('.terminal'))
+// Ignore quick scrolls and let a manual replay take precedence.
+const pending = new Map()
+function stopAutoplay(button) {
+  clearTimeout(pending.get(button))
+  pending.delete(button)
+  observer.unobserve(button)
+}
 const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) if (entry.isIntersecting) {
-    entry.target.click()
-    observer.unobserve(entry.target)
+  for (const {target, intersectionRatio} of entries) {
+    clearTimeout(pending.get(target))
+    pending.delete(target)
+    if (intersectionRatio >= .75) {
+      pending.set(target, setTimeout(() => target.click(), 400))
+    }
   }
-})
-observer.observe($('#replay'))
-observer.observe($('#run'))
+}, {threshold: .75})
+for (const button of [$('#replay'), $('#run')]) {
+  button.addEventListener('click', () => stopAutoplay(button), {once:true})
+  observer.observe(button)
+}
 
 const budget = $('.budget')
 const colors = ['#9970ee','#ff957a','#48c6a3']
