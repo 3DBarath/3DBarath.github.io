@@ -188,6 +188,8 @@ export function initBloom(motion) {
   const stage = select('.showcase')
   const renderPreview = initPreviews(stage,motion)
   const title = select('.roles h2 span')
+  const dock = stage.querySelector('.dock')
+  let pinned = false
   let role = 'android', active = false, rotation, idle, swap
   let lastActivity = Date.now(), lastIdle = -1
   function fit() {
@@ -212,6 +214,7 @@ export function initBloom(motion) {
   function schedule() {
     clearTimeout(rotation)
     if (!active) return
+    if (pinned) return
     rotation = setTimeout(()=>{
       hero.look(0,-1)
       hero.react('content',400)
@@ -290,6 +293,7 @@ export function initBloom(motion) {
       actor.button.classList.toggle('awake',awake)
     }
     if (!active) title.getAnimations().forEach(a=>a.cancel())
+    if (!visible.has(hero.button)) pinned = false
     if (previous===active) return
     clearTimeout(idle)
     clearTimeout(swap)
@@ -327,7 +331,27 @@ export function initBloom(motion) {
     })
     section.addEventListener('pointerleave',()=>actor.look())
   }
+  function resumeRotation() {
+    if (!pinned) return
+    pinned = false
+    schedule()
+  }
+  dock.addEventListener('focusin',()=>{
+    pinned = true
+    clearTimeout(rotation)
+    clearTimeout(swap)
+  })
+  dock.addEventListener('focusout',event=>{
+    if (!dock.contains(event.relatedTarget)) resumeRotation()
+  })
+  stage.addEventListener('pointerleave',event=>{
+    if (event.pointerType === 'mouse' && !dock.matches(':has(:focus-visible)')) resumeRotation()
+  })
+  document.addEventListener('pointerdown',event=>{
+    if (!stage.contains(event.target)) resumeRotation()
+  })
   hero.button.addEventListener('click',()=>{
+    pinned = false
     activity()
     clearTimeout(swap)
     hero.look()
@@ -349,6 +373,7 @@ export function initBloom(motion) {
   select('.filters button:last-child').addEventListener('click',()=>remember('research'))
   select('footer').addEventListener('pointerenter',()=>friend.react('wink'))
   return index=>{
+    pinned = true
     showRole('android',index)
     const selected = index===1 ? 'systems' : 'android'
     hero.react('proud',950)

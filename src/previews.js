@@ -105,7 +105,8 @@ const drawings = {research,optimization,systems,agents,backend,tools}
 export function initPreviews(stage,motion) {
   const phone = stage.querySelector('.phone')
   const art = stage.querySelector('.role-art')
-  const apps = [...stage.querySelectorAll('.dock button')]
+  const dock = stage.querySelector('.dock')
+  const apps = dock.querySelectorAll('button')
   let selected = 0
   stage.dataset.role = 'android'
   return (role,app=selected)=>{
@@ -113,6 +114,7 @@ export function initPreviews(stage,motion) {
     const android = role==='android'
     stage.dataset.role = role
     apps.forEach((button,i)=>button.setAttribute('aria-pressed',android && i===selected))
+    dock.hidden = !android
     phone.hidden = !android
     art.toggleAttribute('hidden',android)
     art.innerHTML = android ? '' : drawings[role]()

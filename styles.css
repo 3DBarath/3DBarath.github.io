@@ -32,6 +32,7 @@ strong{color:var(--ink)}
 .phone{aspect-ratio: .465;height:79%;background:#141614;border:3px solid #474b46;box-shadow:0 0 0 1px black,0 24px 35px -12px #132a254d;overflow:hidden;border-radius:15% / 7%;padding:5px}
 .phone img{width:100%;height:100%;display:block;border-radius:13% / 6%;object-fit:cover;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .showcase .phone{rotate:8deg;translate:0 -5%;transition:transform .3s}
+.dock[hidden]{display:none}
 .dock{position:absolute;bottom:1%;background:#ffffffed;border:1px solid white;padding:11px 18px;border-radius:32px;box-shadow:0 10px 35px #18251224;gap:20px}
 .dock button{width:48px;height:48px;background:#006285;padding:10px;border-radius:16px;fill:white;border:0}
 .dock button:nth-child(2){background:#272b46;fill:#80ceff}
