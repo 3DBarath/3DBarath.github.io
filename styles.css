@@ -201,3 +201,5 @@ body{overflow-x:clip}
   @keyframes server-light{to{opacity:.3}}
   @keyframes finish-step{from{opacity:0;translate:0 6px}}
 }
+
+.budget.dark button[aria-pressed=true],.budget.dark #add{background:#deefbb;color:var(--ink)}

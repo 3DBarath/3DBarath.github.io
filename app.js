@@ -101,6 +101,7 @@ function render() {
   $('.budget progress').value = total
   $('.budget p').textContent = '₹'+total+' of ₹5000 spent'
   $('#add').disabled = total>=5000
+  $('#add').textContent = total>=5000 ? 'Limit reached' : 'Add ₹100'
 }
 document.querySelectorAll(".categories button").forEach((button,i) => button.style.setProperty("--slice", colors[i]))
 choices('.categories', index => { category=index; render() })
