@@ -94,7 +94,6 @@ footer{padding:90px 0}
 footer>a{font-size:clamp(19px,3vw,32px)}
 footer .actions{margin-top:36px;flex-wrap:wrap}
 .visits{display:inline-flex;align-items:center;gap:9px;margin-top:28px;color:var(--ink);opacity:.65}
-.visits[hidden]{display:none}
 .visits:before{content:'';width:7px;height:7px;border-radius:50%;background:#339752;box-shadow:0 0 0 4px #def2d9}
 @media(min-width:801px) and (prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){

@@ -174,10 +174,15 @@ const previewRole = initBloom(motion)
 
 // ponytail: free no-signup counter; swap to own backend if abacus disappears.
 const visits = $('.visits')
-if (visits) fetch('https://abacus.jasoncameron.dev/hit/3dbarath/portfolio')
-  .then(response => response.json())
-  .then(({value}) => {
-    visits.textContent = value.toLocaleString('en-US') + ' page visits'
-    visits.hidden = false
-  })
-  .catch(() => {})
+if (visits) {
+  const show = value => visits.textContent = 'visits: ' + Number(value).toLocaleString('en-US')
+  const cached = localStorage.getItem('visits')
+  if (cached) show(cached)
+  fetch('https://abacus.jasoncameron.dev/hit/3dbarath/portfolio')
+    .then(response => response.json())
+    .then(({value}) => {
+      localStorage.setItem('visits', value)
+      show(value)
+    })
+    .catch(() => { if (!cached) visits.remove() })
+}
