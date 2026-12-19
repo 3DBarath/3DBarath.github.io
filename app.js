@@ -186,3 +186,60 @@ if (visits) {
     })
     .catch(() => { if (!cached) visits.remove() })
 }
+
+// ponytail: Flag Counter has no API/CORS, so its public countries page is read via r.jina.ai.
+const countriesEl = $('.countries')
+if (countriesEl) {
+  const endpoint = 'https://r.jina.ai/https://s05.flagcounter.com/countries/Zehn/'
+  const renderCountries = list => {
+    countriesEl.replaceChildren()
+    const label = document.createElement('span')
+    label.textContent = 'visitors:'
+    countriesEl.append(label)
+    for (const {code, name, count} of list.slice(0, 5)) {
+      const item = document.createElement('span')
+      const flag = document.createElement('img')
+      flag.src = 'https://flagcdn.com/20x15/' + code + '.png'
+      flag.alt = ''
+      flag.width = 16
+      flag.height = 12
+      flag.onerror = () => flag.remove()
+      item.append(flag, name + ' ' + count)
+      countriesEl.append(item)
+    }
+    if (list.length > 5) {
+      const more = document.createElement('span')
+      more.textContent = '+' + (list.length - 5) + ' more'
+      countriesEl.append(more)
+    }
+    countriesEl.hidden = false
+  }
+  const parseCountries = html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html')
+    const list = []
+    for (const link of doc.querySelectorAll('a[href*="expand_country"]')) {
+      const code = /expand_country\("([a-z]{2})"/i.exec(link.getAttribute('href') || '')?.[1]?.toLowerCase()
+      const row = link.closest('tr')
+      const nameLink = row?.querySelector('u')
+      const name = nameLink?.textContent.trim()
+      if (!code || !name || list.some(item => item.code === code)) continue
+      let cell = nameLink.closest('td')?.nextElementSibling
+      while (cell && !/^\d+$/.test(cell.textContent.trim())) cell = cell.nextElementSibling
+      list.push({code, name, count: cell ? Number(cell.textContent.trim()) : 0})
+    }
+    return list.sort((a, b) => b.count - a.count)
+  }
+  const cached = JSON.parse(localStorage.getItem('flagcounter') || 'null')
+  if (cached?.list?.length) renderCountries(cached.list)
+  if (!cached || Date.now() - cached.at > 10 * 60 * 1000) {
+    fetch(endpoint, {headers: {'X-Return-Format': 'html'}})
+      .then(response => response.ok ? response.text() : Promise.reject())
+      .then(html => {
+        const list = parseCountries(html)
+        if (!list.length) return
+        localStorage.setItem('flagcounter', JSON.stringify({at: Date.now(), list}))
+        renderCountries(list)
+      })
+      .catch(() => { if (!cached?.list?.length) countriesEl.remove() })
+  }
+}

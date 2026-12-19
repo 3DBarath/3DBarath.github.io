@@ -95,6 +95,9 @@ footer>a{font-size:clamp(19px,3vw,32px)}
 footer .actions{margin-top:36px;flex-wrap:wrap}
 .visits{display:inline-flex;align-items:center;gap:9px;margin-top:28px;color:var(--ink);opacity:.65}
 .visits:before{content:'';width:7px;height:7px;border-radius:50%;background:#339752;box-shadow:0 0 0 4px #def2d9}
+.countries{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px;color:var(--ink);opacity:.65}
+.countries[hidden]{display:none}
+.countries img{width:16px;height:12px;object-fit:cover;border-radius:2px;vertical-align:-1px;margin-right:5px}
 @media(min-width:801px) and (prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
 .flower:not(:focus-visible){animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
